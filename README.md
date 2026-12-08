@@ -1,21 +1,23 @@
-# TVET Pulse: Student Protest Early Warning
+# The Complaint Clock: every student complaint answered before anything burns
 
 **Team Eduvators** | DIRISA Student Datathon Challenge 2026 | Theme: Understanding Student Protest Dynamics in South Africa
 
 | Team member | Role |
 |---|---|
-| Katlego Bopape | Team lead |
-| Thabang Manyama | Team member |
+| Thabang Manyama | Team lead |
+| Katlego Bopape | Team member |
 | Zwayi Mbokane | Team member |
 | Unarine Luvhengo | Team member |
 
 ## The problem
 
-TVET students receive the least funding, get paid last and get heard only when something burns. No system links NSFAS payment failures and unanswered grievances to protest risk early enough for NSFAS, DHET, college management, SRCs and Sasria to act before a peaceful protest becomes property destruction.
+Student complaints go unanswered, get sent to people who cannot fix them, and pile up until students protest. Destruction follows when money arrives late, when nobody answers and when nobody accountable leads the protest. Sasria pays for the damage: 582 university claims worth about R1.34 billion between 2011/12 and 2025/26 (Sasria challenge brief).
 
 ## Our solution
 
-TVET Pulse is an early-warning system. The system tracks NSFAS payment delays and protest reports, rates each TVET college green, amber or red, and gives each stakeholder a clear action. An awareness campaign, "Who pays for the fire?", shows students the cost of destruction.
+The Complaint Clock is a shared tracker. The SRC logs each complaint, the platform sends the complaint to the body able to fix it (college, university, NSFAS or landlord), and a clock starts. Each repeat and each unanswered week raises the alert from green to amber to red. At red, management meets the SRC with a mediator. Students, the SRC, management, NSFAS and Sasria all see the same status.
+
+Two extras: a **Bridge Fund** releases food support when an NSFAS payment runs 5 days late, co-funded by Sasria as prevention. **Know the Cost** talks at registration show students who pays for a fire.
 
 ## Repository layout
 
@@ -23,12 +25,14 @@ TVET Pulse is an early-warning system. The system tracks NSFAS payment delays an
 eduvators-tvet-pulse/
 ├── data/
 │   ├── raw/          # place the original ISS file here (see "Get the raw data")
+│   ├── sasria_raw/   # the five Sasria datasets (simulated): copy the organisers' data/ folder here
 │   ├── processed/    # cleaned datasets used by the notebooks
 │   └── reference/    # town-level map locations and province borders (Natural Earth)
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb          # load, describe and quality-check the data
 │   ├── 02_exploration_visualisation.ipynb   # 10 questions, 12 charts incl. map and flow chart (submission 3)
-│   └── 03_models_and_results.ipynb          # two models, tests and results (submission 4)
+│   ├── 03_models_and_results.ipynb          # two models, tests and results (submission 4)
+│   └── 04_sasria_data_exploration.ipynb     # clean and explore the five Sasria datasets (submission 3)
 ├── scripts/          # scripts that build the processed data
 ├── figures/          # charts saved by notebooks 02 and 03
 ├── models/           # the trained report labeller (joblib file)
@@ -49,7 +53,9 @@ eduvators-tvet-pulse/
 
 `TVET_Pulse_Datathon_Dataset.xlsx` holds every table plus a data dictionary.
 
-All data is real. Every row carries a source link. We rejected two public GitHub "protest" datasets because scripts had generated them.
+| 5. Sasria datasets (SIMULATED) | `data/sasria_raw/data/` (grievances, incidents, claims, survey, operations) | 150,000 / 25,000 / 30,000 claim lines / 100,000 / 21,600 after cleaning | Supplied by Sasria and DIRISA for this challenge |
+
+Datasets 1 to 4 are real, and every row carries a source link. Dataset 5 is simulated by the organisers: we read the Sasria files for patterns only, and every chart from these files carries the simulated-data notice. The grievances file holds about 237 MB, above the GitHub limit, so the Sasria data files stay out of this repository. Copy the organisers' `data/` folder into `data/sasria_raw/` before you run notebook 04. We rejected two public GitHub "protest" datasets because scripts had generated them.
 
 **Verification flag:** `page` means we checked the row on the full source. `excerpt` means we read the row in a news excerpt only. On 7 December 2026 we rechecked every figure and event named in our report: 11 of 47 events and 4 of 5 payment notices now carry `page`.
 
@@ -94,6 +100,15 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 4. Leadership fights ended in arson in 3 of 3 cases (p = 0.02, small sample).
 5. Self-funded and missing-middle students form the largest affected group at universities (12 of 32).
 6. Students protest within days of a missed payment. At South Cape TVET in 2026, both protests came before the official NSFAS notice.
+7. Protests led by the elected SRC reached damage in 2 of 9 cases. Protests with disputed leadership: 6 of 7 (Fisher exact test, p = 0.04).
+
+**From the Sasria datasets (simulated, notebook 04):**
+
+8. Complaint never reported before the protest: 14% of protests caused damage. Reported 5 or more times: 30%.
+9. No engagement before the protest: 26% damage. Engagement: 18%. Engagement plus mediation: 13%.
+10. The longest funding delays show about 5 times more damaged protests per 10,000 students than the shortest. Registration shows about 4 times the damage of recess.
+11. Complaint type barely matters: every type sits between 18% and 22%.
+12. 27% of students know what Sasria does: 38% after an awareness campaign, 19% without.
 
 ## Models (notebook 03)
 
@@ -105,13 +120,14 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 | Result | 81% accuracy, ROC-AUC 0.88 on 171 unseen test reports (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction yet |
 | What we learned | Report wording reliably shows violence | NSFAS failures start protests but rarely destructive ones (2 of 15). Governance disputes led to arson in 3 of 3 cases. |
 
-TVET Pulse now uses two stages: NSFAS signals warn of **protest**, governance and grievance signals warn of **destruction**.
+Model 1 now measures whether the Complaint Clock works: the share of protests which stay peaceful, per campus and month. Model 2 failed to predict, so we built the solution on causes.
 
 ## Limitations
 
 - 15 TVET events show a pattern but prove nothing yet.
 - News covers violent and urban protests more often.
 - The ISS reports date from 2013 to 2014.
+- The Sasria datasets are simulated. Their patterns show associations, never proven causes.
 - 36 of 47 events rest on one news excerpt each.
 
 ## Submissions
@@ -120,5 +136,5 @@ TVET Pulse now uses two stages: NSFAS signals warn of **protest**, governance an
 |---|---|---|---|
 | 1 | Ideas | Mon 7 Dec | Done |
 | 2 | Proposed Solution and Data Understanding | Mon 7 Dec, 20:00 | Done (`docs/`) |
-| 3 | Data Exploration and Visualisation | Tue 8 Dec, 20:00 | Notebooks 01 and 02 |
+| 3 | Data Exploration and Visualisation | Tue 8 Dec, 20:00 | Notebooks 01, 02 and 04, `docs/Submission3_EDA_Summary.pdf` |
 | 4 | Models and Results | Wed 9 Dec, 20:00 | Notebook 03 |
