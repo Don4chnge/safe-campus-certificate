@@ -23,16 +23,17 @@ TVET Pulse is an early-warning system. The system tracks NSFAS payment delays an
 eduvators-tvet-pulse/
 ├── data/
 │   ├── raw/          # place the original ISS file here (see "Get the raw data")
-│   └── processed/    # cleaned datasets used by the notebooks
+│   ├── processed/    # cleaned datasets used by the notebooks
+│   └── reference/    # town-level map locations and province borders (Natural Earth)
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb          # load, describe and quality-check the data
-│   ├── 02_exploration_visualisation.ipynb   # charts and findings (submission 3)
+│   ├── 02_exploration_visualisation.ipynb   # 10 questions, 12 charts incl. map and flow chart (submission 3)
 │   └── 03_models_and_results.ipynb          # two models, tests and results (submission 4)
 ├── scripts/          # scripts that build the processed data
 ├── figures/          # charts saved by notebooks 02 and 03
 ├── models/           # the trained report labeller (joblib file)
 ├── results/          # model scores as JSON
-├── docs/             # submission documents
+├── docs/             # submission documents, incl. the EDA summary PDF
 ├── requirements.txt
 └── README.md
 ```
@@ -75,6 +76,7 @@ python scripts/build_training_data.py data/raw/saprotest.csv
 python scripts/build_dataset.py
 python scripts/apply_verification_updates.py   # re-apply the 7 Dec 2026 source checks
 python scripts/build_workbook.py
+python scripts/build_event_locations.py         # town-level map locations for notebook 02
 ```
 
 ### Get the raw data
@@ -83,11 +85,14 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 
 ## Key findings so far
 
-1. February is the peak month: 17 of 47 protests started in February.
-2. NSFAS failures trigger TVET protests (8 of 15). Fee and debt rules trigger university protests (16 of 32).
-3. One in three TVET protests reached property damage or arson (5 of 15).
-4. Self-funded and missing-middle students form the largest affected group at universities (12 of 32).
-5. Students protest within days or weeks of a missed payment. At South Cape TVET in 2026, both protests came before the official NSFAS notice.
+**The story in one line:** late NSFAS payments start TVET protests, leadership fights turn protests destructive, and one fire costs students thousands of monthly allowances.
+
+1. February is the peak month: 17 of 47 protests (36%), against 8% for an even spread (p < 0.001).
+2. NSFAS failures started 53% of TVET protests and 22% of university protests (p = 0.046). Fee and debt rules started 50% of university protests and no TVET protest (p < 0.001).
+3. 5 of 15 TVET and 9 of 32 university protests reached damage or arson. 33 of 47 stopped before damage.
+4. Leadership fights ended in arson in 3 of 3 cases (p = 0.02, small sample).
+5. Self-funded and missing-middle students form the largest affected group at universities (12 of 32).
+6. Students protest within days of a missed payment. At South Cape TVET in 2026, both protests came before the official NSFAS notice.
 
 ## Models (notebook 03)
 

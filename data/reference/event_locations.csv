@@ -1,0 +1,48 @@
+event_id,institution,campus,town,lat,lon,precision
+E01,University of the Witwatersrand,Braamfontein,Johannesburg,-26.19,28.02,town
+E02,University of Cape Town,Upper campus,Rondebosch (UCT),-33.96,18.46,town
+E03,University of Cape Town,Upper campus (Shackville),Rondebosch (UCT),-33.96,18.46,town
+E04,North-West University,Mafikeng,Mahikeng,-25.85,25.64,town
+E05,University of Johannesburg,Auckland Park Kingsway,Johannesburg,-26.19,28.02,town
+T01,Ehlanzeni TVET College,Mbombela CBD offices,Mbombela,-25.47,30.97,town
+E06,University of KwaZulu-Natal,"Howard College, Westville, Pietermaritzburg",Durban,-29.86,31.02,town
+E07,University of Johannesburg,Auckland Park Kingsway,Johannesburg,-26.19,28.02,town
+T02,Msunduzi TVET College,Pietermaritzburg,Pietermaritzburg,-29.6,30.38,town
+T03,Maluti TVET College,Bethlehem (central office),Bethlehem,-28.23,28.31,town
+T04,Gert Sibande TVET College,Ermelo,Ermelo,-26.53,29.98,town
+T05,uMfolozi TVET College,Esikhaleni,Esikhaleni,-28.87,31.9,town
+T06,Capricorn TVET College,Seshego,Seshego,-23.85,29.38,town
+T07,uMfolozi TVET College,eShowe,Eshowe,-28.89,31.47,town
+T08,Thekwini TVET College,Asherville,Durban,-29.86,31.02,town
+E08,Cape Peninsula University of Technology,Cape Town,Cape Town,-33.93,18.43,town
+E09,University of the Western Cape,Bellville,Bellville,-33.93,18.63,town
+E10,University of the Free State,"Bloemfontein, Qwaqwa",Bloemfontein,-29.11,26.19,town
+E11,Sol Plaatje University,Kimberley,Kimberley,-28.74,24.77,town
+E12,University of the Witwatersrand,Braamfontein,Johannesburg,-26.19,28.02,town
+E13,University of Cape Town,Upper campus,Rondebosch (UCT),-33.96,18.46,town
+E14,Walter Sisulu University,Mthatha,Mthatha,-31.59,28.78,town
+E15,Tshwane University of Technology,,Pretoria,-25.75,28.19,town
+E16,Walter Sisulu University,Mthatha (Nelson Mandela Drive),Mthatha,-31.59,28.78,town
+T09,Northern Cape Urban TVET College,Kimberley (Long Street offices),Kimberley,-28.74,24.77,town
+E17,Multiple (universities and TVET colleges),"DHET, Pretoria",Pretoria,-25.75,28.19,town
+T10,Ekurhuleni West TVET College,Germiston,Germiston,-26.22,28.17,town
+E18,University of Fort Hare,Alice (Dikeni) and East London,Alice,-32.79,26.83,town
+E19,University of the Free State,Qwaqwa (all 3 campuses suspended),Qwaqwa,-28.53,28.82,town
+E20,University of KwaZulu-Natal,,Durban,-29.86,31.02,town
+E21,Nelson Mandela University,North Campus,Gqeberha,-34.0,25.67,town
+T11,Multiple TVET colleges (SASCO march),Pretoria,Pretoria,-25.75,28.19,town
+E22,University of Cape Town,"Upper campus, M3 access",Rondebosch (UCT),-33.96,18.46,town
+E23,Sol Plaatje University,Kimberley,Kimberley,-28.74,24.77,town
+E24,Durban University of Technology,most Durban campuses,Durban,-29.86,31.02,town
+E25,University of the Witwatersrand,Braamfontein,Johannesburg,-26.19,28.02,town
+E26,Durban University of Technology,Durban and Midlands campuses,Durban,-29.86,31.02,town
+T12,Ehlanzeni TVET College,Mapulaneng (Acornhoek),Acornhoek,-24.59,31.09,town
+E27,University of the Western Cape,Belhar off-campus residences,Bellville,-33.93,18.63,town
+T13,South Cape TVET College,George,George,-33.96,22.46,town
+E28,Cape Peninsula University of Technology,"all campuses (Bellville, District Six, Wellington)",Cape Town,-33.93,18.43,town
+E29,University of Fort Hare,Alice,Alice,-32.79,26.83,town
+E33,Cape Peninsula University of Technology,"Parliament, Cape Town",Cape Town,-33.93,18.43,town
+T14,South Cape TVET College,George,George,-33.96,22.46,town
+E30,Rhodes University,Makhanda,Makhanda,-33.31,26.52,town
+E31,University of Johannesburg,Auckland Park Kingsway,Johannesburg,-26.19,28.02,town
+T15,"Elangeni, Thekwini and Coastal KZN TVET colleges",Durban CBD,Durban,-29.86,31.02,town
