@@ -1,0 +1,6 @@
+notice_id,date,scope,status,detail,students_paid,amount_rand,source_url,verification
+P01,2026-02-13,TVET (national),allowances unpaid,Students report unpaid meal and accommodation allowances; SASCO march,,,https://www.enca.com/videos/nsfas-crisis-students-complain-being-sidelined,excerpt
+P02,2026-04-17,TVET (national),payment made,Allowances disbursed as committed,203653.0,621000000.0,https://www.gov.za/news/media-statements/nsfas-allowance-payments-tvet-colleges-23-apr-2026,page
+P03,2026-09-09,South Cape TVET College,payment rescheduled,July 2026 allowance moved to October; second-semester students get 5 months of allowances,,,https://www.georgeherald.com/News/Article/Local-News/nsfas-issues-circular-over-2nd-semester-student-allowances-202609090129,page
+P04,2026-11-17,TVET (national),payment postponed,"Final 2026 TVET payment scheduled for 17 Nov, moved to 19 Nov, then postponed: TVET allowance budget line depleted",,,https://allafrica.com/stories/202611260502.html,page
+P05,2026-11-25,TVET (national),budget reallocated,NSFAS Board approved reallocation to pay final 2026 TVET allowances (no payment date given),,,https://www.sanews.gov.za/node/85886,page

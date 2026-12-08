@@ -1,0 +1,49 @@
+{
+  "model_1_report_labeller": {
+    "data": "876 ISS protest reports (2013 to 2014)",
+    "model": "TF-IDF + logistic regression",
+    "best_settings": {
+      "features__text__ngram_range": "(1, 2)",
+      "model__C": "4"
+    },
+    "cv_roc_auc_train": 0.887,
+    "test_set": {
+      "accuracy": 0.818,
+      "precision": 0.813,
+      "recall": 0.772,
+      "F1": 0.792,
+      "ROC-AUC": 0.917
+    },
+    "baseline_test_accuracy": 0.551,
+    "education_reports_roc_auc": 0.806,
+    "roc_auc_without_label_words": 0.896,
+    "roc_auc_10_splits_min_max": [
+      0.888,
+      0.899
+    ]
+  },
+  "model_2_escalation_risk": {
+    "data": "47 student protests (2015 to 2026), 14 reached damage or arson",
+    "model": "Regularised logistic regression, 5 features",
+    "loo": {
+      "accuracy": 0.553,
+      "ROC-AUC": 0.561,
+      "Brier score (lower is better)": 0.259
+    },
+    "permutation_test": {
+      "roc_auc": 0.526,
+      "p_value": 0.407
+    },
+    "odds_ratios": {
+      "tvet": 1.19,
+      "fuse_A": 0.33,
+      "fuse_B": 0.58,
+      "registration_period": 0.71,
+      "earlier_protest_12m": 1.03
+    },
+    "partial_risk_score_spearman": [
+      -0.33,
+      0.022
+    ]
+  }
+}

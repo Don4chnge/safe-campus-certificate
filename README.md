@@ -1,0 +1,118 @@
+# TVET Pulse: Student Protest Early Warning
+
+**Team Eduvators** | DIRISA Student Datathon Challenge 2026 | Theme: Understanding Student Protest Dynamics in South Africa
+
+| Team member | Role |
+|---|---|
+| Katlego Bopape | Team lead |
+| Thabang Manyama | Team member |
+| Zwayi Mbokane | Team member |
+| Unarine Luvhengo | Team member |
+
+## The problem
+
+TVET students receive the least funding, get paid last and get heard only when something burns. No system links NSFAS payment failures and unanswered grievances to protest risk early enough for NSFAS, DHET, college management, SRCs and Sasria to act before a peaceful protest becomes property destruction.
+
+## Our solution
+
+TVET Pulse is an early-warning system. The system tracks NSFAS payment delays and protest reports, rates each TVET college green, amber or red, and gives each stakeholder a clear action. An awareness campaign, "Who pays for the fire?", shows students the cost of destruction.
+
+## Repository layout
+
+```
+eduvators-tvet-pulse/
+├── data/
+│   ├── raw/          # place the original ISS file here (see "Get the raw data")
+│   └── processed/    # cleaned datasets used by the notebooks
+├── notebooks/
+│   ├── 01_data_understanding.ipynb          # load, describe and quality-check the data
+│   ├── 02_exploration_visualisation.ipynb   # charts and findings (submission 3)
+│   └── 03_models_and_results.ipynb          # two models, tests and results (submission 4)
+├── scripts/          # scripts that build the processed data
+├── figures/          # charts saved by notebooks 02 and 03
+├── models/           # the trained report labeller (joblib file)
+├── results/          # model scores as JSON
+├── docs/             # submission documents
+├── requirements.txt
+└── README.md
+```
+
+## Datasets
+
+| Dataset | File | Rows | Source |
+|---|---|---|---|
+| 1. ISS protest reports, 2013 to 2014 | `train_iss_ppvm_2013_2014.csv` | 876 | ISS Protest and Public Violence Monitor, via github.com/Malalane/protest_case_study |
+| 2. Student protest events, 2015 to 2026 | `student_protest_events_all.csv` | 47 | Coded by our team from news and official statements |
+| 3. NSFAS TVET payment notices, 2026 | `nsfas_tvet_payment_events.csv` | 5 | NSFAS, government and media statements |
+| 4. Cost and funding figures | `damage_and_insurance_costs.csv`, `national_funding_indicators.csv`, `institution_context.csv` | 45 | DHET, NSFAS, Sasria, universities, Parliament |
+
+`TVET_Pulse_Datathon_Dataset.xlsx` holds every table plus a data dictionary.
+
+All data is real. Every row carries a source link. We rejected two public GitHub "protest" datasets because scripts had generated them.
+
+**Verification flag:** `page` means we checked the row on the full source. `excerpt` means we read the row in a news excerpt only. On 7 December 2026 we rechecked every figure and event named in our report: 11 of 47 events and 4 of 5 payment notices now carry `page`.
+
+## How to run
+
+```bash
+# 1. Install the libraries
+pip install -r requirements.txt
+
+# 2. Open the notebooks and run them in order
+jupyter notebook notebooks/
+```
+
+Run the notebooks in order: 01, 02, then 03. Notebook 03 takes about one minute and saves the model to `models/` and the scores to `results/`.
+
+## Rebuild the processed data (optional)
+
+The processed files are already in `data/processed/`. To rebuild them from scratch:
+
+```bash
+# Build the ISS table and the TVET and payment tables from the raw ISS file
+python scripts/build_training_data.py data/raw/saprotest.csv
+# Build the university event table, then the Excel workbook
+python scripts/build_dataset.py
+python scripts/apply_verification_updates.py   # re-apply the 7 Dec 2026 source checks
+python scripts/build_workbook.py
+```
+
+### Get the raw data
+
+Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it in `data/raw/`. The original source is the ISS Protest and Public Violence Monitor (ISS Crime Hub). We do not redistribute the raw file.
+
+## Key findings so far
+
+1. February is the peak month: 17 of 47 protests started in February.
+2. NSFAS failures trigger TVET protests (8 of 15). Fee and debt rules trigger university protests (16 of 32).
+3. One in three TVET protests reached property damage or arson (5 of 15).
+4. Self-funded and missing-middle students form the largest affected group at universities (12 of 32).
+5. Students protest within days or weeks of a missed payment. At South Cape TVET in 2026, both protests came before the official NSFAS notice.
+
+## Models (notebook 03)
+
+| | Model 1: Report labeller | Model 2: Escalation risk |
+|---|---|---|
+| Data | 876 ISS protest reports | 47 student protests |
+| Model | TF-IDF + logistic regression | Regularised logistic regression, 5 features |
+| Testing | Locked 20% test set + 5-fold cross-validation | Leave-one-out + permutation test |
+| Result | 82% accuracy, ROC-AUC 0.92 on the test set (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction yet |
+| What we learned | Report wording reliably shows violence | NSFAS failures start protests but rarely destructive ones (2 of 15). Governance disputes led to arson in 3 of 3 cases. |
+
+TVET Pulse now uses two stages: NSFAS signals warn of **protest**, governance and grievance signals warn of **destruction**.
+
+## Limitations
+
+- 15 TVET events show a pattern but prove nothing yet.
+- News covers violent and urban protests more often.
+- The ISS reports date from 2013 to 2014.
+- 36 of 47 events rest on one news excerpt each.
+
+## Submissions
+
+| No. | Submission | Due | Status |
+|---|---|---|---|
+| 1 | Ideas | Mon 7 Dec | Done |
+| 2 | Proposed Solution and Data Understanding | Mon 7 Dec, 20:00 | Done (`docs/`) |
+| 3 | Data Exploration and Visualisation | Tue 8 Dec, 20:00 | Notebooks 01 and 02 |
+| 4 | Models and Results | Wed 9 Dec, 20:00 | Notebook 03 |

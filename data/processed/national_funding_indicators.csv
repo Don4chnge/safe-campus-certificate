@@ -1,0 +1,12 @@
+indicator,value,unit,as_of,source_url,verification,notes
+NSFAS household income threshold,350000,rand per year,2026,https://static.pmg.org.za/RCW143-2026-04-16.pdf,page,
+Missing middle upper income bound,600000,rand per year,2024,https://ewn.co.za/2024/10/15/nsfas-announces-r3bn-funding-for-missing-middle-students,excerpt,Band R350k-R600k
+"NSFAS first-time students approved, 2026",696105,students,2026-03,https://static.pmg.org.za/RCW143-2026-04-16.pdf,page,"Earlier Jan 2026 figure: 626,000+"
+NSFAS accommodation cap,45000,rand per student per year,2023-,https://groundup.org.za/article/students-disrupt-classes-over-housing-crisis,excerpt,"Cut from R60,000 in 2023"
+NSFAS Personal Care Allowance,316,rand per month,2026-07,https://www.gov.za/news/media-statements/deputy-minister-yusuf-cassim-engages-nsfas-administrator-over-delay-student,excerpt,
+Unisa students affected by July 2026 allowance delay,93000,students,2026-07,https://www.gov.za/news/media-statements/deputy-minister-yusuf-cassim-engages-nsfas-administrator-over-delay-student,excerpt,'Over 93 000'
+Missing middle fund initial capitalisation,3800000000,rand,2024-01,https://www.sanews.gov.za/index.ph%70/node/67124,excerpt,
+Missing middle students that fund covers,31884,students,2024-01,https://www.sanews.gov.za/index.ph%70/node/67124,excerpt,"47% of estimated 68,446"
+Estimated missing middle students,68446,students,2024-01,https://www.sanews.gov.za/index.ph%70/node/67124,excerpt,
+Sector historic student debt,30000000000,rand (estimate),2026-10,https://www.dailymaverick.co.za/article/2026-10-11-student-funding.md,excerpt,
+New funding model incl. missing-middle instrument,Cabinet 2027,milestone,2026-04,https://static.pmg.org.za/RCW143-2026-04-16.pdf,page,Four-tier funding architecture
