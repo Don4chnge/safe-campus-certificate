@@ -1,0 +1,23 @@
+file,row_id,reason,description
+train_iss_ppvm_2013_2014.csv,503,same report labelled both violent and peaceful,Demanding better wages and working conditions. A Kempton Express journalist's camera was smashed to pieces by angry stri
+train_iss_ppvm_2013_2014.csv,504,same report labelled both violent and peaceful,Demanding better wages and working conditions. A Kempton Express journalist's camera was smashed to pieces by angry stri
+train_iss_ppvm_2013_2014.csv,655,same report labelled both violent and peaceful,Bawusa’s chief complaint is that the Le Roux Group increased deductions on the wages of farmworkers to mitigate against 
+train_iss_ppvm_2013_2014.csv,656,same report labelled both violent and peaceful,Bawusa’s chief complaint is that the Le Roux Group increased deductions on the wages of farmworkers to mitigate against 
+train_iss_ppvm_2013_2014.csv,12,exact duplicate of an earlier report,Residents protests against merger / amalgamation of Metsimaholo and Ngwathe local municipalities. Communities felt that 
+train_iss_ppvm_2013_2014.csv,22,exact duplicate of an earlier report,The SA Post Office can confirm that an illegal work stoppage has occurred at the Witspos and Tshwane Mailing Centres in 
+train_iss_ppvm_2013_2014.csv,23,exact duplicate of an earlier report,The SA Post Office can confirm that an illegal work stoppage has occurred at the Witspos and Tshwane Mailing Centres in 
+train_iss_ppvm_2013_2014.csv,53,exact duplicate of an earlier report,It was unclear what the protests were about.
+train_iss_ppvm_2013_2014.csv,337,exact duplicate of an earlier report,"Members of FAWU and employees of Parmalat, the dairy producer, are on a protected national strike as from today in deman"
+train_iss_ppvm_2013_2014.csv,339,exact duplicate of an earlier report,"Members of FAWU and employees of Parmalat, the dairy producer, are on a protected national strike as from today in deman"
+train_iss_ppvm_2013_2014.csv,455,exact duplicate of an earlier report,The strike by traffic officers and library staff in the Nelson Mandela Bay Metro has crippled service delivery. Librarie
+train_iss_ppvm_2013_2014.csv,464,exact duplicate of an earlier report,The strike by traffic officers and library staff in the Nelson Mandela Bay Metro has crippled service delivery. Librarie
+train_iss_ppvm_2013_2014.csv,453,exact duplicate of an earlier report,"The National Union of Mineworkers (NUM) and fifty thousand - 50,000 members of Building, Construction and Allied Workers"
+train_iss_ppvm_2013_2014.csv,540,exact duplicate of an earlier report,"Workers at SA Breweries plants across the country embarked on a strike on Monday, the Food and Allied Workers Union said"
+train_iss_ppvm_2013_2014.csv,541,exact duplicate of an earlier report,"Workers at SA Breweries plants across the country embarked on a strike on Monday, the Food and Allied Workers Union said"
+train_iss_ppvm_2013_2014.csv,586,exact duplicate of an earlier report,Members of the National Union of Metalworkers of SA (Numsa) and the National Union of Mineworkers (NUM) have commenced a
+train_iss_ppvm_2013_2014.csv,599,exact duplicate of an earlier report,Community burnt tyres and blocked roads to express their dissatisfaction with the rate of housing delivery and other ser
+train_iss_ppvm_2013_2014.csv,625,exact duplicate of an earlier report,"Furious residents of the middle-class suburb who are fed up with the invasion of brazen sex workers, Bulwer Community Sa"
+train_iss_ppvm_2013_2014.csv,663,exact duplicate of an earlier report,Nelson Mandela Bay municipal waste truck drivers were striking for wages “and other labour issues”.
+train_iss_ppvm_2013_2014.csv,666,exact duplicate of an earlier report,"Farm workers strikes because employer had increased transport, rent and electricity wage deductions to undercut the new "
+train_iss_ppvm_2013_2014.csv,801,exact duplicate of an earlier report,Four students were arrested at the UKZN Westville campus in connection with violent protests that disrupted the first da
+protest_events.csv,E32,same protest as T15 in tvet_protest_events.csv,Durban TVET colleges

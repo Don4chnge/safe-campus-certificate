@@ -42,7 +42,7 @@ eduvators-tvet-pulse/
 
 | Dataset | File | Rows | Source |
 |---|---|---|---|
-| 1. ISS protest reports, 2013 to 2014 | `train_iss_ppvm_2013_2014.csv` | 876 | ISS Protest and Public Violence Monitor, via github.com/Malalane/protest_case_study |
+| 1. ISS protest reports, 2013 to 2014 | `train_iss_ppvm_2013_2014.csv` | 855 (21 duplicate or contradictory rows removed, logged in `removed_rows_log.csv`) | ISS Protest and Public Violence Monitor, via github.com/Malalane/protest_case_study |
 | 2. Student protest events, 2015 to 2026 | `student_protest_events_all.csv` | 47 | Coded by our team from news and official statements |
 | 3. NSFAS TVET payment notices, 2026 | `nsfas_tvet_payment_events.csv` | 5 | NSFAS, government and media statements |
 | 4. Cost and funding figures | `damage_and_insurance_costs.csv`, `national_funding_indicators.csv`, `institution_context.csv` | 45 | DHET, NSFAS, Sasria, universities, Parliament |
@@ -75,6 +75,7 @@ python scripts/build_training_data.py data/raw/saprotest.csv
 # Build the university event table, then the Excel workbook
 python scripts/build_dataset.py
 python scripts/apply_verification_updates.py   # re-apply the 7 Dec 2026 source checks
+python scripts/clean_duplicates.py              # remove duplicate and contradictory rows, log each one
 python scripts/build_workbook.py
 python scripts/build_event_locations.py         # town-level map locations for notebook 02
 ```
@@ -98,10 +99,10 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 
 | | Model 1: Report labeller | Model 2: Escalation risk |
 |---|---|---|
-| Data | 876 ISS protest reports | 47 student protests |
+| Data | 855 ISS protest reports, duplicates removed | 47 student protests |
 | Model | TF-IDF + logistic regression | Regularised logistic regression, 5 features |
-| Testing | Locked 20% test set + 5-fold cross-validation | Leave-one-out + permutation test |
-| Result | 82% accuracy, ROC-AUC 0.92 on the test set (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction yet |
+| Testing | Locked 20% test set + 5-fold cross-validation, grouped so the same text never sits in training and test | Leave-one-out + permutation test |
+| Result | 81% accuracy, ROC-AUC 0.88 on 171 unseen test reports (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction yet |
 | What we learned | Report wording reliably shows violence | NSFAS failures start protests but rarely destructive ones (2 of 15). Governance disputes led to arson in 3 of 3 cases. |
 
 TVET Pulse now uses two stages: NSFAS signals warn of **protest**, governance and grievance signals warn of **destruction**.

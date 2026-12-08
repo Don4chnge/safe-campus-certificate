@@ -1,25 +1,25 @@
 {
   "model_1_report_labeller": {
-    "data": "876 ISS protest reports (2013 to 2014)",
+    "data": "855 ISS protest reports (2013 to 2014), duplicates removed, grouped split by text",
     "model": "TF-IDF + logistic regression",
     "best_settings": {
-      "features__text__ngram_range": "(1, 2)",
-      "model__C": "4"
+      "features__text__ngram_range": "(1, 1)",
+      "model__C": "1"
     },
-    "cv_roc_auc_train": 0.887,
+    "cv_roc_auc_train": 0.885,
     "test_set": {
-      "accuracy": 0.818,
-      "precision": 0.813,
-      "recall": 0.772,
-      "F1": 0.792,
-      "ROC-AUC": 0.917
+      "accuracy": 0.813,
+      "precision": 0.8,
+      "recall": 0.779,
+      "F1": 0.789,
+      "ROC-AUC": 0.876
     },
-    "baseline_test_accuracy": 0.551,
-    "education_reports_roc_auc": 0.806,
+    "baseline_test_accuracy": 0.55,
+    "education_reports_roc_auc": 0.859,
     "roc_auc_without_label_words": 0.896,
     "roc_auc_10_splits_min_max": [
-      0.888,
-      0.899
+      0.882,
+      0.893
     ]
   },
   "model_2_escalation_risk": {

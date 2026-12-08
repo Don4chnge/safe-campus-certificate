@@ -13,14 +13,15 @@ XLSX = D / "TVET_Pulse_Datathon_Dataset.xlsx"
 readme = [
     ["Two Fuses: South African student protest seed dataset (v1, 6 Dec 2026)"],
     [""],
-    ["What it is", "A hand-coded set of 33 student protest events (2015-2016 and 2025-2026) plus funding, debt and damage figures, built for the DIRISA Student Datathon Challenge 2026."],
+    ["What it is", "A hand-coded set of 47 student protest events (32 university, 15 TVET, 2015 to 2026) plus funding, debt and damage figures, built for the DIRISA Student Datathon Challenge 2026."],
     ["Core idea", "Fuse A = NSFAS payment/funding problems. Fuse B = the institution's own fee and debt rules, which fall hardest on self-funded and missing-middle students. Other = governance, accommodation conditions, safety/justice, unclear."],
-    ["Sheets", "protest_events (universities), tvet_protest_events, student_events_all (47 events: 32 university + 15 TVET), nsfas_tvet_payments, train_iss_ppvm_2013_14 (876 labelled ISS protest reports for model training), institution_context, national_funding_indicators, damage_and_insurance_costs, data_dictionary"],
+    ["Sheets", "protest_events (32 university events), tvet_protest_events (15), student_events_all (47 events: 32 university + 15 TVET), nsfas_tvet_payments, train_iss_ppvm_2013_14 (855 labelled ISS protest reports after removing 21 duplicate or contradictory rows), institution_context, national_funding_indicators, damage_and_insurance_costs, data_dictionary"],
     ["Training data", "train_iss_ppvm_2013_14: real ISS Protest and Public Violence Monitor sample (Jan 2013-Mar 2014), republished at github.com/Malalane/protest_case_study. Label = violent (1) / peaceful (0). Cite ISS as the original source."],
     ["Escalation scale", "0 peaceful | 1 disruption | 2 confrontation (clashes, rubber bullets, arrests, burning tyres) | 3 property damage | 4 arson of buildings"],
     ["Verification", "'page' = figures read on the fetched source page. 'excerpt' = figures read in a search-result excerpt of the cited page; open the link and confirm before relying on it."],
     ["Known limits", "Not a complete census: events were found through news search, so violent and urban events are over-represented and 2017-2024 is not yet coded. Leadership is often unknown in violent events, which can inflate the 'unclear' group. Damage figures are institutional estimates."],
     ["How to extend", "Add rows with the same columns. Good sources: ACLED (South Africa, actor = students), GDELT, university news pages, DHET and NSFAS statements, PMG parliamentary replies, Sasria annual reports."],
+    ["Cleaning", "scripts/clean_duplicates.py removed 19 duplicate and 2 contradictory ISS reports (4 rows) and one duplicate event (E32 = T15). See removed_rows_log.csv."],
     ["Licence / reuse", "Figures belong to their cited sources. Cite the source URL of any row you use."],
 ]
 
