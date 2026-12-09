@@ -40,10 +40,98 @@
       "fuse_B": 0.58,
       "registration_period": 0.71,
       "earlier_protest_12m": 1.03
+    }
+  },
+  "model_3_expected_damage": {
+    "data": "Sasria datasets (SIMULATED by the organisers): campus-years 2012/13 to 2025/26",
+    "model": "Tweedie GLM (log link) on risks the campus cannot control",
+    "best_settings": {
+      "power": "1.7",
+      "alpha": "0.1"
     },
-    "partial_risk_score_spearman": [
-      -0.33,
-      0.022
-    ]
+    "train_years": [
+      "2012/13",
+      "2021/22"
+    ],
+    "test_years": [
+      "2022/23",
+      "2025/26"
+    ],
+    "test_results": {
+      "A. Next year = last year": {
+        "average error (R million)": 19.224,
+        "ranking (Spearman)": 0.286,
+        "damage caught in top 20% (%)": 28.928,
+        "predicted / actual total": 0.957,
+        "Tweedie deviance": 301.579
+      },
+      "A2. Campus 3-year average": {
+        "average error (R million)": 16.533,
+        "ranking (Spearman)": 0.309,
+        "damage caught in top 20% (%)": 34.118,
+        "predicted / actual total": 0.871,
+        "Tweedie deviance": 50.184
+      },
+      "B. Tweedie GLM": {
+        "average error (R million)": 15.384,
+        "ranking (Spearman)": 0.578,
+        "damage caught in top 20% (%)": 47.384,
+        "predicted / actual total": 1.093,
+        "Tweedie deviance": 8.214
+      },
+      "C. Gradient boosting": {
+        "average error (R million)": 14.619,
+        "ranking (Spearman)": 0.55,
+        "damage caught in top 20% (%)": 50.775,
+        "predicted / actual total": 0.879,
+        "Tweedie deviance": 8.705
+      },
+      "D. Random forest": {
+        "average error (R million)": 14.844,
+        "ranking (Spearman)": 0.567,
+        "damage caught in top 20% (%)": 48.125,
+        "predicted / actual total": 0.938,
+        "Tweedie deviance": 8.522
+      }
+    },
+    "bootstrap_glm_vs_others": {
+      "C. Gradient boosting": {
+        "GLM better in (% of re-draws)": 94.05,
+        "gap, 95% range low": -1.237,
+        "gap, 95% range high": 0.126
+      },
+      "D. Random forest": {
+        "GLM better in (% of re-draws)": 93.45,
+        "gap, 95% range low": -0.704,
+        "gap, 95% range high": 0.074
+      },
+      "A. Next year = last year": {
+        "GLM better in (% of re-draws)": 100.0,
+        "gap, 95% range low": -431.388,
+        "gap, 95% range high": -185.875
+      }
+    },
+    "engagement_check_actual_pct_of_expected": {
+      "Low engagement": 116.0,
+      "Middle": 86.7,
+      "High engagement": 74.7
+    },
+    "engagement_check_spearman": [
+      -0.138,
+      0.00249
+    ],
+    "rebate_demo": {
+      "rebate_share": 0.25,
+      "margin": 0.1,
+      "campuses": 120,
+      "share_earning_rebate": 0.625
+    },
+    "business_case_if_all_engage_like_top_third": {
+      "Claims today (R million)": 5320.6,
+      "Claims if every campus engaged like the top third": 3974.0,
+      "Rebates Sasria pays": 203.6,
+      "Net saving for Sasria": 1142.9,
+      "Net saving (% of claims today)": 21.5
+    }
   }
 }

@@ -1,4 +1,4 @@
-# The Complaint Clock: every student complaint answered before anything burns
+# The Safe Campus Certificate: rewarding campuses which handle student protest well
 
 **Team Eduvators** | DIRISA Student Datathon Challenge 2026 | Theme: Understanding Student Protest Dynamics in South Africa
 
@@ -15,9 +15,21 @@ Student complaints go unanswered, get sent to people who cannot fix them, and pi
 
 ## Our solution
 
-The Complaint Clock is a shared tracker. The SRC logs each complaint, the platform sends the complaint to the body able to fix it (college, university, NSFAS or landlord), and a clock starts. Each repeat and each unanswered week raises the alert from green to amber to red. At red, management meets the SRC with a mediator. Students, the SRC, management, NSFAS and Sasria all see the same status.
+**The Safe Campus Certificate.** Sasria rewards universities and TVET colleges which manage protest risk well, without limiting the right to protest.
 
-Two extras: a **Bridge Fund** releases food support when an NSFAS payment runs 5 days late, co-funded by Sasria as prevention. **Know the Cost** talks at registration show students who pays for a fire.
+Each year an institution shows Sasria five measures, each backed by our data:
+
+1. Answer student complaints within a set time.
+2. Offer mediation before protests.
+3. Publish NSFAS and fee payment dates.
+4. Run fair SRC elections, with named march leaders and trained marshals.
+5. Run cost-awareness talks at registration.
+
+**Rewards:** full cover with no excess, a Safe Campus Rebate (a share of the saving when a campus claims less than its expected damage over 3 years, paid into a fund the SRC and management run together) and faster claims.
+
+**Student freedom:** a peaceful protest never counts against a campus, the SRC co-signs the certificate, and a twice-yearly independent student survey checks whether students still feel free to protest.
+
+**Where the gap in Sasria's rules sits:** Sasria's 2026 policy wording requires "Additional Risk Mitigation Measures" without defining them for universities and colleges. The certificate defines them.
 
 ## Repository layout
 
@@ -31,7 +43,7 @@ eduvators-tvet-pulse/
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb          # load, describe and quality-check the data
 │   ├── 02_exploration_visualisation.ipynb   # 10 questions, 12 charts incl. map and flow chart (submission 3)
-│   ├── 03_models_and_results.ipynb          # two models, tests and results (submission 4)
+│   ├── 03_models_and_results.ipynb          # three models, tests and results (submission 4)
 │   └── 04_sasria_data_exploration.ipynb     # clean and explore the five Sasria datasets (submission 3)
 ├── scripts/          # scripts that build the processed data
 ├── figures/          # charts saved by notebooks 02 and 03
@@ -112,22 +124,23 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 
 ## Models (notebook 03)
 
-| | Model 1: Report labeller | Model 2: Escalation risk |
-|---|---|---|
-| Data | 855 ISS protest reports, duplicates removed | 47 student protests |
-| Model | TF-IDF + logistic regression | Regularised logistic regression, 5 features |
-| Testing | Locked 20% test set + 5-fold cross-validation, grouped so the same text never sits in training and test | Leave-one-out + permutation test |
-| Result | 81% accuracy, ROC-AUC 0.88 on 171 unseen test reports (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction yet |
-| What we learned | Report wording reliably shows violence | NSFAS failures start protests but rarely destructive ones (2 of 15). Governance disputes led to arson in 3 of 3 cases. |
+| | Model 1: Report labeller | Model 2: Escalation model | Model 3: Expected damage per campus |
+|---|---|---|---|
+| Data | 855 real ISS protest reports, duplicates removed | 47 real student protests | Sasria datasets (simulated): 1,800 campus-years |
+| Job in the certificate | Label protest reports per campus | Show which causes the measures target | Set the fair baseline for the Safe Campus Rebate |
+| Model | TF-IDF + logistic regression | Regularised logistic regression, 5 features | Tweedie GLM on risks the campus cannot control |
+| Testing | Locked 20% test set + 5-fold cross-validation, grouped by report text | Leave-one-out + permutation test | Train 2012/13 to 2021/22, locked test 2022/23 to 2025/26, campus bootstrap |
+| Result | 81% accuracy, ROC-AUC 0.88 on 171 unseen reports (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction | Ranking (Spearman) 0.58 against 0.29 for "next year = last year"; best insurance score of four candidates |
+| What we learned | Report wording reliably shows violence | NSFAS failures start protests, leadership fights end in arson (3 of 3) | Low-engagement campuses claimed 116% of expected damage, high-engagement campuses 75% |
 
-Model 1 now measures whether the Complaint Clock works: the share of protests which stay peaceful, per campus and month. Model 2 failed to predict, so we built the solution on causes.
+**Business case (simulated):** if every campus performed like the high-engagement group, claims would fall by about a quarter, and after paying rebates Sasria would still save about 21% of claims.
 
 ## Limitations
 
 - 15 TVET events show a pattern but prove nothing yet.
 - News covers violent and urban protests more often.
 - The ISS reports date from 2013 to 2014.
-- The Sasria datasets are simulated. Their patterns show associations, never proven causes.
+- The Sasria datasets are simulated. Their patterns show associations, never proven causes. Model 3 is a prototype: Sasria refits the model on its real claims records.
 - 36 of 47 events rest on one news excerpt each.
 
 ## Submissions
@@ -137,4 +150,4 @@ Model 1 now measures whether the Complaint Clock works: the share of protests wh
 | 1 | Ideas | Mon 7 Dec | Done |
 | 2 | Proposed Solution and Data Understanding | Mon 7 Dec, 20:00 | Done (`docs/`) |
 | 3 | Data Exploration and Visualisation | Tue 8 Dec, 20:00 | Notebooks 01, 02 and 04, `docs/Submission3_EDA_Summary.pdf` |
-| 4 | Models and Results | Wed 9 Dec, 20:00 | Notebook 03 |
+| 4 | Models and Results | Wed 9 Dec, 20:00 | Notebook 03 (three models) |
