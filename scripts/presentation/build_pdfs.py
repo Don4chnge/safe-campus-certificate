@@ -53,7 +53,7 @@ def build(k):
         say=E(s['say']).replace('[','<i>[').replace(']',']</i>')
         f+= [KeepTogether([P(f"Slide {s['n']}: {E(s['title'])} &nbsp; <font color='#0f8a64'>{tm}</font>",H3), img(f"/home/claude/pres/hi-{s['n']:02d}.jpg",maxw=W*0.72,maxh=7.5*cm), Spacer(1,4), P(say,SAY), Spacer(1,8)])]
     f+= [box(P(f"<b>Your hand-over line:</b> {E(NEXT[k])}",B))]
-    f+= [PageBreak(), P('6. The Safe Marshal Programme',H2), P('The mentors liked the marshals most, so every speaker needs to know this page. Thabang presents it on slides 15 and 16.',B), P('What the law already says (Regulation of Gatherings Act 205 of 1993)',H3)]
+    f+= [PageBreak(), P('6. The Safe Marshal Programme',H2), P('The marshals are our strongest practical idea, so every speaker needs to know this page. Thabang presents it on slides 15 and 16.',B), P('What the law already says (Regulation of Gatherings Act 205 of 1993)',H3)]
     rows=[[P('<b>'+E(a)+'</b>',B),P(E(b),B)] for a,b in MARSHAL['law']]
     tb=Table(rows,colWidths=[4*cm,W-4*cm]); tb.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,-1),0.4,LINE),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5)])); f+=[tb]
     f+= [P('Our programme',H3)]
