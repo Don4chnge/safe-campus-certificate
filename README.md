@@ -37,7 +37,7 @@ Each year an institution shows Sasria five measures, each backed by our data:
 eduvators-tvet-pulse/
 ├── data/
 │   ├── raw/          # place the original ISS file here (see "Get the raw data")
-│   ├── sasria_raw/   # the five Sasria datasets (simulated): copy the organisers' data/ folder here
+│   ├── sasria_raw/   # the five Sasria datasets (simulated), large text files kept compressed (.gz)
 │   ├── processed/    # cleaned datasets used by the notebooks
 │   └── reference/    # town-level map locations and province borders (Natural Earth)
 ├── notebooks/
@@ -49,7 +49,7 @@ eduvators-tvet-pulse/
 ├── figures/          # charts saved by notebooks 02 and 03
 ├── models/           # the trained report labeller (joblib file)
 ├── results/          # model scores as JSON
-├── docs/             # submission documents, incl. the EDA summary PDF
+├── docs/             # submission documents, the EDA summary PDF and notebook pages for any web browser
 ├── requirements.txt
 └── README.md
 ```
@@ -67,7 +67,7 @@ eduvators-tvet-pulse/
 
 | 5. Sasria datasets (SIMULATED) | `data/sasria_raw/data/` (grievances, incidents, claims, survey, operations) | 150,000 / 25,000 / 30,000 claim lines / 100,000 / 21,600 after cleaning | Supplied by Sasria and DIRISA for this challenge |
 
-Datasets 1 to 4 are real, and every row carries a source link. Dataset 5 is simulated by the organisers: we read the Sasria files for patterns only, and every chart from these files carries the simulated-data notice. The grievances file holds about 237 MB, above the GitHub limit, so the Sasria data files stay out of this repository. Copy the organisers' `data/` folder into `data/sasria_raw/` before you run notebook 04. We rejected two public GitHub "protest" datasets because scripts had generated them.
+Datasets 1 to 4 are real, and every row carries a source link. Dataset 5 is simulated by the organisers: we read the Sasria files for patterns only, and every chart from these files carries the simulated-data notice. The grievances file holds about 237 MB, above the GitHub limit, so the repository keeps compressed copies (.gz, about 21 MB in total) of the four large text files. The notebooks read the original files when present, and the compressed copies otherwise. We rejected two public GitHub "protest" datasets because scripts had generated them.
 
 **Verification flag:** `page` means we checked the row on the full source. `excerpt` means we read the row in a news excerpt only. On 7 December 2026 we rechecked every figure and event named in our report: 11 of 47 events and 4 of 5 payment notices now carry `page`.
 
@@ -81,7 +81,11 @@ pip install -r requirements.txt
 jupyter notebook notebooks/
 ```
 
-Run the notebooks in order: 01, 02, then 03. Notebook 03 takes about one minute and saves the model to `models/` and the scores to `results/`.
+Run the notebooks in order: 01, 02, 04, then 03. Notebook 03 takes about one and a half minutes and saves the models to `models/` and the scores to `results/`.
+
+**Tested from a fresh copy:** on 9 December 2026 we cloned this repository into an empty folder and ran all four notebooks from start to finish with no errors and with the same results.
+
+**No Jupyter?** Open the notebook pages in `docs/notebook_pages/` in any web browser. Each page shows every text cell, every result and every chart.
 
 ## Rebuild the processed data (optional)
 
