@@ -31,6 +31,20 @@ Each year an institution shows Sasria five measures, each backed by our data:
 
 **Where the gap in Sasria's rules sits:** Sasria's 2026 policy wording requires "Additional Risk Mitigation Measures" without defining them for universities and colleges. The certificate defines them.
 
+## Demo website
+
+`demo/` holds an animated website for the pitch. Five steps walk through the idea, one campus's expected damage and luck range, the group rebate, Model 1 reading a protest report live, and the cost of damage in student allowances. **Start the presentation** runs a guided tour with the lines to say at each step, and **Speaker notes** shows the same lines on every tab. The full script sits in `docs/Demo_Presenter_Script.md`.
+
+Run it on your own computer:
+
+```bash
+cd demo
+python -m http.server 8000
+# open http://localhost:8000 in a browser
+```
+
+`scripts/export_dashboard_data.py` rebuilds `demo/dashboard_data.json` from the model results. The campus scenes are drawings, not photographs.
+
 ## Repository layout
 
 ```
@@ -49,7 +63,8 @@ eduvators-tvet-pulse/
 ├── figures/          # charts saved by notebooks 02 and 03
 ├── models/           # the trained report labeller (joblib file)
 ├── results/          # model scores as JSON
-├── docs/             # submission documents, the EDA summary PDF and notebook pages for any web browser
+├── demo/             # the demo website (index.html and its data file)
+├── docs/             # submission documents, the EDA summary PDF, notebook pages and the demo presenter script
 ├── requirements.txt
 └── README.md
 ```

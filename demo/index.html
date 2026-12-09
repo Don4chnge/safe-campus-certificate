@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safe Campus Dashboard</title>
-<meta name="claude:search" content="A working demo dashboard for the Safe Campus Certificate, a proposal for insuring university campuses against protest damage. Pick a campus to see its expected damage, luck range and certificate measures; test a group rebate with a slider; paste a protest report to have a text model rate it violent or peaceful; and turn a damage bill into student allowances. Deep green header with a security-print seal, like an insurance policy schedule.">
+<meta name="claude:search" content="An animated demo website for the Safe Campus Certificate, a proposal for rewarding universities whose protests stay peaceful with lower insurance claims and a shared rebate. Drawn campus scenes from four provinces move behind the title. Five steps walk through the idea, one campus's expected damage and luck range, the group rebate slider, a protest report reader, and the cost of damage in student allowances, with a guided presenter tour and speaker notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: an insurer's risk desk, calm and exact, graphics-desk charts
-   IDEA a printed insurance policy schedule and certificate, with security-print guilloche
-   PICTURE the campus luck-range track: normal damage, the band chance allows, and the actual result
-   COLOUR deep policy green ground up top, white paper below, lime-white seal, coral for trouble, green for better than luck
-   TYPE Inter Tight 700 for titles and figures, Inter for text
-   LAYOUT laptop: green band with finding, seal and figure row, then tabs; campus view puts picker and certificate side by side; phone stacks title, picture, controls */
+/* VOICE an insurer's risk desk telling a story to judges: calm, exact, warm about students
+   IDEA a printed insurance certificate laid over living campus scenes from four provinces
+   PICTURE drawn campus scenes drifting behind the title, then the campus luck-range track
+   COLOUR deep policy green, white paper, lime-white seal, coral for trouble, green for better than luck
+   TYPE Inter Tight 700/800 for titles and figures, Inter for text
+   LAYOUT full-bleed animated hero, numbered step tabs, guided tour card bottom right; phone stacks everything */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b18);--ink:light-dark(#10201c,#e4eee9);--soft:light-dark(#4b5d58,#a9bdb6);--line:light-dark(#d5e0dc,#27413a);--panel:light-dark(#f2f6f4,#132824);--band:light-dark(#00463c,#0a2f28);--bandink:#f3faf2;--seal:#e6f5c8;--good:light-dark(#0f8a64,#35b088);--bad:light-dark(#d9472f,#f06a52);--blue:light-dark(#3d6fb6,#6f98d8);--track:light-dark(#dcefe7,#1d3a33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0}html{scroll-padding-top:120px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.fig-n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-.band{padding-block:clamp(24px,3.4vw,52px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -32,61 +32,188 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 <body>
 
 <style>
-.top{background:var(--band);color:var(--bandink)}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.top h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
-.top p{max-width:62ch;margin:14px 0 0;color:#cfe3d8}
-.top .who{font-size:13px;color:#a9cbbd;margin:0 0 12px}
-.seal{aspect-ratio:1;width:min(100%,330px);justify-self:center}
-.seal svg{width:100%;height:100%;display:block}
-.top .wrap.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0 24px;align-items:start;border-top:1px solid #2f6f62;margin-top:clamp(20px,3vw,36px)}
-.figs div{padding:14px 16px 4px 0}
-.figs .fig-n{font-weight:700;font-size:clamp(30px,3.6vw,44px);color:var(--seal);white-space:nowrap;margin-bottom:4px}
-.figs span{display:block;font-size:14px;color:#cfe3d8;max-width:24ch}
-@media(max-width:760px){.top .wrap{grid-template-columns:1fr}.seal{width:min(55%,200px)}}
+.hero{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--bandink);background:#0b3a32;overflow:hidden;isolation:isolate}
+.scenes{position:absolute;inset:0;z-index:-2}
+.scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.8s ease}
+.scene.on{opacity:1;animation:kb 10s ease-out forwards}
+@keyframes kb{from{transform:scale(1.09)}to{transform:scale(1.01)}}
+.scene .far{animation:drift 38s ease-in-out infinite alternate}
+.scene .mid{animation:drift2 30s ease-in-out infinite alternate}
+.scene .cloud{animation:cloud 95s linear infinite}
+.scene .walk{animation:walk 46s linear infinite}
+@keyframes drift{to{transform:translateX(-46px)}}@keyframes drift2{to{transform:translateX(-22px)}}
+@keyframes cloud{from{transform:translateX(-420px)}to{transform:translateX(1900px)}}
+@keyframes walk{from{transform:translateX(-80px)}to{transform:translateX(1700px)}}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,52,44,.94) 0%,rgba(0,58,49,.82) 38%,rgba(0,58,49,.25) 72%,rgba(0,40,34,.1)),linear-gradient(0deg,rgba(0,40,34,.96) 0%,rgba(0,40,34,0) 42%)}
+.hero .in{display:grid;gap:18px;max-width:700px}
+.hero .in>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .in>*:nth-child(2){animation-delay:.12s}.hero .in>*:nth-child(3){animation-delay:.24s}.hero .in>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.hero .who{font-size:14px;color:#bfe0d2;margin:0}
+.hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:800;text-wrap:balance}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#d9ece3;margin:0;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta button,.cta a{min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.cta .go{background:var(--seal);color:#00352d;border:0}.cta .go:hover{background:#fff}
+.cta .ghost{background:transparent;color:var(--bandink);border:1.5px solid rgba(230,245,200,.6)}.cta .ghost:hover{border-color:var(--seal)}
+.scap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:clamp(22px,3vw,34px);font-size:14px;color:#cfe3d8}
+.dots{display:flex;gap:6px}.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button i{width:26px;height:5px;border-radius:3px;background:rgba(230,245,200,.35);transition:background .3s,width .3s}
+.dots button[aria-pressed=true] i{background:var(--seal);width:38px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;border-top:1px solid rgba(230,245,200,.28);margin-top:18px;padding-top:6px}
+.figs div{padding:12px 0 4px}
+.figs .fig-n{display:block;font-weight:800;font-size:clamp(30px,3.6vw,46px);color:var(--seal);white-space:nowrap}
+.figs span.l{display:block;font-size:14px;color:#cfe3d8;max-width:26ch;margin-top:4px}
+@media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:auto;padding-top:min(52vw,330px);background:#00342c}.scenes{bottom:auto;height:min(62vw,400px)}.veil{background:linear-gradient(180deg,rgba(0,52,44,0) 0,rgba(0,52,44,0) min(34vw,220px),#00342c min(62vw,400px))}}
 </style>
-<header class="top band" id="top">
-  <div class="wrap">
-    <div>
+<header class="hero band" id="hero">
+  <div class="scenes" id="scenes" aria-hidden="true"></div>
+  <div class="veil"></div>
+  <div class="wrap" style="width:100%">
+    <div class="in">
       <p class="who">A proposal for Sasria by Team Eduvators, DIRISA Student Datathon 2026</p>
-      <h1>Safe Campus Certificate: reward the campuses that handle protest well</h1>
-      <p>Campuses that talk to students before a protest claim less damage than an insurance model expects. Pick a campus, test the group rebate, run the report reader, or price a fire in student allowances.</p>
+      <h1>Safe Campus Certificate: reward the campuses where protest stays peaceful</h1>
+      <p class="lead">Students keep the right to protest. Campuses which listen early see less damage. Sasria shares the money it saves with them. This demo shows how, with our three models.</p>
+      <div class="cta"><button class="go" type="button" id="tour-start"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>Start the presentation</button><a class="ghost" href="#idea">Explore on my own</a></div>
     </div>
-    <div class="seal" aria-hidden="true"><svg id="seal" viewBox="-160 -160 320 320"></svg></div>
+    <div class="scap"><div class="dots" id="dots" role="group" aria-label="Campus scenes"></div><span id="scap-t"></span></div>
+    <div class="figs" id="figs"></div>
   </div>
-  <div class="wrap figs" id="figs"></div>
 </header>
 
 <style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-inline:max(5vw,16px)}
-.tabs button{flex:none;min-height:48px;padding:0 16px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--good)}
-.tabs button:hover{color:var(--ink)}
+.tabs{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;align-items:center;gap:12px;padding-inline:max(5vw,16px);flex-wrap:wrap}
+.tl{display:flex;gap:2px;overflow-x:auto;flex:1 1 560px;scrollbar-width:none}
+.tl button{flex:none;min-height:56px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;display:flex;align-items:center;gap:8px;transition:color .2s,border-color .3s}
+.tl button b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--panel);color:var(--soft);transition:background .3s,color .3s}
+.tl button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--good)}
+.tl button[aria-selected=true] b{background:var(--good);color:#fff}
+.tl button:hover{color:var(--ink)}
+.tools{display:flex;gap:8px;padding-block:6px}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
+.pill[aria-pressed=true]{background:var(--band);color:var(--bandink);border-color:var(--band)}
+.pill.main{background:var(--good);color:#fff;border-color:var(--good)}
 .view[hidden]{display:none}
+.view{animation:viewin .5s ease both}@keyframes viewin{from{opacity:0;transform:translateY(12px)}}
+.say{display:none;border-left:4px solid var(--seal);background:var(--band);color:var(--bandink);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 22px}
+body.notes .say{display:block}
+.say h4{margin:0 0 6px;font:700 15px "Inter Tight",Inter,sans-serif;color:var(--seal)}
+.say ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}.say ol b{color:var(--seal)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin:0 0 24px;padding:0;list-style:none}
+.how li{background:var(--panel);border-radius:10px;padding:10px 14px;font-size:14px}
+.how li b{display:block;font-size:13px;color:var(--good)}
 </style>
-<nav class="tabs" aria-label="Dashboard views"><div class="wrap" role="tablist" id="tabs">
-  <button role="tab" data-v="campus" aria-selected="true">Campus view</button>
-  <button role="tab" data-v="rebate" aria-selected="false">Group rebate</button>
-  <button role="tab" data-v="reader" aria-selected="false">Report reader</button>
-  <button role="tab" data-v="cost" aria-selected="false">Who pays for the fire?</button>
+<nav class="tabs" aria-label="Dashboard steps"><div class="wrap">
+  <div class="tl" role="tablist" id="tabs">
+    <button role="tab" data-v="idea" aria-selected="true"><b>1</b>The idea</button>
+    <button role="tab" data-v="campus" aria-selected="false"><b>2</b>Check a campus</button>
+    <button role="tab" data-v="rebate" aria-selected="false"><b>3</b>Group rebate</button>
+    <button role="tab" data-v="reader" aria-selected="false"><b>4</b>Freedom check</button>
+    <button role="tab" data-v="cost" aria-selected="false"><b>5</b>Who pays?</button>
+  </div>
+  <div class="tools"><button class="pill" id="notes-btn" type="button" aria-pressed="false">Speaker notes</button><button class="pill main" id="tour-start2" type="button">Present</button></div>
 </div></nav>
+
+<style>
+.idea-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.idea-top h2,.sec h2{font-size:clamp(28px,3.3vw,42px);text-wrap:balance}
+.idea-top p{max-width:58ch;font-size:17px}
+.flow{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:8px}
+.flow svg.link{position:absolute;left:0;right:0;top:44px;width:100%;height:20px;overflow:visible;z-index:0}
+.flow svg.link path{stroke:var(--good);stroke-width:2.5;fill:none;stroke-dasharray:7 7;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.flow div{position:relative;z-index:1;text-align:center;padding:0 6px}
+.flow .ic{width:88px;height:88px;margin:0 auto 12px;border-radius:50%;background:var(--band);display:grid;place-items:center;box-shadow:0 0 0 8px var(--bg);animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.flow div:nth-child(3) .ic{animation-delay:.25s}.flow div:nth-child(4) .ic{animation-delay:.5s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.flow .ic svg{width:44px;height:44px}
+.flow h3{font-size:18px}.flow p{font-size:14px;color:var(--soft);margin:6px 0 0}
+.sec{margin-top:clamp(36px,5vw,64px)}
+.sec>p.sub{max-width:64ch;color:var(--soft);margin:8px 0 0}
+.ms5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;padding:0;list-style:none}
+.ms5 li{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start;transition:transform .25s,border-color .25s}
+.ms5 li:hover{transform:translateY(-4px);border-color:var(--good)}
+.ms5 svg{width:34px;height:34px}
+.ms5 h3{font-size:17px}.ms5 p{margin:0;font-size:14px;color:var(--soft)}
+.ms5 em{font-style:normal;font-size:12px;font-weight:600;color:var(--good)}
+.gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.gain div{border-radius:14px;padding:20px;background:var(--panel)}
+.gain div:first-child{background:var(--band);color:var(--bandink)}.gain div:first-child li::marker{color:var(--seal)}
+.gain h3{font-size:22px;margin-bottom:8px}.gain ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.mods article{border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start}
+.mods .k{font:800 clamp(32px,3.4vw,42px)/1 "Inter Tight",Inter,sans-serif;color:var(--good)}
+.mods .k.warn{color:var(--soft)}
+.mods h3{font-size:19px}.mods p{margin:0;font-size:14px}
+.mods small{color:var(--soft);font-size:13px}
+@media(max-width:960px){.ms5{grid-template-columns:repeat(2,minmax(0,1fr))}.gain,.mods{grid-template-columns:1fr}.idea-top{grid-template-columns:1fr}}
+@media(max-width:520px){.ms5{grid-template-columns:1fr}.flow .ic{width:68px;height:68px}.flow .ic svg{width:34px;height:34px}.flow svg.link{top:34px}.flow h3{font-size:15px}}
+</style>
+<main>
+<section class="view band" id="v-idea" aria-label="The idea"><div class="wrap">
+  <div class="say" data-say="idea"></div>
+  <div class="idea-top">
+    <div>
+      <h2>Sasria pays for protest damage. The certificate rewards campuses for preventing it.</h2>
+      <p>Nobody stops a protest, and nobody should try. Damage starts when students feel unheard. The certificate pays campuses to listen early, and Sasria shares the claims it saves.</p>
+    </div>
+    <div class="flow" id="flow">
+      <svg class="link" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true"><path d="M100 10H500"/></svg>
+      <div><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 24l9 9 19-19" stroke="#e6f5c8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Campus runs five measures</h3><p>Listening before protest, checked each year</p></div>
+      <div><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 12l12 12 7-6 13 14M39 32V22M39 32H29" stroke="#e6f5c8" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Less damage</h3><p>Protests go on, fewer turn violent</p></div>
+      <div><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="#e6f5c8" stroke-width="4"/><path d="M24 15v18M28 19h-6a3 3 0 000 6h4a3 3 0 010 6h-6" stroke="#e6f5c8" stroke-width="3" fill="none"/></svg></div><h3>Sasria shares the saving</h3><p>A rebate to the certified group</p></div>
+    </div>
+  </div>
+
+  <div class="sec" id="measures">
+    <h2>The five measures</h2>
+    <p class="sub">Sasria's 2026 policy wording asks for "Additional Risk Mitigation Measures" and never says what they are. These five give the words a meaning.</p>
+    <ul class="ms5" id="ms5"></ul>
+  </div>
+
+  <div class="sec" id="gains">
+    <h2>Everyone gains, nobody loses a right</h2>
+    <div class="gain">
+      <div><h3>Sasria</h3><ul><li>Pays fewer claims: 14% net saving after the rebate, in the simulated data</li><li>A clear meaning for its own policy words</li><li>A yearly picture of risk on every campus</li></ul></div>
+      <div><h3>The campus</h3><ul><li>Full cover with no excess</li><li>Faster claim payments</li><li>A share of the group rebate</li></ul></div>
+      <div><h3>Students</h3><ul><li>The rebate goes into a fund the SRC and management run together</li><li>A peaceful protest never counts against the campus</li><li>The SRC co-signs the certificate</li><li>An independent survey in March and September asks: do you feel free to protest?</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sec" id="models">
+    <h2>Three models behind the certificate</h2>
+    <div class="mods">
+      <article><span class="k">81%</span><h3>Model 1: report reader</h3><p>Reads a protest report and rates it violent or peaceful. Sasria counts only damage, never protest.</p><small>TF-IDF and logistic regression. 171 unseen reports, AUC 0.88.</small></article>
+      <article><span class="k warn">0.56</span><h3>Model 2: escalation checker</h3><p>Tried to predict which protests turn violent. Barely better than a coin toss. So we reward prevention and stop chasing prediction.</p><small>Logistic regression on 47 events. Kept as a finding.</small></article>
+      <article><span class="k">R14.0m</span><h3>Model 3: damage calculator</h3><p>Expected damage for each campus from what the campus cannot control. Average error R14.0m against R19.2m for "next year equals last year".</p><small>Two-part GLM: how often times how big. Tested on 2022/23 to 2025/26.</small></article>
+    </div>
+  </div>
+</div></section>
 
 <style>
 .camp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(18px,3vw,40px)}
 .pick label{display:block;font-weight:600;margin-bottom:6px}
 .pick select{width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
-.step{display:flex;gap:8px;margin-top:10px}
+.step{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .step button,.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-weight:600}
 .step button:hover,.btn:hover{border-color:var(--soft)}
 .facts{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
 .facts dt{color:var(--soft)}.facts dd{margin:0;text-align:right;white-space:nowrap}
-.cert{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,28px);background:var(--bg);position:relative}
-.cert h2{font-size:clamp(24px,2.6vw,32px)}
-.cert .uni{color:var(--soft);margin:2px 0 0}
+.cert{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px);background:var(--bg);position:relative;overflow:hidden}
+.cert h2{font-size:clamp(24px,2.6vw,32px);padding-right:110px}
+.cert .uni{color:var(--soft);margin:2px 0 0;padding-right:110px}
+.stamp{position:absolute;top:14px;right:14px;width:104px;height:104px;transform:rotate(-12deg)}
+.stamp.on{animation:stamp .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes stamp{from{transform:rotate(-30deg) scale(1.8);opacity:0}}
 .verdict{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:600}
 .verdict i{width:12px;height:12px;transform:rotate(45deg);display:inline-block}
 .fig{position:relative;min-height:170px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grow{transform-box:fill-box;transform-origin:left center;animation:growx .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes growx{from{transform:scaleX(0)}}
+.drop{transform-box:fill-box;transform-origin:center;animation:dropin .7s .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes dropin{from{opacity:0;transform:translateY(-30px) scale(.4)}}
+.fade{animation:fadein .6s .7s both}@keyframes fadein{from{opacity:0}}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px 18px;border-top:1px solid var(--line);padding-top:14px}
 .nums b{display:block;font:700 24px/1.1 "Inter Tight",Inter,sans-serif;white-space:nowrap}
 .nums span{font-size:13px;color:var(--soft)}
@@ -96,28 +223,32 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 .ms li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
 .ms svg{width:18px;height:18px;margin-top:2px}
 .ms em{font-style:normal;color:var(--soft);white-space:nowrap}
-.meter{height:8px;border-radius:4px;background:var(--track);margin-top:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.meter{height:8px;border-radius:4px;background:var(--track);margin-top:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--blue);border-radius:4px;transform-origin:left;animation:growx .9s cubic-bezier(.2,.7,.2,1) both}
 .sv{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
 .sv div:first-child{display:flex;justify-content:space-between;gap:10px}
 .strip{margin-top:clamp(24px,3vw,36px)}
 .strip h3{font-size:19px}
-.strip .fig{min-height:230px}
+.strip .fig{min-height:240px}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:6px}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:10px;height:10px;transform:rotate(45deg);display:inline-block}
+.dot{transform-box:fill-box;transform-origin:center;animation:dotin .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes dotin{from{opacity:0;transform:scale(0)}}
 @media(max-width:860px){.camp{grid-template-columns:1fr}.split{grid-template-columns:1fr}}
 </style>
-<main>
-<section class="view band" id="v-campus" aria-label="Campus view"><div class="wrap">
+<section class="view band" id="v-campus" aria-label="Check a campus" hidden><div class="wrap">
+  <div class="say" data-say="campus"></div>
+  <ul class="how"><li><b>Expected damage</b>What a normal campus like this one claims in 3 years, from things it cannot control</li><li><b>Luck range</b>The green band. 8 in 10 normal 3-year periods land inside</li><li><b>Actual damage</b>The diamond. Below the band means better than luck explains</li></ul>
   <div class="camp">
     <div class="pick">
       <label for="campus-pick">Campus</label>
       <select id="campus-pick"></select>
-      <div class="step"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+      <div class="step"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="best" type="button">Show a certified campus</button></div>
       <dl class="facts" id="facts"></dl>
       <p class="note">Every campus figure on this page comes from Sasria's simulated datasets for the challenge: patterns only, not real events. Amounts in rand million over 2023/24 to 2025/26.</p>
     </div>
     <article class="cert" id="cert">
+      <svg class="stamp" id="stamp" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
       <h2 id="c-name">Campus</h2>
       <p class="uni" id="c-uni"></p>
       <div class="verdict" id="c-verdict"></div>
@@ -129,7 +260,7 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
       </div>
     </article>
   </div>
-  <div class="strip">
+  <div class="strip" id="strip-box">
     <h3>All 120 campuses: actual damage against expected, 3 years</h3>
     <div class="key"><span><i style="background:var(--good)"></i>Better than luck allows</span><span><i style="background:var(--soft)"></i>Inside the luck range</span><span><i style="background:var(--bad)"></i>Worse than luck allows</span><span>Click a dot to open that campus</span></div>
     <div class="fig"><svg id="strip" role="img" aria-label="Every campus as a dot, actual damage as a share of expected, sorted"></svg></div>
@@ -138,19 +269,20 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 
 <style>
 .reb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,3vw,44px);align-items:start}
-.reb h2,.rd h2,.cost h2{font-size:clamp(26px,3vw,36px);text-wrap:balance;max-width:24ch}
+.reb h2,.rd h2,.cost h2{font-size:clamp(26px,3vw,38px);text-wrap:balance;max-width:24ch}
 .reb p{max-width:60ch}
 .slider{margin:18px 0 8px}
 .slider label{font-weight:600;display:flex;justify-content:space-between}
 input[type=range]{width:100%;height:44px;accent-color:var(--good)}
 .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
-.out div{background:var(--panel);border-radius:10px;padding:12px 14px}
-.out b{display:block;font:700 clamp(22px,2.4vw,30px)/1.1 "Inter Tight",Inter,sans-serif;white-space:nowrap}
+.out div{background:var(--panel);border-radius:12px;padding:12px 14px}
+.out div:nth-child(2){background:var(--band);color:var(--bandink)}.out div:nth-child(2) span{color:#cfe3d8}.out div:nth-child(2) b{color:var(--seal)}
+.out b{display:block;font:800 clamp(22px,2.4vw,30px)/1.1 "Inter Tight",Inter,sans-serif;white-space:nowrap}
 .out span{font-size:13px;color:var(--soft)}
 .bars{display:grid;gap:14px;margin-top:8px}
 .bar{display:grid;grid-template-columns:minmax(8em,11em) 1fr 4.5em;gap:10px;align-items:center;font-size:14px}
 .bar .t{height:26px;background:var(--track);border-radius:0 4px 4px 0;position:relative}
-.bar .t i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}
+.bar .t i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;transform-origin:left;animation:growx 1s cubic-bezier(.2,.7,.2,1) both}
 .bar .t u{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);text-decoration:none}
 .bar b{text-align:right;white-space:nowrap}
 .tbl{overflow-x:auto;margin-top:12px}
@@ -161,18 +293,20 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
 @media(max-width:860px){.reb{grid-template-columns:1fr}}
 </style>
 <section class="view band" id="v-rebate" aria-label="Group rebate" hidden><div class="wrap">
+  <div class="say" data-say="rebate"></div>
+  <ul class="how"><li><b>Why a group</b>One campus's 3-year result is mostly luck. Forty campuses together are not</li><li><b>The comparison</b>Certified campuses against the rest, both against Model 3's expected damage</li><li><b>The rebate</b>A share of the damage the group avoided, paid into SRC and management funds</li></ul>
   <div class="reb">
-    <div>
-      <h2>The certified group shares 25% of the damage it avoids</h2>
-      <p>One campus's 3-year damage is mostly luck, so the rebate judges the group. Sasria compares the certified campuses with the rest, both against Model 3's expected damage, and pays a share of the difference into funds the SRC and management run together.</p>
+    <div id="share-box">
+      <h2>The certified group shares the damage it avoids</h2>
+      <p>Sasria compares the certified campuses with the rest and pays a share of the difference. Move the slider to set the share.</p>
       <div class="slider"><label for="share"><span>Rebate share</span><span id="share-v">25%</span></label><input type="range" id="share" min="10" max="50" step="5" value="25"></div>
       <div class="out" id="reb-out"></div>
       <p class="note">Demo pool: the 40 campuses with the most engagement before protests, standing in for certified campuses. Simulated amounts run far above real claims.</p>
     </div>
     <div>
-      <h3>Actual damage as a share of expected, 2023/24 to 2025/26</h3>
-      <div class="bars" id="reb-bars"></div>
-      <div class="luck"><h3 style="margin-top:26px">Why the group: the luck range narrows as campuses are judged together</h3><p class="note" style="margin:4px 0 0">Blue bar: where 8 in 10 normal 3-year results land. Small figure: chance luck alone shows an 18% drop.</p><div class="fig"><svg id="luck" role="img" aria-label="Luck range by number of campuses judged together"></svg></div></div>
+      <div id="bars-box"><h3>Actual damage as a share of expected, 2023/24 to 2025/26</h3>
+      <div class="bars" id="reb-bars"></div></div>
+      <div class="luck" id="luck-box"><h3 style="margin-top:26px">Why the group: the luck range narrows as campuses are judged together</h3><p class="note" style="margin:4px 0 0">Blue bar: where 8 in 10 normal 3-year results land. Small figure: chance luck alone shows an 18% drop.</p><div class="fig"><svg id="luck" role="img" aria-label="Luck range by number of campuses judged together"></svg></div></div>
     </div>
   </div>
   <h3 style="margin-top:28px">How the rebate pool splits, ten largest shares</h3>
@@ -183,10 +317,11 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
 .rd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,44px)}
 .rd textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;line-height:1.5;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.res{background:var(--panel);border-radius:12px;padding:clamp(16px,2vw,24px)}
-.res .big{font:700 clamp(44px,6vw,72px)/1 "Inter Tight",Inter,sans-serif}
+.res{background:var(--panel);border-radius:14px;padding:clamp(16px,2vw,24px)}
+.res .big{font:800 clamp(48px,6.4vw,80px)/1 "Inter Tight",Inter,sans-serif}
+.res .lab{font-weight:600;margin-top:4px}
 .gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--good),var(--track) 50%,var(--bad));position:relative;margin:16px 0 6px}
-.gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px;transition:left .35s ease}
+.gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px;transition:left .6s cubic-bezier(.3,1.4,.5,1)}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
 .hl{line-height:2;margin-top:16px}
 .hl mark{border-radius:4px;padding:1px 3px;color:inherit}
@@ -194,19 +329,21 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
 .ws h4{margin:0 0 4px;font-size:14px}.ws ol{margin:0;padding-left:20px}
 @media(max-width:860px){.rd{grid-template-columns:1fr}}
 </style>
-<section class="view band" id="v-reader" aria-label="Report reader" hidden><div class="wrap">
-  <div class="rd">
+<section class="view band" id="v-reader" aria-label="Freedom check" hidden><div class="wrap">
+  <div class="say" data-say="reader"></div>
+  <ul class="how"><li><b>Why it matters</b>A peaceful protest never counts against a campus. Sasria counts damage, never protest</li><li><b>What it does</b>Reads a protest report and gives the chance the protest turned violent</li><li><b>How good</b>81% right on 171 reports it never saw in training</li></ul>
+  <div class="rd" id="reader-box">
     <div>
       <h2>Model 1 reads a protest report and rates it violent or peaceful</h2>
-      <p>The same model as notebook 03, running in your browser: 81% correct on 171 reports it never saw in training. Sasria would use it to count how many protests at each campus stay peaceful.</p>
+      <p>The same model as notebook 03, running in your browser. Type or paste any report, or pick an example.</p>
       <label for="txt" style="font-weight:600">Protest report</label>
       <textarea id="txt"></textarea>
       <div class="chips" id="chips"></div>
-      <button class="btn" id="go" type="button">Rate this report</button>
     </div>
     <div class="res" aria-live="polite">
       <div class="note">Chance the protest turned violent</div>
       <div class="big" id="p-big">0%</div>
+      <div class="lab" id="p-lab"></div>
       <div class="gauge"><i id="p-pin" style="left:0"></i></div>
       <div class="scale"><span>Peaceful</span><span>Violent</span></div>
       <div class="hl" id="hl"></div>
@@ -220,21 +357,24 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
 .cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,44px);align-items:start}
 .fld{margin-top:14px}.fld label{display:block;font-weight:600;margin-bottom:6px}
 .fld input{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
-.equal{background:var(--band);color:var(--bandink);border-radius:12px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
-.equal b{display:block;font:700 clamp(40px,5vw,64px)/1 "Inter Tight",Inter,sans-serif;color:var(--seal)}
+.equal{background:var(--band);color:var(--bandink);border-radius:14px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
+.equal b{display:block;font:800 clamp(44px,5.6vw,70px)/1 "Inter Tight",Inter,sans-serif;color:var(--seal)}
 .equal p{margin:8px 0 0;color:#cfe3d8}
+.people{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
+.people i{width:9px;height:14px;border-radius:5px 5px 2px 2px;background:var(--seal);opacity:.9;animation:dotin .4s both}
 .dmg .bar{grid-template-columns:minmax(9em,15em) 1fr 6.5em}
 .dmg .t i{background:var(--bad)}
 </style>
 <section class="view band" id="v-cost" aria-label="Who pays for the fire" hidden><div class="wrap">
-  <div class="cost">
+  <div class="say" data-say="cost"></div>
+  <div class="cost" id="cost-box">
     <div>
       <h2>Every rand spent on repairs is a rand not spent on students</h2>
       <div class="fld"><label for="amt">Damage in rand</label><input id="amt" type="number" inputmode="numeric" min="0" step="100000" value="15000000"></div>
       <div class="chips" id="presets"></div>
       <div class="fld"><label for="alw">Monthly allowance per student, rand</label><input id="alw" type="number" inputmode="numeric" min="1" value="316"></div>
       <p class="note">R316 is the NSFAS personal care allowance per month (July 2026, government statement). Change it to price any other allowance.</p>
-      <div class="equal" aria-live="polite"><b id="eq-n">0</b><p id="eq-t"></p></div>
+      <div class="equal" aria-live="polite"><b id="eq-n">0</b><p id="eq-t"></p><div class="people" id="people" aria-hidden="true"></div><p class="note" style="color:#a9cbbd" id="people-k"></p></div>
     </div>
     <div class="dmg">
       <h3>Recorded damage from student protests, real figures</h3>
@@ -249,12 +389,56 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
 .foot{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
 .foot a{color:var(--ink)}
+.tour{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--band);color:var(--bandink);box-shadow:0 -12px 40px rgba(0,0,0,.28);animation:barup .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes barup{from{transform:translateY(100%)}}
+.tour[hidden]{display:none}
+.tour .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:center;padding:14px max(5vw,16px) 16px}
+.tour .n{font-size:13px;color:#a9cbbd}
+.tour h3{font-size:20px;color:var(--seal);margin:2px 0 4px}
+.tour p{margin:0;font-size:16px;line-height:1.5;max-width:90ch}
+.tour .bar2{position:absolute;left:0;top:0;height:4px;background:var(--seal);transition:width .4s}
+.tour .nav{display:flex;gap:10px;align-items:center}
+.tour .nav button{min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;cursor:pointer;border:1.5px solid rgba(230,245,200,.5);background:none;color:inherit}
+.tour .nav button.next{background:var(--seal);color:#00352d;border-color:var(--seal);min-width:110px}
+.tour .nav button:disabled{opacity:.4;cursor:default}
+.tour .nav .x{width:48px;padding:0;font-size:22px}
+body.touring{padding-bottom:190px}
+.spot{position:relative;z-index:4;border-radius:14px;box-shadow:0 0 0 4px var(--good),0 0 0 12px color-mix(in srgb,var(--good) 22%,transparent);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px var(--good),0 0 0 20px color-mix(in srgb,var(--good) 6%,transparent)}}
+#figs.spot{box-shadow:0 0 0 4px var(--seal),0 0 0 12px rgba(230,245,200,.2)}
+@media(max-width:700px){.tour .wrap{grid-template-columns:1fr;padding:12px 16px}.tour h3{font-size:18px}.tour p{font-size:15px}.tour .nav{justify-content:space-between}body.touring{padding-bottom:300px}}
 </style>
 <footer class="foot band"><div class="wrap">
   <div><b style="color:var(--ink)">Team Eduvators</b><br>Thabang Manyama (team lead), Katlego Bopape, Zwayi Mbokane, Unarine Luvhengo</div>
-  <div>Models: report reader (logistic regression on 855 ISS reports), damage calculator (two-part GLM on Sasria's simulated data). Code and notebooks: <a href="https://github.com/Don4chnge/eduvators-tvet-pulse.">github.com/Don4chnge/eduvators-tvet-pulse.</a></div>
-  <div>Sasria datasets are simulated by the organisers: patterns only, not real events. The 25% rebate and the measure thresholds are team examples for Sasria to set.</div>
+  <div>Models: report reader (logistic regression on 855 ISS reports), escalation checker, damage calculator (two-part GLM on Sasria's simulated data). Code and notebooks: <a href="https://github.com/Don4chnge/eduvators-tvet-pulse.">github.com/Don4chnge/eduvators-tvet-pulse.</a></div>
+  <div>Sasria datasets are simulated by the organisers: patterns only, not real events. The 25% rebate and the measure thresholds are team examples for Sasria to set. Campus scenes are drawings, not photographs.</div>
 </div></footer>
+
+<aside class="tour" id="tour" hidden aria-live="polite" aria-label="Presentation guide">
+  <i class="bar2" id="t-bar"></i>
+  <div class="wrap">
+    <div><span class="n" id="t-n"></span><h3 id="t-h"></h3><p id="t-p"></p></div>
+    <div class="nav"><button type="button" id="t-back">Back</button><button type="button" class="next" id="t-next">Next</button><button type="button" class="x" id="t-x" aria-label="Close the presentation">×</button></div>
+  </div>
+</aside>
+
+<script type="application/json" id="tour-data">[
+{"tab":"idea","el":"#hero","h":"The problem","say":"Students protest about fees, funding and living conditions every year. Most protests stay peaceful. Some turn violent, buildings burn, and Sasria, the state insurer for riot damage, pays the bill. Every rand of it leaves education."},
+{"tab":"idea","el":"#flow","h":"Our idea","say":"Nobody stops a protest, and we do not try. Sasria rewards campuses which listen before protests turn violent. A campus runs five measures, damage falls, and Sasria shares the saving with the campus."},
+{"tab":"idea","el":"#measures","h":"The five measures","say":"Answer complaints on time. Offer mediation before protests. Publish NSFAS and fee payment dates. Run fair SRC elections with trained marshals. Talk about the cost of damage at registration. Sasria's own 2026 policy asks for extra risk measures and never defines them. These five fill the gap."},
+{"tab":"idea","el":"#gains","h":"Everyone gains","say":"Sasria pays fewer claims. The campus gets full cover with no excess and faster payments. Students get money in a fund the SRC co-runs, and a peaceful protest never counts against anyone."},
+{"tab":"idea","el":"#models","h":"Three models","say":"Model 1 reads protest reports. Model 2 showed violence is close to impossible to predict, so we stopped predicting strikes. Model 3, our main model, works out the damage each campus should expect."},
+{"tab":"campus","el":"#cert","h":"Check one campus","say":"Here is UJ Soweto Campus. Model 3 uses only things a campus cannot control: student numbers, funding delays, poverty and the value of its buildings. From those, it expects R129 million of damage over three years."},
+{"tab":"campus","el":"#track-box","h":"Luck or good work?","say":"The green band is luck: 8 in 10 normal three-year periods land inside it. The diamond is real damage, R32 million. Soweto sits below its band, better than luck explains."},
+{"tab":"campus","el":"#c-ms","h":"The checklist","say":"Three measures show up in Sasria's data. Soweto meets all three. The other two come from campus reports, and the SRC signs them off. So the stamp appears."},
+{"tab":"campus","el":"#strip-box","h":"All 120 campuses","say":"Each diamond is a campus. Green beat its luck band. Red did worse, and Sasria offers those campuses a review visit, never a penalty for protest. Click any diamond to open its campus."},
+{"tab":"rebate","el":"#bars-box","h":"Judge the group","say":"The 40 campuses with the most engagement before protests claimed 64% of their expected damage. The other 80 claimed 132%. Same model, same years, a big gap."},
+{"tab":"rebate","el":"#luck-box","h":"Why a group and not one campus","say":"For one campus, luck alone shows an 18% drop more than half the time. For 40 campuses, only 9% of the time. So the rebate goes to the group, where good work shows through the luck."},
+{"tab":"rebate","el":"#share-box","h":"The rebate","say":"Move the slider. At 25%, the group shares about R198 million and Sasria keeps about R593 million of the saving. These amounts come from simulated data. The share is Sasria's choice."},
+{"tab":"reader","el":"#reader-box","h":"The freedom check","say":"A peaceful protest never counts against a campus. Model 1 reads each protest report and rates it violent or peaceful. It got 81% right on reports it never saw. Watch the words light up: red pushes towards violent, green towards peaceful."},
+{"tab":"cost","el":"#cost-box","h":"Who pays for the fire","say":"The 2018 Maluti TVET fire cost R15 million. At R316 a month, the money equals about 47,000 months of the NSFAS personal care allowance. Damage money is student money."},
+{"tab":"idea","el":"#figs","h":"The ask","say":"Campuses which engage most claim 82% of expected damage. Those which engage least claim 124%. Sasria saves about 14% after paying the rebate, campuses get money back, and students keep the right to protest. We ask Sasria to pilot the certificate."}
+]</script>
 
 <script>
 {
@@ -262,119 +446,182 @@ const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const rm = v => "R" + (v >= 100 ? Math.round(v) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + "m";
 const pct = v => Math.round(v * 100) + "%";
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-
-/* the seal: security-print guilloche, drawn once */
-const seal = () => {
-  const curve = (R, r, d, n, rot) => {
-    let p = "";
-    for (let i = 0; i <= 720; i++) {
-      const t = i / 720 * 2 * Math.PI * n;
-      const x = (R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t);
-      const y = (R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t);
-      const a = rot, X = x * Math.cos(a) - y * Math.sin(a), Y = x * Math.sin(a) + y * Math.cos(a);
-      p += (i ? "L" : "M") + X.toFixed(1) + " " + Y.toFixed(1);
-    }
-    return p;
-  };
-  let g = "";
-  for (let k = 0; k < 6; k++) g += `<path d="${curve(120, 32, 46 - k * 3, 4, k * 0.1)}" fill="none" stroke="#e6f5c8" stroke-opacity="${0.55 - k * 0.06}" stroke-width="0.8"/>`;
-  for (let k = 0; k < 4; k++) g += `<path d="${curve(150, 30, 20 + k * 4, 3, k * 0.13)}" fill="none" stroke="#7fd1b0" stroke-opacity="0.35" stroke-width="0.7"/>`;
-  g += `<circle r="62" fill="#00463c" stroke="#e6f5c8" stroke-width="1.5"/><circle r="55" fill="none" stroke="#e6f5c8" stroke-opacity=".5" stroke-dasharray="2 3"/>`;
-  g += `<text y="-8" text-anchor="middle" style="font:700 15px 'Inter Tight',sans-serif;fill:#e6f5c8;stroke:none">Safe Campus</text><text y="14" text-anchor="middle" style="font:600 12px Inter,sans-serif;fill:#cfe3d8;stroke:none">Certificate</text><text y="32" text-anchor="middle" style="font:500 10px Inter,sans-serif;fill:#9cc7b6;stroke:none">SRC co-signed</text>`;
-  $("#seal").innerHTML = g;
-};
-seal();
-
-const REAL = [["University of Fort Hare, 2025 (preliminary)", 250], ["University of Johannesburg, 2015 to 2016", 120.3], ["University of KwaZulu-Natal, 2015 to 2016", 82], ["North-West University, 2015 to 2016", 54], ["University of the Western Cape, 2015 to 2016", 46], ["Maluti TVET College, 2018 fire", 15], ["Nelson Mandela Metropolitan University, 2015 to 2016", 6.6], ["Tshwane University of Technology, 2015 to 2016", 5.1], ["University of Zululand, 2015 to 2016", 4.5], ["University of Cape Town, February 2016", 3.2]];
-const EXAMPLES = [["Violent example", "Students blocked the main road with burning tyres after allowances were not paid. Police fired rubber bullets and arrested twelve students."], ["Peaceful example", "Students marched peacefully to the campus office and handed over a memorandum about late allowance payments."], ["Mixed example", "Residents and students gathered outside the municipal offices. Some threw stones before police dispersed the crowd, while others marched with a memorandum."]];
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let D = null, cur = 0, list = [];
 
+/* ---------- drawn campus scenes ---------- */
+const hall = (x, g, w, h, c) => { const n = Math.max(4, Math.floor(w / 34)), cw = w / (n * 2 + 1); let cols = ""; for (let i = 0; i < n; i++) { const cx = x + cw * (2 * i + 1); cols += `<rect x="${cx}" y="${g - h + 24}" width="${cw}" height="${h - 44}" fill="${c.col}"/><rect x="${cx + cw * .62}" y="${g - h + 24}" width="${cw * .38}" height="${h - 44}" fill="${c.sh}" opacity=".55"/>`; } return `<rect x="${x}" y="${g - h}" width="${w}" height="${h}" fill="${c.wall}"/><rect x="${x}" y="${g - h}" width="${w}" height="6" fill="${c.lit}"/><polygon points="${x - 14},${g - h} ${x + w / 2},${g - h - h * .34} ${x + w + 14},${g - h}" fill="${c.roof}"/><polygon points="${x + w / 2},${g - h - h * .34} ${x + w + 14},${g - h} ${x + w / 2},${g - h}" fill="${c.sh}" opacity=".35"/>${cols}<rect x="${x + w / 2 - 16}" y="${g - 46}" width="32" height="26" fill="${c.dark}"/><rect x="${x - 20}" y="${g - 20}" width="${w + 40}" height="10" fill="${c.lit}"/><rect x="${x - 34}" y="${g - 10}" width="${w + 68}" height="10" fill="${c.wall}"/>`; };
+const tower = (x, g, w, h, c) => `<rect x="${x}" y="${g - h}" width="${w}" height="${h}" fill="${c.wall}"/><rect x="${x + w * .6}" y="${g - h}" width="${w * .4}" height="${h}" fill="${c.sh}" opacity=".45"/><polygon points="${x - 6},${g - h} ${x + w / 2},${g - h - w * 1.1} ${x + w + 6},${g - h}" fill="${c.roof}"/><circle cx="${x + w / 2}" cy="${g - h + w * .6}" r="${w * .3}" fill="#fbf7ea" stroke="${c.dark}" stroke-width="3"/><path d="M${x + w / 2} ${g - h + w * .6}v-${w * .2}M${x + w / 2} ${g - h + w * .6}h${w * .15}" stroke="${c.dark}" stroke-width="3"/>${[0.35, 0.55, 0.75].map(f => `<rect x="${x + w * .38}" y="${g - h + h * f}" width="${w * .24}" height="${h * .1}" rx="${w * .12}" fill="${c.dark}"/>`).join("")}`;
+const block = (x, g, w, h, c) => { let win = ""; for (let r = 0; r < Math.floor(h / 30) - 1; r++) for (let k = 0; k < Math.floor(w / 26); k++) win += `<rect x="${x + 10 + k * 26}" y="${g - h + 16 + r * 30}" width="16" height="18" fill="${c.win}" opacity="${0.55 + ((r * 7 + k * 3) % 5) * .09}"/>`; return `<rect x="${x}" y="${g - h}" width="${w}" height="${h}" fill="${c.wall2 || c.wall}"/>${win}<rect x="${x + w - w * .22}" y="${g - h}" width="${w * .22}" height="${h}" fill="${c.sh}" opacity=".4"/><rect x="${x}" y="${g - h}" width="${w}" height="5" fill="${c.lit}"/>`; };
+const dome = (x, g, r, c) => `<rect x="${x - r}" y="${g - r * 1.3}" width="${r * 2}" height="${r * 1.3}" fill="${c.wall}"/><path d="M${x - r * .9} ${g - r * 1.3}a${r * .9} ${r * .9} 0 0 1 ${r * 1.8} 0z" fill="${c.roof}"/><path d="M${x} ${g - r * 2.2}a${r * .9} ${r * .9} 0 0 1 ${r * .9} ${r * .9}h-${r * .9}z" fill="${c.sh}" opacity=".35"/>`;
+const tree = (k, x, g, s) => {
+  const T = `<rect x="${x - 4 * s}" y="${g - 50 * s}" width="${8 * s}" height="${50 * s}" fill="#4a3426"/>`;
+  if (k === "oak") return T + `<circle cx="${x}" cy="${g - 72 * s}" r="${38 * s}" fill="#2f5e3a"/><circle cx="${x - 26 * s}" cy="${g - 56 * s}" r="${26 * s}" fill="#2a5534"/><circle cx="${x + 24 * s}" cy="${g - 60 * s}" r="${28 * s}" fill="#356b41"/><circle cx="${x - 10 * s}" cy="${g - 88 * s}" r="${16 * s}" fill="#4f8a57" opacity=".7"/>`;
+  if (k === "jac") return T + `<circle cx="${x}" cy="${g - 74 * s}" r="${36 * s}" fill="#7d5fc4"/><circle cx="${x - 28 * s}" cy="${g - 60 * s}" r="${24 * s}" fill="#6c50b0"/><circle cx="${x + 26 * s}" cy="${g - 62 * s}" r="${26 * s}" fill="#8d70d4"/><circle cx="${x - 8 * s}" cy="${g - 92 * s}" r="${16 * s}" fill="#b69cf0" opacity=".8"/>`;
+  if (k === "palm") return `<path d="M${x} ${g}q${10 * s} -${60 * s} -${6 * s} -${120 * s}" stroke="#6b4f35" stroke-width="${8 * s}" fill="none"/>` + [-160, -120, -80, -40, 0, 30].map(a => { const r = a * Math.PI / 180, ex = Math.cos(r) * 70 * s, ey = Math.sin(r) * 34 * s + 26 * s; return `<path d="M${x - 6 * s} ${g - 120 * s}q${ex * .5} ${-22 * s} ${ex} ${ey}" stroke="#2f6b3f" stroke-width="${7 * s}" fill="none" stroke-linecap="round"/>`; }).join("");
+  return `<path d="M${x} ${g}l${2 * s} -${50 * s}l${-18 * s} -${14 * s}M${x + 2 * s} ${g - 50 * s}l${16 * s} -${16 * s}" stroke="#4a3426" stroke-width="${6 * s}" fill="none"/><ellipse cx="${x}" cy="${g - 70 * s}" rx="${62 * s}" ry="${14 * s}" fill="#4d6b2f"/><ellipse cx="${x + 8 * s}" cy="${g - 74 * s}" rx="${40 * s}" ry="${7 * s}" fill="#6f8f45" opacity=".8"/>`;
+};
+const people = g => [0, 9, 19, 28, 37].map((d, i) => `<g class="walk" style="animation-delay:-${d}s;animation-duration:${42 + i * 5}s"><circle cx="0" cy="${g - 34}" r="6" fill="#1d2b27"/><rect x="-6" y="${g - 27}" width="12" height="20" rx="5" fill="${["#c24d3a", "#2f5f9e", "#e0a33a", "#3f7f5d", "#7a4f9a"][i]}"/><rect x="-5" y="${g - 9}" width="4" height="9" fill="#1d2b27"/><rect x="1" y="${g - 9}" width="4" height="9" fill="#1d2b27"/></g>`).join("");
+const clouds = () => [[120, 0, 1], [700, -30, .8], [1250, -60, 1.2]].map(([x, d, s]) => `<g class="cloud" style="animation-delay:${d}s"><g transform="translate(${x} ${110 + s * 30}) scale(${s})"><ellipse cx="0" cy="0" rx="70" ry="22" fill="#fff" opacity=".85"/><ellipse cx="34" cy="-14" rx="40" ry="24" fill="#fff" opacity=".85"/><ellipse cx="-30" cy="-8" rx="32" ry="18" fill="#fff" opacity=".8"/></g></g>`).join("");
+const stone = {wall: "#e8dfc9", lit: "#f7f1e1", col: "#f4ecd8", sh: "#9d8f74", roof: "#b9ad93", dark: "#3c3a33", win: "#8fb6cf"};
+const brick = {wall: "#a9583f", lit: "#c87a5c", col: "#e6d5bd", sh: "#5f2c1f", roof: "#6e3526", dark: "#2b1d17", win: "#e9d7a8"};
+const glass = {wall: "#d7dfe2", wall2: "#5d7f93", lit: "#dfe9ee", col: "#eee", sh: "#2b4656", roof: "#9aaab3", dark: "#22323a", win: "#bfe1f2"};
+const SCENES = [
+  {prov: "Western Cape", label: "Western Cape campuses, such as UCT, UWC, CPUT and Stellenbosch", sky: ["#7fb9df", "#f6e6c2"], sun: [1320, 150, "#fff4c9"],
+    far: `<path d="M-60 520L160 470L330 300L520 286L860 282L960 300L1060 240L1170 330L1320 430L1660 470V800H-60Z" fill="#617f8c"/><path d="M330 300L520 286L860 282L960 300L900 306L560 300Z" fill="#8fadb8"/><path d="M-60 560Q400 520 800 545T1660 530V800H-60Z" fill="#7d9a86"/>`,
+    mid: () => block(250, 640, 200, 170, glass) + hall(620, 640, 420, 190, stone) + tower(1160, 640, 70, 250, stone), trees: [["oak", 520, 1.3], ["oak", 1090, 1.1], ["oak", 1360, 1.45], ["oak", 120, 1.2], ["oak", 1520, 1.2]], ground: "#5f8a52"},
+  {prov: "Gauteng", label: "Gauteng campuses, such as Wits, UJ, TUT and Pretoria", sky: ["#e7a45c", "#fbe2b0"], sun: [380, 260, "#fff1c4"],
+    far: [[40, 140], [140, 220], [230, 170], [330, 260], [420, 190], [900, 210], [990, 300], [1080, 230], [1300, 180], [1420, 250], [1520, 160]].map(([x, h]) => `<rect x="${x}" y="${560 - h}" width="80" height="${h}" fill="#a38a7a" opacity=".75"/>`).join("") + `<rect x="1170" y="180" width="18" height="380" fill="#8f7a6c"/><circle cx="1179" cy="200" r="22" fill="#8f7a6c"/><path d="M520 560L620 470L780 470L880 560Z" fill="#d9c08a"/><path d="M-60 560H1660V800H-60Z" fill="#b39a6c"/>`,
+    mid: () => block(240, 640, 260, 230, glass) + hall(640, 640, 380, 170, stone) + dome(1240, 640, 70, stone) + block(1330, 640, 180, 150, glass), trees: [["jac", 560, 1.4], ["jac", 1100, 1.25], ["jac", 150, 1.2], ["jac", 1540, 1.35], ["jac", 1010, 1]], ground: "#7c8f4f"},
+  {prov: "KwaZulu-Natal", label: "KwaZulu-Natal campuses, such as UKZN, DUT, Mangosuthu and Zululand", sky: ["#5aa6d6", "#dff0f4"], sun: [1180, 130, "#fffbe6"],
+    far: `<rect x="-60" y="455" width="1720" height="110" fill="#3b8db3"/>${[470, 495, 520, 545].map((y, i) => `<path d="M${-40 + i * 90} ${y}h${220 + i * 30}M${700 + i * 60} ${y + 6}h180" stroke="#a9d8ea" stroke-width="3" opacity=".7"/>`).join("")}<path d="M-60 470Q200 380 420 450T900 455L900 470H-60Z" fill="#4f7f5e"/><path d="M-60 560Q500 520 900 548T1660 535V800H-60Z" fill="#6c9a5d"/>`,
+    mid: () => hall(260, 640, 300, 150, stone) + tower(700, 640, 80, 300, brick) + block(860, 640, 260, 190, glass) + block(1180, 640, 160, 130, stone), trees: [["palm", 600, 1.3], ["palm", 1400, 1.45], ["palm", 160, 1.2], ["palm", 1560, 1.1], ["palm", 1140, 1]], ground: "#5d8f4c"},
+  {prov: "Eastern Cape", label: "Eastern Cape campuses, such as Fort Hare, Walter Sisulu, Rhodes and Nelson Mandela", sky: ["#3f5f8f", "#f3b779"], sun: [1240, 330, "#ffd99a"],
+    far: `<path d="M-60 500Q200 400 480 470T1000 440T1660 460V800H-60Z" fill="#6d8a5c"/><path d="M-60 545Q300 490 700 530T1660 515V800H-60Z" fill="#87a465"/>`,
+    mid: () => hall(330, 640, 360, 170, brick) + dome(860, 640, 64, brick) + block(1000, 640, 220, 140, brick) + tower(1290, 640, 64, 220, brick), trees: [["acacia", 200, 1.5], ["acacia", 760, 1.1], ["acacia", 1450, 1.6], ["acacia", 1600, 1.1]], ground: "#7d9a55"}
+];
+const sceneSVG = (s, i) => {
+  const g = 640;
+  return `<svg class="scene${i === 0 ? " on" : ""}" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.sky[0]}"/><stop offset="1" stop-color="${s.sky[1]}"/></linearGradient><radialGradient id="sg${i}"><stop offset="0" stop-color="${s.sun[2]}"/><stop offset="1" stop-color="${s.sun[2]}" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1600" height="800" fill="url(#sk${i})"/><circle cx="${s.sun[0]}" cy="${s.sun[1]}" r="190" fill="url(#sg${i})"/><circle cx="${s.sun[0]}" cy="${s.sun[1]}" r="52" fill="${s.sun[2]}"/>${clouds()}
+    <g class="far">${s.far}</g>
+    <g class="mid">${s.mid()}${s.trees.map(t => tree(t[0], t[1], g, t[2])).join("")}</g>
+    <path d="M-60 ${g}H1660V800H-60Z" fill="${s.ground}"/><path d="M-60 ${g + 18}H1660V${g + 44}H-60Z" fill="#d8cdb4" opacity=".75"/>${people(g + 40)}</svg>`;
+};
+$("#scenes").innerHTML = SCENES.map(sceneSVG).join("");
+$("#dots").innerHTML = SCENES.map((s, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="${esc(s.prov)} scene"><i></i></button>`).join("");
+let si = 0, stimer = null;
+const setScene = i => {
+  si = (i + SCENES.length) % SCENES.length;
+  document.querySelectorAll(".scene").forEach((e, k) => e.classList.toggle("on", k === si));
+  document.querySelectorAll("#dots button").forEach((b, k) => b.setAttribute("aria-pressed", k === si));
+  const n = list.filter(c => c.prov === SCENES[si].prov).length;
+  $("#scap-t").textContent = `Drawing: ${SCENES[si].label}` + (n ? `. ${n} campuses in the data.` : ".");
+};
+const autoScene = () => { clearInterval(stimer); if (!still) stimer = setInterval(() => setScene(si + 1), 8000); };
+$("#dots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setScene([...b.parentNode.children].indexOf(b)); autoScene(); });
+setScene(0); autoScene();
+
+/* ---------- count-up numbers ---------- */
+const countUp = (el, to, fmt, ms = 1400) => {
+  if (still) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const tick = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+};
+
+/* ---------- the five measures ---------- */
+const MS = [
+  ["Answer complaints on time", "Every student complaint answered within 14 days.", "Checked in the data", `<circle cx="17" cy="17" r="13" fill="none" stroke="var(--good)" stroke-width="3"/><path d="M17 9v8l6 4" stroke="var(--good)" stroke-width="3" fill="none" stroke-linecap="round"/>`],
+  ["Offer mediation first", "A mediator on the table before any protest starts.", "Checked in the data", `<path d="M4 8h16v10H11l-5 5v-5H4z" fill="var(--good)"/><path d="M14 14h16v10h-2v5l-5-5h-9z" fill="none" stroke="var(--good)" stroke-width="2.5"/>`],
+  ["Publish payment dates", "NSFAS and fee payment dates out in the open.", "Campus reports, SRC signs", `<rect x="4" y="7" width="26" height="23" rx="3" fill="none" stroke="var(--good)" stroke-width="3"/><path d="M4 14h26M11 4v6M23 4v6" stroke="var(--good)" stroke-width="3"/><circle cx="17" cy="22" r="3" fill="var(--good)"/>`],
+  ["Fair elections, named marshals", "Fair SRC elections, named march leaders, trained marshals.", "Campus reports, SRC signs", `<path d="M8 15l6-8 6 4-6 8z" fill="var(--good)"/><rect x="4" y="20" width="26" height="10" rx="2" fill="none" stroke="var(--good)" stroke-width="3"/>`],
+  ["Cost talks at registration", "Students hear what damage costs, and who pays.", "Checked in the data", `<path d="M5 13h6l10-7v22l-10-7H5z" fill="var(--good)"/><path d="M25 11q4 6 0 12" stroke="var(--good)" stroke-width="3" fill="none"/>`]];
+$("#ms5").innerHTML = MS.map(m => `<li><svg viewBox="0 0 34 34" aria-hidden="true">${m[3]}</svg><h3>${m[0]}</h3><p>${m[1]}</p><em>${m[2]}</em></li>`).join("");
+
+/* ---------- headline figures ---------- */
+const figs = () => {
+  const e = D.engagement, b = D.business;
+  const less = 100 - 100 * b["Claims if every campus engaged like the top third"] / b["Claims today, 3 years (R million)"];
+  const rows = [[e["High engagement"], "%", "of expected damage at campuses which engage most before protests"], [e["Low engagement"], "%", "of expected damage at campuses which engage least"], [less, "% less", "damage claimed if every campus engaged like the top third"], [b["Net saving (% of claims today)"], "%", "net saving for Sasria after paying a 25% rebate"]];
+  $("#figs").innerHTML = rows.map(r => `<div><span class="fig-n" data-to="${r[0]}" data-suf="${r[1]}">0${r[1]}</span><span class="l">${r[2]}</span></div>`).join("");
+  document.querySelectorAll("#figs .fig-n").forEach((el, i) => setTimeout(() => countUp(el, +el.dataset.to, v => Math.round(v) + el.dataset.suf), 500 + i * 150));
+};
+
+/* ---------- campus view ---------- */
 const status = c => c.act < c.lo ? "below" : c.act > c.hi ? "above" : "inside";
 const COL = {below: "--good", inside: "--soft", above: "--bad"};
 const VERDICT = {below: "Better than luck allows: below its luck range", inside: "Inside its luck range: the result fits chance", above: "Worse than luck allows: Sasria offers a review visit"};
-
-const figs = () => {
-  const e = D.engagement, b = D.business;
-  const rows = [[pct(e["High engagement"] / 100), "of expected damage at campuses that engage most before protests"], [pct(e["Low engagement"] / 100), "of expected damage at campuses that engage least"], [Math.round(100 - 100 * b["Claims if every campus engaged like the top third"] / b["Claims today, 3 years (R million)"]) + "% fewer", "claims if every campus engaged like the top third"], [Math.round(b["Net saving (% of claims today)"]) + "%", "net saving for Sasria after paying a 25% rebate"]];
-  $("#figs").innerHTML = rows.map(r => `<div><span class="fig-n">${r[0]}</span><span>${r[1]}</span></div>`).join("");
-};
-
-/* campus view */
+const certified = c => c.onTime >= D.thresholds.onTime && c.med >= D.thresholds.med && c.camp >= D.thresholds.camp;
+let anim = true;
 const track = () => {
   const s = $("#track"), c = list[cur]; if (!c) return;
   const W = s.clientWidth, H = s.clientHeight, L = 16, Rm = 16, y = H * 0.52; if (W < 60) return;
   const mx = Math.max(c.hi, c.act, c.exp) * 1.08, x = v => L + v / mx * (W - L - Rm);
-  const st = status(c), col = `var(${COL[st]})`;
+  const st = status(c), col = `var(${COL[st]})`, a = anim && !still;
   const ticks = []; const stepv = [1, 2, 5, 10, 20, 50, 100, 200].find(t => mx / t <= (W < 520 ? 4 : 7)) || 500;
   for (let v = 0; v <= mx; v += stepv) ticks.push(v);
   const near = Math.abs(x(c.exp) - x(c.act)) < 120;
+  const anc = px => px > W - 120 ? "end" : px < 120 ? "start" : "middle";
   s.innerHTML = `<rect x="${L}" y="${y - 4}" width="${W - L - Rm}" height="8" rx="4" fill="var(--track)"/>
-    <rect x="${x(c.lo)}" y="${y - 16}" width="${Math.max(2, x(c.hi) - x(c.lo))}" height="32" rx="6" fill="var(--good)" fill-opacity=".18" stroke="var(--good)" stroke-opacity=".5"/>
+    <rect class="${a ? "grow" : ""}" x="${x(c.lo)}" y="${y - 16}" width="${Math.max(2, x(c.hi) - x(c.lo))}" height="32" rx="6" fill="var(--good)" fill-opacity=".18" stroke="var(--good)" stroke-opacity=".5"/>
     ${ticks.map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="${y + 26}" y2="${y + 31}" stroke="var(--soft)"/><text x="${x(v)}" y="${y + 46}" text-anchor="middle" style="fill:var(--soft)">${v}</text>`).join("")}
     <line x1="${x(c.exp)}" x2="${x(c.exp)}" y1="${y - 26}" y2="${y + 22}" stroke="var(--ink)" stroke-width="3"/>
-    <text x="${x(c.exp)}" y="${y - 34}" text-anchor="${x(c.exp) > W - 120 ? "end" : x(c.exp) < 120 ? "start" : "middle"}" style="font-weight:600">Expected ${rm(c.exp)}</text>
-    <rect x="${x(c.act) - 8}" y="${y - 8}" width="16" height="16" transform="rotate(45 ${x(c.act)} ${y})" fill="${col}" stroke="var(--bg)" stroke-width="2"/>
-    <text x="${x(c.act)}" y="${near ? y - 58 : y - 34}" text-anchor="${x(c.act) > W - 120 ? "end" : x(c.act) < 120 ? "start" : "middle"}" style="font-weight:600;fill:${col}">Actual ${rm(c.act)}</text>
-    <text x="${L}" y="${H - 4}" style="fill:var(--soft)">Luck range ${rm(c.lo)} to ${rm(c.hi)}: 8 in 10 normal 3-year periods land here</text>`;
+    <text x="${x(c.exp)}" y="${y - 34}" text-anchor="${anc(x(c.exp))}" style="font-weight:600">Expected ${rm(c.exp)}</text>
+    <g class="${a ? "drop" : ""}"><rect x="${x(c.act) - 8}" y="${y - 8}" width="16" height="16" transform="rotate(45 ${x(c.act)} ${y})" fill="${col}" stroke="var(--bg)" stroke-width="2"/></g>
+    <text class="${a ? "fade" : ""}" x="${x(c.act)}" y="${near ? y - 58 : y - 34}" text-anchor="${anc(x(c.act))}" style="font-weight:600;fill:${col}">Actual ${rm(c.act)}</text>
+    <text x="${L}" y="${H - 4}" style="fill:var(--soft)">${W < 520 ? `Luck range ${rm(c.lo)} to ${rm(c.hi)}` : `Luck range ${rm(c.lo)} to ${rm(c.hi)}: 8 in 10 normal 3-year periods land here`}</text>`;
 };
 const mark = ok => ok === null ? `<svg viewBox="0 0 20 20" aria-label="Reported by the campus"><circle cx="10" cy="10" r="7" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="3 2"/></svg>` : ok ? `<svg viewBox="0 0 20 20" aria-label="Met"><circle cx="10" cy="10" r="9" fill="var(--good)"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2"/></svg>` : `<svg viewBox="0 0 20 20" aria-label="Not met"><circle cx="10" cy="10" r="9" fill="var(--bad)"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#fff" stroke-width="2.2"/></svg>`;
+const stampSVG = () => { let p = ""; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; p += `<line x1="${Math.cos(a) * 50}" y1="${Math.sin(a) * 50}" x2="${Math.cos(a) * 56}" y2="${Math.sin(a) * 56}" stroke="var(--good)" stroke-width="2"/>`; } return p + `<circle r="46" fill="none" stroke="var(--good)" stroke-width="3"/><circle r="38" fill="none" stroke="var(--good)" stroke-width="1.2" stroke-dasharray="3 3"/><text y="-8" text-anchor="middle" style="font:800 13px 'Inter Tight',sans-serif;fill:var(--good);stroke:none">CERTIFIED</text><text y="10" text-anchor="middle" style="font:600 10px Inter,sans-serif;fill:var(--good);stroke:none">Safe Campus</text><text y="24" text-anchor="middle" style="font:500 9px Inter,sans-serif;fill:var(--good);stroke:none">SRC co-signed</text>`; };
 const campus = () => {
   const c = list[cur], T = D.thresholds; if (!c) return;
+  anim = true;
   $("#campus-pick").value = c.id;
   $("#c-name").textContent = c.name; $("#c-uni").textContent = `${c.uni}, ${c.prov}`;
   const st = status(c);
   $("#c-verdict").innerHTML = `<i style="background:var(${COL[st]})"></i>${esc(VERDICT[st])}`;
   $("#facts").innerHTML = [["Students", c.students.toLocaleString("en-ZA")], ["Setting", c.setting], ["Type", c.type], ["Financially excluded", (c.excl * 100).toFixed(1) + "%"], ["Average funding delay", c.delay + " days"], ["Protests, 3 years", c.protests], ["Engaged before protests", pct(c.eng)], ["Demo rebate pool", c.pool ? "Yes" : "No"]].map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("");
-  $("#c-nums").innerHTML = [[c.often.toFixed(1), "claims expected a year (how often)"], [rm(c.big), "expected size of one claim (how big)"], [rm(c.exp), "expected damage, 3 years"], [pct(c.act / c.exp), "actual as share of expected"]].map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join("");
+  const F = [[c.often, v => v.toFixed(1), "claims expected a year (how often)"], [c.big, rm, "expected size of one claim (how big)"], [c.exp, rm, "expected damage, 3 years"], [c.act / c.exp, pct, "actual as share of expected"]];
+  $("#c-nums").innerHTML = F.map(r => `<div><b>${r[1](r[0])}</b><span>${r[2]}</span></div>`).join("");
+  document.querySelectorAll("#c-nums b").forEach((el, i) => countUp(el, F[i][0], F[i][1], 900));
   const ms = [["Answers complaints within 14 days", c.onTime >= T.onTime, pct(c.onTime) + " of complaints"], ["Offers mediation before protests", c.med >= T.med, pct(c.med) + " of months"], ["Publishes NSFAS and fee payment dates", null, "campus reports"], ["Fair SRC elections, trained marshals", null, "campus reports"], ["Cost talks at registration", c.camp >= T.camp, pct(c.camp) + " attended"]];
   $("#c-ms").innerHTML = ms.map(m => `<li>${mark(m[1])}<span>${esc(m[0])}</span><em>${esc(m[2])}</em></li>`).join("");
   const met = ms.filter(m => m[1] === true).length, need = ms.filter(m => m[1] !== null).length;
-  $("#c-cert").textContent = met === need ? `Meets all ${need} measures held in the data. The SRC co-signs the other two. Demo status.` : `Meets ${met} of the ${need} measures held in the data, so no certificate yet. Demo status: thresholds are team examples (complaints ${pct(T.onTime)}, mediation ${pct(T.med)}, cost talks ${pct(T.camp)}).`;
+  $("#c-cert").textContent = met === need ? `Meets all ${need} measures held in the data. The SRC co-signs the other two. Demo status.` : `Meets ${met} of the ${need} measures held in the data, so no certificate yet. Demo thresholds are team examples: complaints ${pct(T.onTime)}, mediation ${pct(T.med)}, cost talks ${pct(T.camp)}.`;
+  const stp = $("#stamp"); stp.innerHTML = met === need ? stampSVG() : ""; stp.classList.remove("on"); void stp.getBoundingClientRect(); if (met === need) stp.classList.add("on");
   $("#c-sv").innerHTML = [["Know where to complain", c.chan], ["Willing to join dialogue", c.dial], ["Trust the SRC (out of 5)", c.tSrc / 5, c.tSrc.toFixed(1)], ["Trust management (out of 5)", c.tMgmt / 5, c.tMgmt.toFixed(1)]].map(r => `<div class="sv"><div><span>${esc(r[0])}</span><b>${r[2] || pct(r[1])}</b></div><div class="meter"><i style="width:${Math.round(r[1] * 100)}%"></i></div></div>`).join("") + `<p class="note">${c.resp.toLocaleString("en-ZA")} survey responses, 2023/24 to 2025/26.</p>`;
-  track(); strip();
+  track(); strip(); anim = false;
 };
+let stripDone = false;
 const strip = () => {
   const s = $("#strip"); if (!D) return;
   const W = s.clientWidth, H = s.clientHeight, L = 44, Rm = 12, T = 14, B = 30; if (W < 60) return;
   const sorted = [...list].sort((a, b) => a.act / a.exp - b.act / b.exp);
   const lo = 0.02, hi = 8, y = v => T + (1 - (Math.log(Math.max(lo, Math.min(hi, v))) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * (H - T - B);
-  const step = (W - L - Rm) / sorted.length;
-  const grid = [0.05, 0.25, 0.5, 1, 2, 4].map(v => `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v === 1 ? 'stroke="var(--ink)" stroke-width="1.5"' : ""}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" style="fill:var(--soft)">${v * 100}%</text>`).join("");
+  const step = (W - L - Rm) / sorted.length, a = !stripDone && !still;
+  const grid = [0.05, 0.25, 0.5, 1, 2, 4].map(v => `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 1 ? "var(--ink)" : "var(--line)"}" stroke-width="${v === 1 ? 1.5 : 1}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" style="fill:var(--soft)">${v * 100}%</text>`).join("");
   const sel = list[cur];
-  s.innerHTML = grid + sorted.map((c, i) => {
+  s.innerHTML = grid + `<text x="${L + 6}" y="${y(1) - 6}" style="fill:var(--soft)">Actual equals expected</text>` + sorted.map((c, i) => {
     const cx = L + step * (i + 0.5), cy = y(c.act / c.exp), on = c === sel, r = on ? 8 : 4.5;
-    return `<g data-id="${esc(c.id)}" style="cursor:pointer"><rect x="${cx - step / 2}" y="${T}" width="${step}" height="${H - T - B}" fill="transparent"/><rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" transform="rotate(45 ${cx} ${cy})" fill="var(${COL[status(c)]})" stroke="${on ? "var(--ink)" : "var(--bg)"}" stroke-width="${on ? 2.5 : 1}"><title>${esc(c.name + ", " + c.uni + ": " + pct(c.act / c.exp) + " of expected")}</title></rect></g>`;
+    return `<g data-id="${esc(c.id)}" style="cursor:pointer"><rect x="${cx - step / 2}" y="${T}" width="${step}" height="${H - T - B}" fill="transparent"/><g class="${a ? "dot" : ""}" style="animation-delay:${i * 12}ms"><rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" transform="rotate(45 ${cx} ${cy})" fill="var(${COL[status(c)]})" stroke="${on ? "var(--ink)" : "var(--bg)"}" stroke-width="${on ? 2.5 : 1}"><title>${esc(c.name + ", " + c.uni + ": " + pct(c.act / c.exp) + " of expected")}</title></rect></g></g>`;
   }).join("") + `<text x="${L}" y="${H - 8}" style="fill:var(--soft)">Lowest share of expected</text><text x="${W - Rm}" y="${H - 8}" text-anchor="end" style="fill:var(--soft)">Highest</text>`;
+  if (a) stripDone = true;
 };
 
-/* group rebate */
+/* ---------- group rebate ---------- */
+const sum = (a, k) => a.reduce((t, c) => t + c[k], 0);
 const rebate = () => {
   const share = +$("#share").value / 100; $("#share-v").textContent = pct(share);
   const pool = list.filter(c => c.pool), rest = list.filter(c => !c.pool);
-  const sum = (a, k) => a.reduce((t, c) => t + c[k], 0);
   const pr = sum(pool, "act") / sum(pool, "raw"), or = sum(rest, "act") / sum(rest, "raw");
   const saving = Math.max(0, sum(pool, "raw") * (or - pr)), pot = share * saving;
   const b = D.business, cut = b["Claims today, 3 years (R million)"] - b["Claims if every campus engaged like the top third"];
-  $("#reb-out").innerHTML = [[rm(saving), "damage the pool avoided against the other campuses"], [rm(pot), "rebate pool shared by the 40 campuses"], [rm(saving - pot), "Sasria keeps"], [Math.round(100 * (cut - share * cut) / b["Claims today, 3 years (R million)"]) + "%", "Sasria's net saving if every campus engaged like the top third"]].map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join("");
-  const mxv = Math.max(pr, or) * 1.15;
-  $("#reb-bars").innerHTML = [["Certified pool (40, demo)", pr, "var(--good)"], ["Other campuses (80)", or, "var(--bad)"]].map(r => `<div class="bar"><span>${r[0]}</span><div class="t"><i style="width:${r[1] / mxv * 100}%;background:${r[2]}"></i><u style="left:${100 / mxv}%"></u></div><b>${pct(r[1])}</b></div>`).join("") + `<p class="note">Dashed line: actual equals expected.</p>`;
-  const rows = pool.map(c => ({c, r: pot * c.raw / sum(pool, "raw")})).sort((a, b2) => b2.r - a.r).slice(0, 10);
+  $("#reb-out").innerHTML = [[rm(saving), "damage the pool avoided against the other campuses"], [rm(pot), "rebate shared by the 40 campuses"], [rm(saving - pot), "Sasria keeps"], [Math.round(100 * (cut - share * cut) / b["Claims today, 3 years (R million)"]) + "%", "Sasria's net saving if every campus engaged like the top third"]].map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join("");
+  const rows = pool.map(c => ({c, r: pot * c.raw / sum(pool, "raw")})).sort((x, y2) => y2.r - x.r).slice(0, 10);
   $("#pool-t tbody").innerHTML = rows.map(o => `<tr><td>${esc(o.c.name)}, ${esc(o.c.uni)}</td><td class="n">${rm(o.c.raw)}</td><td class="n">${rm(o.c.act)}</td><td class="n">${rm(o.r)}</td></tr>`).join("");
 };
+const rebateBars = () => {
+  const pool = list.filter(c => c.pool), rest = list.filter(c => !c.pool);
+  const pr = sum(pool, "act") / sum(pool, "raw"), or = sum(rest, "act") / sum(rest, "raw"), mxv = Math.max(pr, or) * 1.15;
+  $("#reb-bars").innerHTML = [["Certified pool (40, demo)", pr, "var(--good)"], ["Other campuses (80)", or, "var(--bad)"]].map(r => `<div class="bar"><span>${r[0]}</span><div class="t"><i style="width:${r[1] / mxv * 100}%;background:${r[2]}"></i><u style="left:${100 / mxv}%"></u></div><b>${pct(r[1])}</b></div>`).join("") + `<p class="note">Dashed line: actual equals expected.</p>`;
+};
+let luckDone = false;
 const luck = () => {
   const s = $("#luck"); if (!D) return;
-  const W = s.clientWidth, H = s.clientHeight, L = 64, Rm = 16, T = 18, B = 40; if (W < 60) return;
+  const W = s.clientWidth, H = s.clientHeight, L = 54, Rm = 16, T = 22, B = 40; if (W < 60) return;
   const g = Object.entries(D.luckByGroup).map(([n, v]) => ({n, lo: v["luck low (x expected)"], hi: v["luck high (x expected)"], p: v["chance luck alone shows an 18% drop (%)"]}));
   const lmin = 0.1, lmax = 2.6, y = v => T + (1 - (Math.log(v) - Math.log(lmin)) / (Math.log(lmax) - Math.log(lmin))) * (H - T - B);
-  const step = (W - L - Rm) / g.length;
+  const step = (W - L - Rm) / g.length, a = !luckDone && !still;
   s.innerHTML = [0.25, 0.5, 1, 2].map(v => `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 1 ? "var(--ink)" : "var(--line)"}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" style="fill:var(--soft)">${v * 100}%</text>`).join("") +
     `<line x1="${L}" x2="${W - Rm}" y1="${y(0.82)}" y2="${y(0.82)}" stroke="var(--good)" stroke-dasharray="5 4"/><text x="${W - Rm}" y="${y(0.82) + 16}" text-anchor="end" style="fill:var(--good)">18% drop</text>` +
-    g.map((d, i) => { const cx = L + step * (i + 0.5); return `<rect x="${cx - 7}" y="${y(d.hi)}" width="14" height="${y(d.lo) - y(d.hi)}" rx="4" fill="var(--blue)"><title>${d.n} campuses: ${pct(d.lo)} to ${pct(d.hi)}. Luck alone shows an 18% drop ${Math.round(d.p)}% of the time</title></rect><text x="${cx}" y="${H - 20}" text-anchor="middle">${d.n}</text>${W > 520 || i % 2 === 0 ? `<text x="${cx}" y="${y(d.hi) - 6}" text-anchor="middle" style="font-size:12px;fill:var(--soft)">${Math.round(d.p)}%</text>` : ""}`; }).join("") +
-    `<text x="${L + (W - L - Rm) / 2}" y="${H - 2}" text-anchor="middle" style="fill:var(--soft)">${W > 560 ? "Campuses judged together. Small figures: chance luck alone shows an 18% drop" : "Campuses judged together"}</text>`;
+    g.map((d, i) => { const cx = L + step * (i + 0.5); return `<g class="${a ? "dot" : ""}" style="animation-delay:${i * 110}ms"><rect x="${cx - 7}" y="${y(d.hi)}" width="14" height="${y(d.lo) - y(d.hi)}" rx="4" fill="var(--blue)"><title>${d.n} campuses: ${pct(d.lo)} to ${pct(d.hi)}. Luck alone shows an 18% drop ${Math.round(d.p)}% of the time</title></rect></g><text x="${cx}" y="${H - 20}" text-anchor="middle">${d.n}</text>${W > 520 || i % 2 === 0 ? `<text x="${cx}" y="${y(d.hi) - 6}" text-anchor="middle" style="font-size:12px;fill:var(--soft)">${Math.round(d.p)}%</text>` : ""}`; }).join("") +
+    `<text x="${L + (W - L - Rm) / 2}" y="${H - 2}" text-anchor="middle" style="fill:var(--soft)">Campuses judged together</text>`;
+  if (a) luckDone = true;
 };
 
-/* report reader: Model 1 in the browser, same formula as scikit-learn */
+/* ---------- report reader: Model 1, same formula as scikit-learn ---------- */
+const EXAMPLES = [["Violent example", "Students blocked the main road with burning tyres after allowances were not paid. Police fired rubber bullets and arrested twelve students."], ["Peaceful example", "Students marched peacefully to the campus office and handed over a memorandum about late allowance payments."], ["Mixed example", "Residents and students gathered outside the municipal offices. Some threw stones before police dispersed the crowd, while others marched with a memorandum."]];
 const score = text => {
   const M = D.model1.words, toks = (text.toLowerCase().match(/\b\w\w+\b/g) || []), n = {};
   toks.forEach(t => { if (M[t]) n[t] = (n[t] || 0) + 1; });
@@ -384,9 +631,14 @@ const score = text => {
   const z = D.model1.intercept + contrib.reduce((a, v) => a + v[1], 0);
   return {p: 1 / (1 + Math.exp(-z)), contrib};
 };
+let lastP = 0;
 const read = () => {
   const text = $("#txt").value, r = score(text), cm = Object.fromEntries(r.contrib);
-  $("#p-big").textContent = pct(r.p); $("#p-pin").style.left = `calc(${(r.p * 100).toFixed(1)}% - 2px)`;
+  const from = lastP; lastP = r.p;
+  if (still) $("#p-big").textContent = pct(r.p); else { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 600), v = from + (r.p - from) * (1 - Math.pow(1 - k, 3)); $("#p-big").textContent = pct(v); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  $("#p-lab").textContent = r.p >= 0.5 ? "The model reads this as a violent protest" : "The model reads this as a peaceful protest";
+  $("#p-lab").style.color = `var(${r.p >= 0.5 ? "--bad" : "--good"})`;
+  $("#p-pin").style.left = `calc(${(r.p * 100).toFixed(1)}% - 2px)`;
   const mx = Math.max(0.05, ...r.contrib.map(v => Math.abs(v[1])));
   $("#hl").innerHTML = esc(text).replace(/\b\w\w+\b/g, t => { const v = cm[t.toLowerCase()]; if (!v) return t; const a = Math.min(0.75, 0.18 + Math.abs(v) / mx * 0.57); return `<mark style="background:color-mix(in srgb,var(${v > 0 ? "--bad" : "--good"}) ${Math.round(a * 100)}%,transparent)" title="${v > 0 ? "towards violent" : "towards peaceful"}">${t}</mark>`; });
   const up = r.contrib.filter(v => v[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 5), dn = r.contrib.filter(v => v[1] < 0).sort((a, b) => a[1] - b[1]).slice(0, 5);
@@ -394,48 +646,84 @@ const read = () => {
   $("#w-down").innerHTML = dn.map(v => `<li>${esc(v[0])}</li>`).join("") || "<li>None</li>";
 };
 
-/* who pays */
+/* ---------- who pays ---------- */
+const REAL = [["University of Fort Hare, 2025 (preliminary)", 250], ["University of Johannesburg, 2015 to 2016", 120.3], ["University of KwaZulu-Natal, 2015 to 2016", 82], ["North-West University, 2015 to 2016", 54], ["University of the Western Cape, 2015 to 2016", 46], ["Maluti TVET College, 2018 fire", 15], ["Nelson Mandela Metropolitan University, 2015 to 2016", 6.6], ["Tshwane University of Technology, 2015 to 2016", 5.1], ["University of Zululand, 2015 to 2016", 4.5], ["University of Cape Town, February 2016", 3.2]];
 const cost = () => {
   const amt = Math.max(0, +$("#amt").value || 0), alw = Math.max(1, +$("#alw").value || 1), months = amt / alw;
-  $("#eq-n").textContent = Math.round(months).toLocaleString("en-ZA");
-  $("#eq-t").textContent = `student-months of a R${alw.toLocaleString("en-ZA")} monthly allowance, or ${Math.round(months / 10).toLocaleString("en-ZA")} students paid for a 10-month academic year, from R${amt.toLocaleString("en-ZA")} of damage.`;
+  countUp($("#eq-n"), months, v => Math.round(v).toLocaleString("en-ZA"), 800);
+  $("#eq-t").textContent = `months of a R${alw.toLocaleString("en-ZA")} monthly allowance, or ${Math.round(months / 10).toLocaleString("en-ZA")} students paid for a 10-month year, from R${amt.toLocaleString("en-ZA")} of damage.`;
+  const yrs = months / 10, each = yrs > 2e4 ? 1000 : yrs > 2e3 ? 100 : 10, k = Math.min(200, Math.round(yrs / each));
+  $("#people").innerHTML = Array.from({length: k}, (_, i) => `<i style="animation-delay:${i * 6}ms"></i>`).join("");
+  $("#people-k").textContent = k ? `Each figure: ${each.toLocaleString("en-ZA")} students paid for a year` + (k === 200 ? ", first 200 shown." : ".") : "";
 };
 
-/* routing and events */
+/* ---------- tabs, speaker notes, tour ---------- */
+const TOUR = JSON.parse($("#tour-data").textContent);
+document.querySelectorAll(".say").forEach(el => { const steps = TOUR.filter(t => t.tab === el.dataset.say && t.el !== "#figs"); el.innerHTML = `<h4>Speaker notes: what to say here</h4><ol>${steps.map(t => `<li><b>${esc(t.h)}${/[?.!]$/.test(t.h) ? "" : "."}</b> ${esc(t.say)}</li>`).join("")}</ol>`; });
+const VIEWS = ["idea", "campus", "rebate", "reader", "cost"];
+let view = "";
 const show = v => {
-  const ok = ["campus", "rebate", "reader", "cost"].includes(v) ? v : "campus";
+  const ok = VIEWS.includes(v) ? v : "idea";
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === ok));
   document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + ok);
-  if (D) { if (ok === "campus") { track(); strip(); } if (ok === "rebate") luck(); }
+  if (D && ok !== view) { if (ok === "campus") { anim = true; track(); strip(); anim = false; } if (ok === "rebate") { rebateBars(); luck(); } }
+  view = ok;
 };
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; location.hash = b.dataset.v; show(b.dataset.v); });
-window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; try { history.replaceState(null, "", "#" + b.dataset.v); } catch (err) {} show(b.dataset.v); });
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (VIEWS.includes(h)) { show(h); $(".tabs").scrollIntoView({block: "start"}); } });
 $("#tabs").addEventListener("keydown", e => { if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return; const bs = [...document.querySelectorAll("#tabs button")], i = bs.indexOf(document.activeElement), j = (i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length; bs[j].focus(); bs[j].click(); });
+$("#notes-btn").addEventListener("click", e => { const on = !document.body.classList.contains("notes"); document.body.classList.toggle("notes", on); e.currentTarget.setAttribute("aria-pressed", on); });
+
+let ti = -1;
+const unspot = () => document.querySelectorAll(".spot").forEach(e => e.classList.remove("spot"));
+const go = i => {
+  ti = Math.max(0, Math.min(TOUR.length - 1, i)); const t = TOUR[ti];
+  if (t.tab === "campus" && list[cur] && list[cur].name !== "Soweto Campus") { cur = Math.max(0, list.findIndex(c => c.name === "Soweto Campus")); campus(); }
+  if (t.tab === "reader") { $("#txt").value = EXAMPLES[0][1]; read(); }
+  if (t.tab === "cost") { $("#amt").value = 15000000; $("#alw").value = 316; cost(); }
+  if (t.tab === "rebate") { $("#share").value = 25; rebate(); }
+  if (t.el !== "#hero" && t.el !== "#figs") show(t.tab);
+  unspot();
+  const el = $(t.el);
+  $("#tour").hidden = false;
+  $("#t-n").textContent = `Step ${ti + 1} of ${TOUR.length}. Arrow keys move, Escape closes.`; document.body.classList.add("touring"); $("#t-h").textContent = t.h; $("#t-p").textContent = t.say;
+  $("#t-bar").style.width = `${(ti + 1) / TOUR.length * 100}%`;
+  $("#t-back").disabled = ti === 0; $("#t-next").textContent = ti === TOUR.length - 1 ? "Finish" : "Next";
+  requestAnimationFrame(() => { if (t.el !== "#hero") el.classList.add("spot"); el.scrollIntoView({behavior: still ? "auto" : "smooth", block: "start"}); });
+};
+const stop = () => { unspot(); $("#tour").hidden = true; ti = -1; document.body.classList.remove("touring"); };
+[$("#tour-start"), $("#tour-start2")].forEach(b => b.addEventListener("click", () => go(0)));
+$("#t-next").addEventListener("click", () => ti === TOUR.length - 1 ? stop() : go(ti + 1));
+$("#t-back").addEventListener("click", () => go(ti - 1));
+$("#t-x").addEventListener("click", stop);
+document.addEventListener("keydown", e => { if (ti < 0 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; if (e.key === "ArrowRight") { e.preventDefault(); ti === TOUR.length - 1 ? stop() : go(ti + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(ti - 1); } if (e.key === "Escape") stop(); });
+
+/* ---------- events ---------- */
 $("#campus-pick").addEventListener("change", e => { cur = list.findIndex(c => c.id === e.target.value); campus(); });
 $("#prev").addEventListener("click", () => { cur = (cur - 1 + list.length) % list.length; campus(); });
 $("#next").addEventListener("click", () => { cur = (cur + 1) % list.length; campus(); });
-$("#strip").addEventListener("click", e => { const g = e.target.closest("g[data-id]"); if (!g) return; cur = list.findIndex(c => c.id === g.dataset.id); campus(); $("#cert").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "nearest"}); });
+$("#best").addEventListener("click", () => { const ok = list.map((c, i) => [c, i]).filter(([c]) => certified(c) && status(c) === "below"); if (!ok.length) return; const k = ok.findIndex(([, i]) => i > cur); cur = ok[k < 0 ? 0 : k][1]; campus(); });
+$("#strip").addEventListener("click", e => { const g = e.target.closest("g[data-id]"); if (!g) return; cur = list.findIndex(c => c.id === g.dataset.id); campus(); $("#cert").scrollIntoView({behavior: still ? "auto" : "smooth", block: "nearest"}); });
 $("#share").addEventListener("input", rebate);
-$("#go").addEventListener("click", read);
 $("#txt").addEventListener("input", read);
 $("#chips").innerHTML = EXAMPLES.map((x, i) => `<button class="btn" type="button" data-i="${i}">${x[0]}</button>`).join("");
 $("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("#txt").value = EXAMPLES[b.dataset.i][1]; read(); });
-$("#presets").innerHTML = [["Maluti TVET fire", 15e6], ["UJ, 2015 to 2016", 120295000], ["Fort Hare 2025, low estimate", 250e6], ["All universities, 2015 to 2016 (DHET)", 300e6]].map(p => `<button class="btn" type="button" data-v="${p[1]}">${p[0]}</button>`).join("");
+$("#presets").innerHTML = [["Maluti TVET fire, 2018", 15e6], ["UJ, 2015 to 2016", 120295000], ["Fort Hare 2025, low estimate", 250e6], ["All universities, 2015 to 2016 (DHET)", 300e6]].map(p => `<button class="btn" type="button" data-v="${p[1]}">${p[0]}</button>`).join("");
 $("#presets").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("#amt").value = b.dataset.v; cost(); });
 $("#amt").addEventListener("input", cost); $("#alw").addEventListener("input", cost);
 const mxr = REAL[0][1];
-$("#dmg").innerHTML = REAL.map(r => `<div class="bar"><span>${esc(r[0])}</span><div class="t"><i style="width:${Math.max(0.6, r[1] / mxr * 100)}%"></i></div><b>R${r[1] >= 10 ? Math.round(r[1]) : r[1]}m</b></div>`).join("");
+$("#dmg").innerHTML = REAL.map((r, i) => `<div class="bar"><span>${esc(r[0])}</span><div class="t"><i style="width:${Math.max(0.6, r[1] / mxr * 100)}%;animation-delay:${i * 70}ms"></i></div><b>R${r[1] >= 10 ? Math.round(r[1]) : r[1]}m</b></div>`).join("");
 const ro = new ResizeObserver(() => { if (!D) return; track(); strip(); luck(); });
 ro.observe($("#track-box")); ro.observe($("#strip")); ro.observe($("#luck"));
 
 fetch("dashboard_data.json").then(r => r.json()).then(data => {
   D = data; list = D.campuses;
-  $("#campus-pick").innerHTML = [...new Set(list.map(c => c.uni))].map(u => `<optgroup label="${esc(u)}">${list.filter(c => c.uni === u).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</optgroup>`).join("");
+  $("#campus-pick").innerHTML = [...new Set(list.map(c => c.uni))].sort().map(u => `<optgroup label="${esc(u)}">${list.filter(c => c.uni === u).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</optgroup>`).join("");
   cur = Math.max(0, list.findIndex(c => c.name === "Soweto Campus"));
-  figs(); campus(); rebate(); cost();
+  setScene(si); figs(); campus(); rebate(); cost();
   $("#txt").value = EXAMPLES[0][1]; read();
   show(location.hash.slice(1));
-}).catch(() => { $("#figs").innerHTML = `<div><span>The dashboard data did not load. Open this page from its published link, or serve the demo folder over http.</span></div>`; });
+}).catch(() => { $("#figs").innerHTML = `<div><span class="l">The dashboard data did not load. Open this page from its published link, or serve the demo folder over http.</span></div>`; });
 }
 </script>
 </body>
