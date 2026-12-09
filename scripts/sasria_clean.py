@@ -58,14 +58,19 @@ def clean(df, id_col):
     return df.drop_duplicates(subset=id_col, keep="first").reset_index(drop=True)
 
 
+def source(raw_dir, name):
+    """Use the organisers' original file when present, else the compressed copy kept on GitHub (.gz)."""
+    raw_dir = Path(raw_dir)
+    return raw_dir / name if (raw_dir / name).exists() else raw_dir / (name + ".gz")
+
+
 def load_all(raw_dir):
     """Read and clean all five files. Returns incidents, claims, survey, grievances, operations."""
-    raw_dir = Path(raw_dir)
-    incidents = clean(pd.read_csv(raw_dir / "protest_incidents.csv", sep=";", low_memory=False), "event_id")
-    claims = clean(pd.read_csv(raw_dir / "sasria_claims.csv", low_memory=False), "claim_line_id")
-    survey = clean(pd.read_csv(raw_dir / "student_awareness_survey.csv", sep=";", low_memory=False), "response_id")
-    grievances = clean(pd.read_json(raw_dir / "student_grievances.jsonl", lines=True), "grievance_id")
-    ops = pd.read_excel(raw_dir / "university_operations.xlsx")
+    incidents = clean(pd.read_csv(source(raw_dir, "protest_incidents.csv"), sep=";", low_memory=False), "event_id")
+    claims = clean(pd.read_csv(source(raw_dir, "sasria_claims.csv"), low_memory=False), "claim_line_id")
+    survey = clean(pd.read_csv(source(raw_dir, "student_awareness_survey.csv"), sep=";", low_memory=False), "response_id")
+    grievances = clean(pd.read_json(source(raw_dir, "student_grievances.jsonl"), lines=True), "grievance_id")
+    ops = pd.read_excel(source(raw_dir, "university_operations.xlsx"))
     ops["row_key"] = ops["campus_id"].astype(str) + "|" + ops["reporting_month"].astype(str).str[:10]
     operations = clean(ops, "row_key")
     return incidents, claims, survey, grievances, operations

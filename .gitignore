@@ -13,5 +13,7 @@ data/raw/*
 .DS_Store
 Thumbs.db
 
-# Sasria datasets: too large for GitHub (copy the organisers' data/ folder here)
-data/sasria_raw/data/
+# Sasria datasets: the uncompressed text files run above GitHub's size limit.
+# GitHub keeps compressed copies (.gz); the notebooks read either.
+data/sasria_raw/data/*.csv
+data/sasria_raw/data/*.jsonl
