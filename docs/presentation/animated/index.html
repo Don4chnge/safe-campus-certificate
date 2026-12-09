@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Campus Presentation</title>
+<meta name="claude:search" content="An animated 18-slide pitch deck for the Safe Campus Certificate, a datathon proposal that rewards campuses where student protest stays peaceful. Charts drawn in the style of Jupyter notebook plots animate as each slide opens: bars grow, lines trace across the months, numbers count up. Arrow keys move between slides, N shows each speaker's script, and a rehearsal timer tracks the 15-minute target.">
+<style>
+/* VOICE a confident student pitch to judges: plain words, exact numbers
+   IDEA a Jupyter notebook come to life: matplotlib-style charts that draw themselves while the speaker talks
+   PICTURE each slide's chart animating in, bars growing and lines tracing month by month
+   COLOUR deep policy green for frames and titles, notebook palette (navy, blue, orange, red) for data
+   TYPE DejaVu Sans throughout, the matplotlib default, so slides and notebooks match
+   LAYOUT 1920x1080 stage scaled to the window, one message per slide, speaker chip top right */
+@font-face{font-family:"DejaVu Sans";src:url("DejaVuSans.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DejaVu Sans";src:url("DejaVuSans-Bold.ttf") format("truetype");font-weight:700}
+:root{color-scheme:light;--g:#00463c;--g2:#0f8a64;--lime:#e6f5c8;--ink:#16211f;--soft:#5b6b66;--pale:#eef4f1;--navy:#142F5D;--blue:#2E5C9A;--mid:#5B8BC9;--light:#A9C4E6;--orange:#E07B24;--red:#C0392B;--green:#3C8D5A;--grey:#8C95A1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b1513;overflow:hidden}
+body{font-family:"DejaVu Sans",Verdana,sans-serif;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease;background:#fff;padding:70px 96px}
+.slide.on{opacity:1;pointer-events:auto}
+.slide.dark{background:var(--g);color:#fff}
+h1{font-size:96px;font-weight:700;line-height:1.05;letter-spacing:-1px}
+h2{font-size:52px;font-weight:700;color:var(--g);line-height:1.1;max-width:1560px;letter-spacing:-.5px}
+.chip{position:absolute;top:74px;right:96px;background:var(--pale);color:var(--g);font-weight:700;font-size:24px;padding:10px 26px;border-radius:30px}
+.foot{position:absolute;left:96px;right:96px;bottom:36px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--soft)}
+.foot .logos{display:flex;gap:22px;align-items:center}.foot img{height:42px}
+.note{font-size:19px;color:var(--soft);font-style:italic}
+.card{background:var(--pale);border-radius:22px;padding:30px 34px}
+.card.g{background:var(--g);color:#fff}
+.big{font-size:84px;font-weight:700;line-height:1;letter-spacing:-1px}
+.lbl{font-size:24px;line-height:1.35;margin-top:10px}
+.grid{display:grid;gap:28px}
+.in{opacity:0;transform:translateY(24px)}
+.slide.on .in{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+svg.plot{display:block;overflow:visible}
+svg.plot text{font-family:"DejaVu Sans",Verdana,sans-serif}
+.ic{width:120px;height:120px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin:0 auto 18px}
+.ic svg{width:60px;height:60px}
+ul.b{padding-left:30px;font-size:25px;line-height:1.45}ul.b li{margin:6px 0}
+/* presenter chrome, outside the stage */
+#bar{position:fixed;left:0;bottom:0;height:5px;background:var(--g2);transition:width .4s;z-index:9}
+#hud{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;z-index:10;font:14px "DejaVu Sans",sans-serif}
+#hud button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#hud button:hover{background:rgba(255,255,255,.28)}
+#hud span{color:#cfe3d8;align-self:center;padding:0 6px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:44vh;overflow:auto;background:rgba(5,25,21,.96);color:#eaf4ef;padding:18px 28px 70px;z-index:8;font:19px/1.55 "DejaVu Sans",sans-serif;display:none}
+#notes.show{display:block}
+#notes b{color:#e6f5c8}
+#notes .t{float:right;color:#cfe3d8}
+#notes .late{color:#ff9a8a}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark" data-n="1" style="padding:110px 110px">
+  <img src="seal.png" alt="" style="position:absolute;right:90px;top:70px;width:560px" class="in">
+  <h1 class="in" style="margin-top:140px;max-width:1150px">Safe Campus Certificate</h1>
+  <p class="in" style="font-size:40px;color:var(--lime);margin-top:26px;animation-delay:.15s">Rewarding the campuses where protest stays peaceful</p>
+  <p class="in" style="font-size:28px;line-height:1.5;margin-top:56px;animation-delay:.3s"><b>Team Eduvators, Eduvos</b><br>Zwayi Mbokane, Unarine Luvhengo, Katlego Bopape, Thabang Manyama (team lead)<br>DIRISA Student Datathon Challenge 2026: the Sasria challenge</p>
+  <div class="in" style="position:absolute;left:110px;bottom:80px;background:#fff;border-radius:22px;padding:22px 40px;display:flex;gap:56px;align-items:center;animation-delay:.45s">
+    <img src="dirisa_sdc.png" alt="DIRISA Student Datathon Challenge" style="height:120px"><img src="nicis_dirisa.png" alt="NICIS DIRISA" style="height:105px"><img src="eduvos.png" alt="Eduvos" style="height:88px"><div style="border-left:2px solid #dfe6e3;padding-left:40px;color:var(--soft);font-size:18px">Challenge partner<br><img src="sasria.png" alt="Sasria" style="height:80px;margin-top:6px"></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-n="2">
+  <h2>Protest is a right. Damage costs education</h2>
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:50px;margin-top:60px">
+    <div class="grid" style="gap:40px">
+      <div class="in"><div class="big" style="color:var(--red)"><span data-count="250" data-pre="R" data-suf="m">R0m</span> to <span data-count="500" data-pre="R" data-suf="m">R0m</span></div><div class="lbl">University of Fort Hare, 2025 (first estimate)</div></div>
+      <div class="in" style="animation-delay:.15s"><div class="big" style="color:var(--red)" data-count="120" data-pre="R" data-suf="m">R0m</div><div class="lbl">University of Johannesburg, 2015 to 2016</div></div>
+      <div class="in" style="animation-delay:.3s"><div class="big" style="color:var(--red)" data-count="15" data-pre="R" data-suf="m">R0m</div><div class="lbl">Maluti TVET College fire, 2018</div></div>
+      <div class="in" style="animation-delay:.45s;font-size:26px;font-weight:700;color:var(--g);line-height:1.4">Sasria, the state insurer for riot damage, pays these claims. Every rand spent on repairs leaves education.</div>
+    </div>
+    <svg class="plot" data-plot="damage" width="1080" height="760"></svg>
+  </div>
+  <div class="foot"><span class="note">Real figures from news reports and official statements, one source link each. Fort Hare 2025 is a first estimate of R250m to R500m, drawn at R250m.</span><span class="logos"></span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-n="3">
+  <h2>The challenge question and our four goals</h2>
+  <div class="card g in" style="margin-top:50px;font-size:38px;line-height:1.35;font-style:italic;padding:44px 52px">How do Sasria, students, SRCs and university management work together to cut property damage during protests, without undermining the right to peaceful protest?</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:36px" id="goals"></div>
+  <div class="foot"><span></span><span class="logos"></span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-n="4">
+  <h2>Our answer: the Safe Campus Certificate</h2>
+  <p class="in" style="font-size:26px;color:var(--soft);margin-top:24px">A campus earns the certificate with five measures</p>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);margin-top:26px;text-align:center" id="measures"></div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:34px" id="gains"></div>
+  <div class="foot"><span class="note">Sasria saving figure from Sasria data, simulated by the organisers.</span><span class="logos"></span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-n="5">
+  <h2>Five data sources, real and simulated</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:56px" id="data"></div>
+  <div class="foot"><span></span><span class="logos"></span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-n="6">
+  <h2>Clean first, then explore, then model</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:56px" id="steps"></div>
+  <div class="card in" style="margin-top:34px;display:flex;align-items:center;gap:40px;animation-delay:.6s">
+    <div style="font-size:26px;color:var(--soft)">ISS protest reports after cleaning</div>
+    <div class="big" style="color:var(--g)" data-count="855" data-from="876">876</div>
+    <div style="font-size:26px">rows, from 876. 21 duplicate or contradictory rows removed, each one logged.</div>
+  </div>
+  <div class="foot"><span></span><span class="logos"></span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-n="7">
+  <h2>Protests follow the money calendar</h2>
+  <div style="display:grid;grid-template-columns:1180px 1fr;gap:50px;margin-top:40px">
+    <svg class="plot" data-plot="months" width="1180" height="760"></svg>
+    <div class="grid" style="gap:20px;align-content:start;margin-top:10px">
+      <div class="card in" style="animation-delay:1.6s"><div class="big" style="color:var(--red)"><span data-count="17" data-delay="1600">0</span> of 47</div><div class="lbl">real protests started in February, at registration</div></div>
+      <div class="card in" style="animation-delay:1.9s"><div class="big" style="color:var(--red)" data-count="4" data-suf="x" data-delay="1900">0x</div><div class="lbl">the chance of a damaging protest at registration compared with recess</div></div>
+      <div class="card in" style="animation-delay:2.2s"><div class="big" style="color:var(--red)" data-count="5" data-suf="x" data-delay="2200">0x</div><div class="lbl">damaging protests with the longest funding delays compared with the shortest</div></div>
+      <div class="in" style="animation-delay:2.5s;font-size:26px;font-weight:700;color:var(--g);white-space:nowrap">So prevention starts in January.</div>
+    </div>
+  </div>
+  <div class="foot"><span class="note">Chart: 47 real protests. Cards 2 and 3: Sasria data, simulated by the organisers, patterns only.</span><span class="logos"></span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-n="8">
+  <h2>Silence turns complaints into damage</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px">
+    <svg class="plot" data-plot="repeats" width="820" height="560"></svg>
+    <svg class="plot" data-plot="engage" width="820" height="560"></svg>
+  </div>
+  <div class="card in" style="margin-top:26px;font-size:28px;font-weight:700;color:var(--g);animation-delay:1.4s">Talking first halves the risk. The type of complaint barely matters: funding, housing and food all sit near 20%. What matters is whether someone answers.</div>
+  <div class="foot"><span class="note">Sasria data, simulated by the organisers, patterns only.</span><span class="logos"></span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-n="9">
+  <h2>Named leaders, less damage</h2>
+  <div style="display:grid;grid-template-columns:1150px 1fr;gap:50px;margin-top:50px">
+    <div><svg class="plot" data-plot="leaders" width="1150" height="520"></svg>
+      <p class="in" style="font-size:26px;margin-top:20px;animation-delay:1.2s"><b style="color:var(--navy)">4 of 22</b> protests with a named leader reached damage or arson. <b style="color:var(--red)">10 of 25</b> did when nobody clearly led.</p></div>
+    <div class="grid" style="gap:28px;align-content:start">
+      <div class="card in" style="animation-delay:1.4s"><div class="big" style="color:var(--red)">3 of 3</div><div class="lbl">protests sparked by a leadership or governance fight reached damage or arson</div></div>
+      <div class="card g in" style="animation-delay:1.7s;font-size:30px;font-weight:700;line-height:1.35">Points to measure 4: named march leaders and trained marshals</div>
+    </div>
+  </div>
+  <div class="foot"><span class="note">47 real protests coded by our team, one source link each. A small sample: a signal, not proof.</span><span class="logos"></span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-n="10">
+  <h2>Three models, three jobs</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:60px" id="models"></div>
+  <div class="foot"><span></span><span class="logos"></span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-n="11">
+  <h2>Model 1: 81% right on reports it never saw</h2>
+  <div style="display:grid;grid-template-columns:720px 1fr;gap:60px;margin-top:40px">
+    <div>
+      <svg class="plot" data-plot="confusion" width="720" height="540"></svg>
+      <div style="display:flex;gap:60px;margin-top:20px">
+        <div class="in" style="animation-delay:1s"><div class="big" style="color:var(--g2)" data-count="81" data-suf="%" data-delay="1000">0%</div><div class="lbl">correct, against 55% for<br>always guessing peaceful</div></div>
+        <div class="in" style="animation-delay:1.2s"><div class="big" style="color:var(--g2)" data-count="0.88" data-dec="2" data-delay="1200">0.00</div><div class="lbl">AUC: 0.5 means guessing,<br>1 means perfect</div></div>
+      </div>
+    </div>
+    <svg class="plot" data-plot="words" width="960" height="780"></svg>
+  </div>
+  <div class="foot"><span class="note">TF-IDF words and logistic regression, 171 unseen ISS reports. A person makes the final call.</span><span class="logos"></span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-n="12">
+  <h2>Model 2: violence is close to impossible to predict</h2>
+  <div style="display:grid;grid-template-columns:560px 1fr;gap:60px;margin-top:46px">
+    <div class="grid" style="gap:28px;align-content:start">
+      <div class="card in"><div class="big" style="color:var(--grey);font-size:120px" data-count="0.56" data-dec="2">0.00</div><div class="lbl">AUC with one protest left out at a time. 0.5 means a coin toss.</div></div>
+      <div class="card in" style="animation-delay:.2s"><div class="big" style="color:var(--grey)" data-count="41" data-suf="%">0%</div><div class="lbl">of 1,000 shuffled answer sets did as well as the model</div></div>
+      <div class="note in" style="animation-delay:.4s">47 real protests, 14 with damage or arson. Regularised logistic regression, 5 features.</div>
+    </div>
+    <div><svg class="plot" data-plot="triggers" width="1100" height="520"></svg>
+      <div class="card g in" style="margin-top:26px;font-size:36px;font-weight:700;animation-delay:1.5s">So we stopped trying to predict strikes. We reward prevention instead.</div></div>
+  </div>
+  <div class="foot"><span></span><span class="logos"></span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-n="13">
+  <h2>Model 3 sets a fair damage target for every campus</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px">
+    <svg class="plot" data-plot="compare" width="840" height="600"></svg>
+    <svg class="plot" data-plot="engcheck" width="840" height="600"></svg>
+  </div>
+  <div class="card in" style="margin-top:24px;font-size:27px;font-weight:700;color:var(--g);animation-delay:1.3s">How often (Poisson) x how big (Gamma) = expected damage. It uses only what a campus cannot control: students, funding delays, poverty, building value.</div>
+  <div class="foot"><span class="note">Sasria data, simulated by the organisers. Trained on 2012/13 to 2021/22, tested on 2022/23 to 2025/26.</span><span class="logos"></span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-n="14">
+  <h2>Judge the group, not one campus</h2>
+  <div style="display:grid;grid-template-columns:1120px 1fr;gap:50px;margin-top:40px">
+    <svg class="plot" data-plot="luck" width="1120" height="720"></svg>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px;align-content:start;margin-top:30px" id="group"></div>
+  </div>
+  <div class="foot"><span class="note">Sasria data, simulated by the organisers. Demo pool: the 40 campuses with the most engagement.</span><span class="logos"></span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-n="15">
+  <h2>Why marshals: the law and the data agree</h2>
+  <div style="display:grid;grid-template-columns:1fr 640px;gap:50px;margin-top:46px">
+    <div><p class="in" style="font-size:26px;color:var(--soft);font-weight:700">What the Regulation of Gatherings Act already says</p><div class="grid" style="gap:18px;margin-top:18px" id="law"></div></div>
+    <div class="card g in" style="animation-delay:.5s">
+      <div style="font-size:28px;color:var(--lime);font-weight:700">Our real data agrees</div>
+      <svg class="plot" data-plot="leaders2" width="570" height="330" style="margin-top:14px"></svg>
+      <p style="font-size:26px;font-weight:700;line-height:1.4;margin-top:18px">Trained marshals help an SRC show it took all reasonable steps. That protects students and the SRC from liability for damage.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="note">Regulation of Gatherings Act 205 of 1993, sections 3, 8 and 11. SATAWU v Garvas, Constitutional Court, 2012.</span><span class="logos"></span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-n="16">
+  <h2>The Safe Marshal Programme</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:40px" id="mfacts"></div>
+  <div style="display:grid;grid-template-columns:1080px 1fr;gap:40px;margin-top:30px">
+    <svg class="plot" data-plot="calendar" width="1080" height="440"></svg>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;align-content:start" id="mods"></div>
+  </div>
+  <div class="foot"><span class="note">Our proposal. Sasria checks: marshal register, the notice, a debrief after each march, a survey question, a marshals-present field in incident records.</span><span class="logos"></span></div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-n="17">
+  <h2>Live demo</h2>
+  <div style="display:grid;grid-template-columns:1100px 1fr;gap:50px;margin-top:40px">
+    <img class="in" src="demo_campus.png" alt="The demo website showing UJ Soweto Campus with its luck range and certificate stamp" style="width:1100px;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.18)">
+    <div class="grid" style="gap:26px;align-content:start" id="demosteps"></div>
+  </div>
+  <div class="foot"><span class="note">Model 1 runs inside the browser. Model 3's results load from a data file. Code: github.com/Don4chnge/eduvators-tvet-pulse.</span><span class="logos"></span></div>
+</section>
+
+<!-- 18 -->
+<section class="slide dark" data-n="18" style="padding:100px 110px">
+  <img src="seal.png" alt="" style="position:absolute;right:90px;top:60px;width:440px" class="in">
+  <h1 class="in" style="font-size:88px;max-width:1300px">Protests continue. Damage falls. Rights stay</h1>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px;max-width:1300px" id="three"></div>
+  <p class="in" style="font-size:25px;line-height:1.55;margin-top:50px;max-width:1300px;animation-delay:.9s"><b style="color:var(--lime)">Next:</b> a pilot with a few TVET colleges and one university, an independent assessor, and a marshals-present field in Sasria's incident records.<br><b style="color:var(--lime)">Limits:</b> Sasria's data is simulated, and our results show links, not proof of cause.</p>
+  <div class="in" style="position:absolute;left:110px;bottom:80px;font-size:64px;font-weight:700;animation-delay:1.1s">Thank you. Questions?</div>
+  <div class="in" style="position:absolute;right:110px;bottom:70px;background:#fff;border-radius:20px;padding:18px 34px;display:flex;gap:34px;align-items:center;animation-delay:1.2s">
+    <img src="dirisa_sdc.png" alt="DIRISA Student Datathon Challenge" style="height:90px"><img src="nicis_dirisa.png" alt="NICIS DIRISA" style="height:78px"><img src="eduvos.png" alt="Eduvos" style="height:64px"><img src="sasria.png" alt="Sasria" style="height:64px">
+  </div>
+</section>
+
+</div>
+
+<div id="bar"></div>
+<div id="notes" aria-live="polite"></div>
+<div id="hud"><span id="pos"></span><span id="clock"></span><button id="b-prev" type="button" aria-label="Previous slide">‹</button><button id="b-next" type="button" aria-label="Next slide">›</button><button id="b-notes" type="button">Notes (N)</button><button id="b-full" type="button">Full screen</button></div>
+
+<script type="application/json" id="content">{
+ "team": {
+  "zwayi": {
+   "name": "Zwayi Mbokane",
+   "part": "Introduction, problem, solution and data",
+   "slides": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "time": "3 min 30 s",
+   "start": "0:00"
+  },
+  "unarine": {
+   "name": "Unarine Luvhengo",
+   "part": "Method, EDA and findings",
+   "slides": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "time": "3 min",
+   "start": "3:30"
+  },
+  "katlego": {
+   "name": "Katlego Bopape",
+   "part": "Machine learning: Models 1 and 2",
+   "slides": [
+    10,
+    11,
+    12
+   ],
+   "time": "3 min",
+   "start": "6:30"
+  },
+  "thabang": {
+   "name": "Thabang Manyama",
+   "part": "Model 3, the marshal programme, deployment and demo, close",
+   "slides": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "time": "5 min 30 s",
+   "start": "9:30"
+  }
+ },
+ "slides": [
+  {
+   "n": 1,
+   "who": "zwayi",
+   "secs": 15,
+   "title": "Safe Campus Certificate",
+   "say": "Good morning. We are Team Eduvators from Eduvos. I am Zwayi Mbokane, with Unarine Luvhengo, Katlego Bopape and our team lead, Thabang Manyama. Our project is the Safe Campus Certificate."
+  },
+  {
+   "n": 2,
+   "who": "zwayi",
+   "secs": 50,
+   "title": "Protest is a right. Damage costs education",
+   "say": "Students in South Africa protest every year, mostly about money: NSFAS payments, fees and debt. Protest is a right under section 17 of the Constitution, and most protests stay peaceful. The trouble starts when a protest turns violent. In 2015 and 2016, damage at the University of Johannesburg reached about R120 million. In 2018, a fire at Maluti TVET College cost about R15 million. In 2025, the first estimate for Fort Hare ran from R250 to R500 million. Sasria, the state insurer for riot damage, pays these claims. Every rand spent on repairs leaves education."
+  },
+  {
+   "n": 3,
+   "who": "zwayi",
+   "secs": 40,
+   "title": "The challenge question and our four goals",
+   "say": "The challenge asked one question: how do Sasria, students, SRCs and university management work together to cut property damage during protests, without hurting the right to protest peacefully? We set four goals from the brief. One, find what turns a protest into damage. Two, design a plan where all four groups win. Three, prevent escalation in practice. Four, teach students what damage costs."
+  },
+  {
+   "n": 4,
+   "who": "zwayi",
+   "secs": 55,
+   "title": "Our answer: the Safe Campus Certificate",
+   "say": "Our answer is the Safe Campus Certificate. A university or TVET campus earns it with five measures. Answer complaints within 14 days. Offer mediation before a protest. Publish NSFAS and fee payment dates. Run fair SRC elections with named march leaders and trained marshals. And talk about the cost of damage at registration. Certified campuses get full cover with no excess and faster claims. Sasria shares part of the money it saves with the certified group, paid into a fund the SRC and management run together. A peaceful protest never counts against a campus. The mentors pushed us on the marshals, and Thabang shows the full marshal programme later."
+  },
+  {
+   "n": 5,
+   "who": "zwayi",
+   "secs": 50,
+   "title": "Five data sources, real and simulated",
+   "say": "We used five data sources. 855 protest reports from the Institute for Security Studies, from 2013 and 2014. 47 student protests from 2015 to 2026, which we coded ourselves from news and official statements, each with a source link. NSFAS payment notices for 2026. Real cost figures from DHET, NSFAS, Sasria and universities. And Sasria's five datasets for this challenge: grievances, incidents, claims, a student survey and university operations. The Sasria data is simulated by the organisers, so we read it for patterns only, and every chart from it says so. Unarine now shows what the data told us."
+  },
+  {
+   "n": 6,
+   "who": "unarine",
+   "secs": 40,
+   "title": "Clean first, then explore, then model",
+   "say": "Before any chart, we cleaned. The Sasria files mixed separators, three date formats and money stored as text. We fixed planted typos, removed repeated rows and set impossible negative amounts to blank. In the ISS reports we removed 21 duplicate or contradictory rows and logged every removal. Then we explored, and only then did we model."
+  },
+  {
+   "n": 7,
+   "who": "unarine",
+   "secs": 45,
+   "title": "Protests follow the money calendar",
+   "say": "First finding: protests follow the money calendar. 17 of our 47 real protests began in February, at registration, when fees and funding bite. Most start over NSFAS payments, fees or debt. In Sasria's data, the chance of a damaging protest during registration is four times the chance during recess. Funding delays matter too. In Sasria's data, campuses with the longest funding delays had about five times the damaging protests of campuses with the shortest. So prevention has to start in January."
+  },
+  {
+   "n": 8,
+   "who": "unarine",
+   "secs": 50,
+   "title": "Silence turns complaints into damage",
+   "say": "Second finding: silence turns complaints into damage. When students reported the same complaint five times or more before a protest, 30% of those protests caused property damage, against 14% when nobody had to repeat it. When management talked to students before the protest and offered mediation, 13% caused damage, against 26% with no engagement. Talking first halves the risk. And the type of complaint barely changes the risk. Funding, housing and food complaints all sit near 20%. What matters is whether someone answers."
+  },
+  {
+   "n": 9,
+   "who": "unarine",
+   "secs": 45,
+   "title": "Named leaders, less damage",
+   "say": "Third finding, from real protests: leadership matters. In 22 protests led by the SRC or a known student organisation, 4 reached property damage or arson, 18%. In 25 protests where leadership was unclear or disputed, 10 did, 40%. The sample is small, so we read this as a signal, not proof. It points straight at named march leaders and trained marshals. Katlego now shows how we turned these patterns into models."
+  },
+  {
+   "n": 10,
+   "who": "katlego",
+   "secs": 40,
+   "title": "Three models, three jobs",
+   "say": "We built three models, each with one job. Model 1 reads protest reports. Model 2 tests whether anyone is able to predict which protest turns violent. Model 3 works out the damage each campus should expect. We tested every model on data it never saw during training."
+  },
+  {
+   "n": 11,
+   "who": "katlego",
+   "secs": 70,
+   "title": "Model 1: 81% right on reports it never saw",
+   "say": "Model 1 is a report reader. It turns the words of a protest report into numbers, called TF-IDF, and a logistic regression decides violent or peaceful. We trained it on ISS reports and tested it on 171 reports it never saw. It got 81% right, against 55% for always guessing the most common answer. Its AUC, a score from 0.5 for guessing to 1 for perfect, is 0.88. The words make sense. Residents, tyres, burning and arrested push towards violent. March, marched and memorandum push towards peaceful. Why it matters: Sasria uses it to sort incident reports, so a peaceful protest never counts against a campus."
+  },
+  {
+   "n": 12,
+   "who": "katlego",
+   "secs": 70,
+   "title": "Model 2: violence is close to impossible to predict",
+   "say": "Model 2 asked a hard question: is it possible to tell in advance which student protest ends in damage? We used our 47 real protests, 14 of which reached damage or arson, and a regularised logistic regression with five features, such as the trigger, the registration period and an earlier protest. We tested it by leaving one protest out at a time. The AUC was 0.56, close to a coin toss. We then shuffled the answers 1,000 times, and luck alone matched the model 41% of the time. So the honest result: this data does not predict which protest turns violent. That finding shaped our solution. Instead of predicting strikes, we reward prevention. Thabang now shows Model 3, the model the certificate runs on."
+  },
+  {
+   "n": 13,
+   "who": "thabang",
+   "secs": 60,
+   "title": "Model 3 sets a fair damage target for every campus",
+   "say": "Model 3 is the damage calculator. For each campus it predicts two things: how often claims happen, with a Poisson model, and how big each claim is, with a Gamma model. Multiply them and you get expected damage. It uses only things a campus cannot control: student numbers, funding delays, poverty and the value of its buildings. We trained on ten years and tested on the four years after. It beat gradient boosting, random forest and a Tweedie model, with an average error of R14.0 million against R19.2 million for next year equals last year. Then the key check. Campuses which engaged students most before protests claimed 82% of their expected damage. Those which engaged least claimed 124%."
+  },
+  {
+   "n": 14,
+   "who": "thabang",
+   "secs": 60,
+   "title": "Judge the group, not one campus",
+   "say": "One campus over three years is mostly luck. For a single campus, luck alone shows an 18% drop more than half the time. For a group of 40 campuses, only 9% of the time. So Sasria judges the certified group, not one campus. In the simulated data, the 40 most engaged campuses claimed 64% of expected damage and the other 80 claimed 132%. That gap is worth R790 million. Sasria pays 25% back, about R198 million, into SRC and management funds, and keeps the rest. Across the sector, Sasria's net saving after the rebate is about 14%."
+  },
+  {
+   "n": 15,
+   "who": "thabang",
+   "secs": 35,
+   "title": "Why marshals: the law and the data agree",
+   "say": "The mentors asked us to go deeper on marshals. The law already asks for them. The Regulation of Gatherings Act makes the convener appoint marshals, list them in the notice and make them clearly visible. The same Act makes organisers liable for riot damage unless they took all reasonable steps to prevent it, and the Constitutional Court upheld this in 2012. And our real data agrees: named leaders, 18% damage, unclear leaders, 40%."
+  },
+  {
+   "n": 16,
+   "who": "thabang",
+   "secs": 40,
+   "title": "The Safe Marshal Programme",
+   "say": "Today nobody trains student marshals. Our programme: the SRC appoints one marshal for every 10 marchers and a chief marshal. Every marshal does a one-day course in January, before registration, and a refresher in July: the law, the route, calm talk to bring tempers down, keeping doors and emergency routes open, first aid, and one contact point with campus security and the police. Sasria pays for the training as part of the certificate. A trained marshal team protects students, and it protects the SRC from liability."
+  },
+  {
+   "n": 17,
+   "who": "thabang",
+   "secs": 90,
+   "title": "Live demo",
+   "say": "Let me show it working. [Open the demo, click tab 2, Check a campus.] This is UJ Soweto Campus. Model 3 expects R129 million of damage over three years. The diamond shows the real damage, R32 million, below its luck band, and the campus meets the checklist, so the certificate stamp appears. [Click tab 3, Group rebate.] Here is the group. I move the slider from 25% to 40%. The rebate grows, and Sasria still keeps most of the saving. [Click tab 4, Freedom check, then the Peaceful example button.] And the freedom check. I paste a peaceful report about students handing over a memorandum. The model gives it about a 29% chance of violence, so it never counts against the campus."
+  },
+  {
+   "n": 18,
+   "who": "thabang",
+   "secs": 45,
+   "title": "Protests continue. Damage falls. Rights stay",
+   "say": "So: protests continue, damage falls, and students keep their rights. Next steps: a pilot with a few TVET colleges and one university, an independent assessor to check the measures, and a marshals-present field added to Sasria's incident records so the effect gets measured. Our limits: Sasria's data is simulated, and our results show links, not proof of cause. That is why we start with a pilot. Thank you. We welcome your questions."
+  }
+ ],
+ "marshal_law": [
+  [
+   "Section 3",
+   "The gathering notice lists how many marshals there are, their names where possible, and how people tell them apart."
+  ],
+  [
+   "Section 8(1)",
+   "The convener appoints the marshals. They keep the gathering peaceful and must be clearly distinguishable."
+  ],
+  [
+   "Section 8(4), 8(9), 8(10)",
+   "Marshals take reasonable steps to keep weapons out, keep entrances and emergency routes open, and make sure nobody gets forced to join."
+  ],
+  [
+   "Section 11",
+   "Organisers are jointly liable for riot damage, unless they show they took all reasonable steps to prevent it. The Constitutional Court upheld this in SATAWU v Garvas (2012)."
+  ]
+ ]
+}</script>
+<script>
+{
+const C = JSON.parse(document.getElementById("content").textContent);
+const SL = C.slides, NAMES = Object.fromEntries(Object.entries(C.team).map(([k, v]) => [k, v.name]));
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const COL = {navy: "#142F5D", blue: "#2E5C9A", mid: "#5B8BC9", light: "#A9C4E6", pale: "#DCE6F2", orange: "#E07B24", red: "#C0392B", green: "#3C8D5A", grey: "#8C95A1", ink: "#222", spine: "#333"};
+const ease = t => 1 - Math.pow(1 - t, 3);
+const FONT = 'font-family="DejaVu Sans, Verdana, sans-serif"';
+
+/* ---------- chips, footers ---------- */
+document.querySelectorAll(".slide").forEach(s => {
+  const n = +s.dataset.n, d = SL[n - 1];
+  if (!s.classList.contains("dark")) {
+    const chip = document.createElement("div"); chip.className = "chip"; chip.textContent = NAMES[d.who].split(" ")[0]; s.appendChild(chip);
+  }
+  const lg = s.querySelector(".foot .logos");
+  if (lg) lg.innerHTML = `<span>${n}</span><img src="nicis_dirisa.png" alt="NICIS DIRISA"><img src="eduvos.png" alt="Eduvos" style="height:36px"><img src="sasria.png" alt="Sasria" style="height:34px">`;
+});
+
+/* ---------- static blocks ---------- */
+const icon = p => `<div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#e6f5c8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
+$("#goals").innerHTML = [["1", "Find what turns a protest into damage", "Brief objective 1, compulsory: causes and patterns", "Unarine's findings, Models 2 and 3"], ["2", "Design a plan where all four groups win", "Brief objective 2, compulsory: stakeholder collaboration", "The certificate and group rebate"], ["3", "Prevent escalation in practice", "Brief objective 3, chosen: prevention", "The five measures and the marshal programme"], ["4", "Teach students what damage costs", "Brief objective 4, chosen: education", "Cost talks at registration and the who-pays tool"]]
+  .map((g, i) => `<div class="card in" style="display:grid;grid-template-columns:90px 1fr;gap:24px;animation-delay:${.3 + i * .18}s"><div style="width:90px;height:90px;border-radius:50%;background:var(--g2);color:#fff;font-size:44px;font-weight:700;display:grid;place-items:center">${g[0]}</div><div><div style="font-size:30px;font-weight:700;color:var(--g)">${g[1]}</div><div style="font-size:20px;color:var(--soft);margin-top:6px">${g[2]}</div><div style="font-size:22px;margin-top:8px">Where we answer it: ${g[3]}</div></div></div>`).join("");
+const MS = [["Answer complaints within 14 days", '<circle cx="24" cy="24" r="17"/><path d="M24 13v11l8 5"/>'], ["Offer mediation before protests", '<path d="M6 12h22v14H15l-7 6v-6H6z"/><path d="M20 30v4h13l7 6v-6h2V20h-6"/>'], ["Publish NSFAS and fee payment dates", '<rect x="7" y="10" width="34" height="30" rx="3"/><path d="M7 19h34M16 5v9M32 5v9"/>'], ["Fair SRC elections, named march leaders, trained marshals", '<path d="M24 5l16 6v11c0 10-7 17-16 21-9-4-16-11-16-21V11z"/><path d="M17 24l5 5 9-10"/>'], ["Talk about the cost of damage at registration", '<path d="M7 19h8l14-9v28l-14-9H7z"/><path d="M35 17q5 7 0 14"/>']];
+$("#measures").innerHTML = MS.map((m, i) => `<div class="in" style="animation-delay:${.2 + i * .15}s">${icon(m[1]).replace('background:var(--g)', '')}<div style="font-size:24px;line-height:1.35;${i === 3 ? "font-weight:700;color:var(--g)" : ""}">${m[0]}</div></div>`).join("");
+document.querySelectorAll("#measures .ic").forEach((e, i) => e.style.background = i === 3 ? "#0f8a64" : "#00463c");
+$("#gains").innerHTML = [["Sasria", ["Pays fewer claims", "About 14% net saving after the rebate (simulated data)", "A clear meaning for its own policy words"], true], ["The campus", ["Full cover with no excess", "Faster claim payments", "A share of the group rebate"]], ["Students", ["Rebate goes to a fund the SRC and management run together", "A peaceful protest never counts against the campus", "SRC co-signs, plus a twice-yearly free-to-protest survey"]]]
+  .map((g, i) => `<div class="card ${g[2] ? "g" : ""} in" style="animation-delay:${1 + i * .18}s"><div style="font-size:34px;font-weight:700;${g[2] ? "color:var(--lime)" : "color:var(--g)"}">${g[0]}</div><ul class="b" style="font-size:23px;margin-top:10px">${g[1].map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+const DS = [[855, "", "ISS protest reports, 2013 to 2014", "Real. Labelled violent or peaceful. Trains Model 1.", 1], [47, "", "Student protests, 2015 to 2026", "Real. Coded by our team from news and official statements, one source link each.", 1], [5, "", "NSFAS payment notices, 2026", "Real. NSFAS, government and media statements.", 1], [45, "", "Cost and funding figures", "Real. DHET, NSFAS, Sasria, universities and Parliament.", 1], [5, " files", "Sasria challenge datasets", "Simulated by the organisers: 150,000 grievances, 25,000 incidents, 30,000 claim lines, 100,000 survey answers, 21,600 operations rows. Patterns only.", 0]];
+$("#data").innerHTML = DS.map((d, i) => `<div class="card in" style="${d[4] ? "" : "grid-column:span 2;background:#fdeceb"};animation-delay:${.2 + i * .15}s"><div style="display:flex;align-items:baseline;gap:18px"><span class="big" style="color:${d[4] ? "var(--g)" : "var(--red)"}" data-count="${d[0]}" data-suf="${d[1]}" data-delay="${200 + i * 150}">0</span><span style="font-size:18px;font-weight:700;padding:5px 14px;border-radius:16px;background:${d[4] ? "#d5ebe1" : "#f6c7c0"}">${d[4] ? "REAL" : "SIMULATED"}</span></div><div style="font-size:28px;font-weight:700;margin-top:12px">${d[2]}</div><div style="font-size:21px;color:var(--soft);margin-top:8px;line-height:1.4">${d[3]}</div></div>`).join("");
+$("#steps").innerHTML = [["1. Clean", ["Mixed separators and three date formats fixed", "Money stored as text turned into numbers", "Planted typos fixed, repeated rows removed", "Impossible negative amounts set to blank"], '<path d="M12 36l14-14M30 6l12 12-8 8-12-12z"/>'], ["2. Explore", ["10 questions on the real events", "7 questions on the Sasria data", "Every chart from Sasria data marked simulated"], '<circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/>'], ["3. Model", ["Three models, each with one job", "Every model tested on data it never saw", "Honest results kept, even the weak one"], '<circle cx="12" cy="12" r="5"/><circle cx="36" cy="12" r="5"/><circle cx="24" cy="36" r="5"/><path d="M16 15l6 16M32 15l-6 16"/>']]
+  .map((s, i) => `<div class="card in" style="animation-delay:${.2 + i * .2}s"><div style="display:flex;align-items:center;gap:22px">${icon(s[2]).replace('margin:0 auto 18px', 'margin:0;width:90px;height:90px')}<div style="font-size:38px;font-weight:700;color:var(--g)">${s[0]}</div></div><ul class="b" style="margin-top:18px">${s[1].map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+$("#models").innerHTML = [["Model 1", "Report reader", 81, "%", 0, "right on 171 unseen reports", "Tells violent from peaceful, so a peaceful protest never counts against a campus", "var(--g2)"], ["Model 2", "Escalation checker", 0.56, "", 2, "AUC: close to a coin toss", "Tested whether violence is predictable. It is not, so we reward prevention", "var(--grey)"], ["Model 3", "Damage calculator", 14.0, "m", 1, "average error, best of six", "Sets a fair expected-damage target for every campus. The certificate runs on it", "var(--g2)"]]
+  .map((m, i) => `<div class="card in" style="animation-delay:${.2 + i * .2}s;min-height:640px"><div style="font-size:24px;color:var(--soft);font-weight:700">${m[0]}</div><div style="font-size:40px;font-weight:700;color:var(--g)">${m[1]}</div><div class="big" style="color:${m[7]};font-size:110px;margin-top:40px" data-count="${m[2]}" data-dec="${m[4]}" data-suf="${m[3]}" data-pre="${i === 2 ? "R" : ""}" data-delay="${200 + i * 200}">0</div><div style="font-size:24px;color:var(--soft);margin-top:10px">${m[5]}</div><div style="font-size:27px;line-height:1.45;margin-top:40px">${m[6]}</div></div>`).join("");
+$("#group").innerHTML = [["64%", "of expected damage at the 40 most engaged campuses", "var(--g2)"], ["132%", "at the other 80 campuses", "var(--red)"], ["R790m", "damage the group avoided", "var(--g)"], ["R198m", "25% rebate to SRC and management funds", "var(--g)"]]
+  .map((s, i) => `<div class="card in" style="animation-delay:${1.6 + i * .2}s"><div class="big" style="font-size:64px;color:${s[2]}">${s[0]}</div><div class="lbl" style="font-size:22px">${s[1]}</div></div>`).join("") + `<div class="card g in" style="grid-column:span 2;font-size:28px;font-weight:700;animation-delay:2.5s">Sasria's net saving after the rebate: about 14%</div>`;
+$("#law").innerHTML = C.marshal_law.map((l, i) => `<div class="card in" style="padding:20px 28px;${i === 3 ? "background:#fdeceb" : ""};animation-delay:${.2 + i * .15}s"><div style="font-size:23px;font-weight:700;color:${i === 3 ? "var(--red)" : "var(--g)"}">${esc(l[0])}</div><div style="font-size:22px;line-height:1.4;margin-top:4px">${esc(l[1])}</div></div>`).join("");
+$("#mfacts").innerHTML = [["1 per 10", "marchers, plus a chief marshal. The SRC picks them. Names go in the notice."], ["January", "one-day course before registration. Half-day refresher in July."], ["Sasria pays", "as part of the certificate. One Maluti-size fire costs about R15m."]]
+  .map((f, i) => `<div class="card in" style="animation-delay:${.2 + i * .15}s"><div class="big" style="font-size:58px;color:var(--g)">${f[0]}</div><div class="lbl" style="font-size:22px">${f[1]}</div></div>`).join("");
+$("#mods").innerHTML = ["Rights and the law", "The route and the notice", "Calm talk to bring tempers down", "Doors and emergency routes open, no weapons, nobody forced", "First aid and emergency numbers", "One contact point with security and police, then a debrief"]
+  .map((m, i) => `<div class="in" style="background:${i === 2 ? "#0f8a64" : "#00463c"};color:#fff;border-radius:16px;padding:16px 18px;font-size:20px;font-weight:700;line-height:1.3;animation-delay:${1.8 + i * .12}s">${m}</div>`).join("");
+$("#demosteps").innerHTML = [["Tab 2: Check a campus", "UJ Soweto: expected R129m, actual R32m, below the luck band. The stamp appears."], ["Tab 3: Group rebate", "Move the slider from 25% to 40%. The rebate grows, Sasria keeps most of the saving."], ["Tab 4: Freedom check", "Paste a peaceful report. About 29% chance of violence. It never counts against the campus."]]
+  .map((s, i) => `<div class="in" style="display:grid;grid-template-columns:76px 1fr;gap:22px;animation-delay:${.3 + i * .2}s"><div style="width:76px;height:76px;border-radius:50%;background:var(--g2);color:#fff;font-size:36px;font-weight:700;display:grid;place-items:center">${i + 1}</div><div><div style="font-size:30px;font-weight:700;color:var(--g)">${s[0]}</div><div style="font-size:24px;line-height:1.4;margin-top:6px">${s[1]}</div></div></div>`).join("");
+$("#three").innerHTML = [["Protests continue", "A peaceful protest never counts against anyone"], ["Damage falls", "About 14% net saving for Sasria in the simulated data"], ["Rights stay", "SRC co-signs, students answer a free-to-protest survey"]]
+  .map((t, i) => `<div class="in" style="animation-delay:${.3 + i * .2}s"><div style="font-size:36px;font-weight:700;color:var(--lime)">${t[0]}</div><div style="font-size:24px;line-height:1.4;margin-top:8px">${t[1]}</div></div>`).join("");
+
+/* ---------- matplotlib-style plotting ---------- */
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" ${FONT} font-size="${o.size || 18}" fill="${o.fill || COL.ink}" text-anchor="${o.anchor || "start"}" font-weight="${o.bold ? 700 : 400}" ${o.rot ? `transform="rotate(${o.rot} ${x} ${y})"` : ""}>${esc(s)}</text>`;
+const title = (s, W) => T(0, 26, s, {size: 23, bold: true});
+function barH(o) {
+  const {W, H, labels, values, colors, max, fmt, xlabel, ttl, lw = 260, ref} = o, x0 = lw, x1 = W - 120, y0 = 60, y1 = H - 60, n = labels.length, bh = (y1 - y0) / n;
+  const X = v => x0 + (v - (o.min || 0)) / (max - (o.min || 0)) * (x1 - x0);
+  return p => {
+    let s = title(ttl, W);
+    const step = o.step || niceStep(max);
+    for (let v = (o.min || 0); v <= max + 1e-9; v += step) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${y1}" y2="${y1 + 7}" stroke="${COL.spine}"/>` + T(X(v), y1 + 30, o.tick ? o.tick(v) : v, {anchor: "middle", size: 16});
+    if (xlabel) s += T((x0 + x1) / 2, y1 + 58, xlabel, {anchor: "middle", size: 17});
+    labels.forEach((l, i) => {
+      const k = Math.max(0, Math.min(1, p * 1.6 - i * (0.6 / n))), v = values[i], e = ease(k), xa = X(Math.min(0, v)), xb = X(Math.max(0, v));
+      const zero = X(0), w = (xb - xa) * e, bx = v < 0 ? zero - w : zero;
+      const y = y0 + i * bh + bh * .14, h = bh * .72;
+      String(l).split("\n").forEach((part, j, arr) => s += T(x0 - 14, y + h / 2 + 6 + (j - (arr.length - 1) / 2) * 21, part, {anchor: "end", size: 18}));
+      s += `<rect x="${bx}" y="${y}" width="${Math.max(0, w)}" height="${h}" fill="${colors[i % colors.length]}"/>`;
+      if (k > .7) s += T(v < 0 ? bx - 8 : bx + w + 10, y + h / 2 + 7, fmt(v), {anchor: v < 0 ? "end" : "start", size: 19, bold: true, fill: v < 0 ? COL.blue : COL.ink});
+    });
+    if (ref != null) s += `<line x1="${X(ref)}" x2="${X(ref)}" y1="${y0 - 10}" y2="${y1}" stroke="#555" stroke-dasharray="6 5"/>`;
+    s += `<line x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" stroke="${COL.spine}" stroke-width="1.3"/><line x1="${X(0)}" x2="${X(0)}" y1="${y0 - 10}" y2="${y1}" stroke="${COL.spine}" stroke-width="1.3"/>`;
+    return s;
+  };
+}
+function barV(o) {
+  const {W, H, labels, values, colors, max, fmt, ylabel, ttl, ref} = o, x0 = 80, x1 = W - 20, y0 = 60, y1 = H - 70, n = labels.length, bw = (x1 - x0) / n;
+  const Y = v => y1 - v / max * (y1 - y0);
+  return p => {
+    let s = title(ttl, W);
+    const step = o.step || niceStep(max);
+    for (let v = 0; v <= max + 1e-9; v += step) s += `<line x1="${x0 - 7}" x2="${x0}" y1="${Y(v)}" y2="${Y(v)}" stroke="${COL.spine}"/>` + T(x0 - 12, Y(v) + 6, o.tick ? o.tick(v) : v, {anchor: "end", size: 16});
+    if (ylabel) s += T(22, (y0 + y1) / 2, ylabel, {anchor: "middle", size: 17, rot: -90});
+    labels.forEach((l, i) => {
+      const k = Math.max(0, Math.min(1, p * 1.5 - i * (0.5 / n))), v = values[i] * ease(k), x = x0 + i * bw + bw * .16, w = bw * .68;
+      s += `<rect x="${x}" y="${Y(v)}" width="${w}" height="${y1 - Y(v)}" fill="${colors[i % colors.length]}"/>`;
+      String(l).split("\n").forEach((part, j) => s += T(x + w / 2, y1 + 28 + j * 21, part, {anchor: "middle", size: 17}));
+      if (k > .7) s += T(x + w / 2, Y(values[i]) - 10, fmt(values[i]), {anchor: "middle", size: 20, bold: true});
+    });
+    if (ref != null) s += `<line x1="${x0}" x2="${x1}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="#555" stroke-dasharray="7 6"/>` + T(x1, Y(ref) - 10, o.refLabel || "", {anchor: "end", size: 16, fill: "#555"});
+    s += `<line x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" stroke="${COL.spine}" stroke-width="1.3"/><line x1="${x0}" x2="${x0}" y1="${y0 - 10}" y2="${y1}" stroke="${COL.spine}" stroke-width="1.3"/>`;
+    return s;
+  };
+}
+const niceStep = m => [1, 2, 5, 10, 20, 25, 50, 100].find(s => m / s <= 6) || 200;
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], CNT = [0, 17, 3, 3, 4, 3, 2, 5, 4, 5, 1, 0];
+function monthLine(o) {
+  const {W, H, ttl, marks} = o, x0 = 80, x1 = W - 30, y0 = 70, y1 = H - 70, max = 18, bw = (x1 - x0) / 12;
+  const X = i => x0 + bw * (i + .5), Y = v => y1 - v / max * (y1 - y0);
+  return p => {
+    let s = title(ttl, W);
+    for (let v = 0; v <= max; v += 3) s += `<line x1="${x0 - 7}" x2="${x0}" y1="${Y(v)}" y2="${Y(v)}" stroke="${COL.spine}"/>` + T(x0 - 12, Y(v) + 6, v, {anchor: "end", size: 16}) + `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececec"/>`;
+    s += T(22, (y0 + y1) / 2, "Protests started", {anchor: "middle", size: 17, rot: -90});
+    const pos = p * 12; // months revealed
+    (marks || []).forEach(m => { if (pos > m.i) s += `<rect x="${x0 + bw * m.i + 4}" y="${y0}" width="${bw - 8}" height="${y1 - y0}" fill="${m.c}" opacity=".16"/>` + T(X(m.i), y0 + 24, m.t, {anchor: "middle", size: 17, bold: true, fill: m.tc}); });
+    if (o.bars) MONTHS.forEach((m, i) => { const k = Math.max(0, Math.min(1, pos - i)); s += `<rect x="${x0 + bw * i + bw * .2}" y="${Y(CNT[i] * ease(k))}" width="${bw * .6}" height="${y1 - Y(CNT[i] * ease(k))}" fill="${i === 1 ? COL.red : COL.light}"/>`; });
+    let d = "", last = null;
+    for (let i = 0; i < 12; i++) { const k = Math.min(1, Math.max(0, pos - i)); if (k <= 0) break; const xi = i === 0 ? X(0) : X(i - 1) + (X(i) - X(i - 1)) * k, yi = i === 0 ? Y(CNT[0]) : Y(CNT[i - 1] + (CNT[i] - CNT[i - 1]) * k); d += (i ? "L" : "M") + xi + " " + yi; last = [xi, yi]; }
+    if (d) s += `<path d="${d}" fill="none" stroke="${COL.navy}" stroke-width="4" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 12; i++) if (pos >= i + 1 || (i === 0 && pos > 0)) { s += `<circle cx="${X(i)}" cy="${Y(CNT[i])}" r="7" fill="${i === 1 ? COL.red : COL.navy}"/>`; if (CNT[i]) s += T(X(i), Y(CNT[i]) - 16, CNT[i], {anchor: "middle", size: 18, bold: true}); }
+    if (last && p < 1) s += `<circle cx="${last[0]}" cy="${last[1]}" r="11" fill="none" stroke="${COL.navy}" stroke-width="3"/>`;
+    MONTHS.forEach((m, i) => s += T(X(i), y1 + 30, m, {anchor: "middle", size: 17}));
+    if (pos > 2) s += T(X(1) + 30, Y(17) + 6, "registration", {size: 18, fill: COL.red, bold: true});
+    s += `<line x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" stroke="${COL.spine}" stroke-width="1.3"/><line x1="${x0}" x2="${x0}" y1="${y0 - 10}" y2="${y1}" stroke="${COL.spine}" stroke-width="1.3"/>`;
+    return s;
+  };
+}
+function luck(o) {
+  const {W, H} = o, G = [[1, .134, 2.374, 56], [5, .526, 1.537, 36], [10, .664, 1.365, 27], [20, .76, 1.254, 18], [40, .827, 1.18, 9], [80, .877, 1.126, 3], [120, .899, 1.101, 1]];
+  const x0 = 100, x1 = W - 40, y0 = 90, y1 = H - 100, lo = Math.log(.1), hi = Math.log(2.6), step = (x1 - x0) / G.length;
+  const X = i => x0 + step * (i + .5), Y = v => y1 - (Math.log(v) - lo) / (hi - lo) * (y1 - y0);
+  return p => {
+    let s = title("Luck range of 3-year damage: one campus against groups of campuses", W);
+    [0.25, 0.5, 1, 2].forEach(v => s += `<line x1="${x0 - 7}" x2="${x0}" y1="${Y(v)}" y2="${Y(v)}" stroke="${COL.spine}"/>` + T(x0 - 12, Y(v) + 6, v * 100 + "%", {anchor: "end", size: 16}));
+    s += T(26, (y0 + y1) / 2, "3-year damage as % of expected", {anchor: "middle", size: 17, rot: -90});
+    s += `<line x1="${x0}" x2="${x1}" y1="${Y(1)}" y2="${Y(1)}" stroke="#333" stroke-width="1.5"/>` + `<line x1="${x0}" x2="${x1}" y1="${Y(.82)}" y2="${Y(.82)}" stroke="${COL.green}" stroke-dasharray="8 6" stroke-width="2"/>` + T(x1, Y(.82) + 26, "an 18% drop", {anchor: "end", size: 17, fill: COL.green, bold: true});
+    const pos = p * G.length;
+    G.forEach((g, i) => {
+      const k = ease(Math.max(0, Math.min(1, pos - i)));
+      if (k <= 0) return;
+      const yh = Y(1 + (g[2] - 1) * k), yl = Y(1 - (1 - g[1]) * k);
+      s += `<rect x="${X(i) - 22}" y="${yh}" width="44" height="${yl - yh}" rx="6" fill="${i === 4 ? COL.navy : COL.mid}"/>`;
+      if (k > .9) s += T(X(i), yh - 12, `${Math.round(g[1] * 100)}% to ${Math.round(g[2] * 100)}%`, {anchor: "middle", size: 15}) + T(X(i), y1 + 62, `${g[3]}%`, {anchor: "middle", size: 18, bold: true, fill: i === 4 ? COL.navy : COL.ink});
+    });
+    G.forEach((g, i) => s += T(X(i), y1 + 32, g[0], {anchor: "middle", size: 18}));
+        s += T((x0 + x1) / 2, y1 + 92, "Number of campuses judged together. Bold figures: chance luck alone shows an 18% drop", {anchor: "middle", size: 17});
+    s += `<line x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" stroke="${COL.spine}" stroke-width="1.3"/><line x1="${x0}" x2="${x0}" y1="${y0 - 10}" y2="${y1}" stroke="${COL.spine}" stroke-width="1.3"/>`;
+    return s;
+  };
+}
+function confusion() {
+  const M = [[79, 15], [17, 60]], max = 79, cs = 190, x0 = 200, y0 = 70;
+  const blue = v => { const t = v / max; const r = Math.round(247 - t * (247 - 8)), g = Math.round(251 - t * (251 - 69)), b = Math.round(255 - t * (255 - 148)); return `rgb(${r},${g},${b})`; };
+  return p => {
+    let s = title("Confusion matrix, 171 unseen reports", 720);
+    M.forEach((row, i) => row.forEach((v, j) => {
+      const k = ease(Math.max(0, Math.min(1, p * 1.5 - (i * 2 + j) * .12))), val = Math.round(v * k);
+      s += `<rect x="${x0 + j * cs}" y="${y0 + i * cs}" width="${cs}" height="${cs}" fill="${blue(val)}" stroke="#fff" stroke-width="3"/>` + T(x0 + j * cs + cs / 2, y0 + i * cs + cs / 2 + 18, val, {anchor: "middle", size: 52, bold: true, fill: val > 40 ? "#fff" : "#222"});
+    }));
+    ["Peaceful", "Violent"].forEach((l, i) => { s += T(x0 - 14, y0 + i * cs + cs / 2 + 7, l, {anchor: "end", size: 20}); s += T(x0 + i * cs + cs / 2, y0 + 2 * cs + 32, l, {anchor: "middle", size: 20}); });
+    s += T(x0 + cs, y0 + 2 * cs + 64, "Predicted", {anchor: "middle", size: 19}) + T(60, y0 + cs, "True", {anchor: "middle", size: 19, rot: -90});
+    return s;
+  };
+}
+
+const PLOTS = {
+  damage: barH({W: 1080, H: 760, ttl: "Recorded protest damage, rand million (real figures)", labels: ["Fort Hare 2025*", "UJ 2015-16", "UKZN 2015-16", "NWU 2015-16", "UWC 2015-16", "Maluti TVET 2018", "NMMU 2015-16", "TUT 2015-16", "Zululand 2015-16", "UCT 2016"], values: [250, 120.3, 82, 54, 46, 15, 6.6, 5.1, 4.5, 3.2], colors: [COL.red], max: 260, step: 50, fmt: v => `R${v >= 10 ? Math.round(v) : v}m`, xlabel: "Damage (R million)", lw: 230}),
+  months: monthLine({W: 1180, H: 760, ttl: "When student protests start, by month (47 real protests, 2015 to 2026)", bars: true}),
+  repeats: barH({W: 820, H: 560, ttl: "S1. Every ignored report raises the damage risk", labels: ["Never", "Once", "Twice", "3 to 4 times", "5 or more"], values: [14, 18, 21, 24, 30], colors: [COL.light, COL.mid, COL.mid, COL.orange, COL.red], max: 35, step: 5, fmt: v => v + "%", xlabel: "Protests with property damage (%)", lw: 170}),
+  engage: barH({W: 820, H: 560, ttl: "S2. Talking before the protest halves the risk", labels: ["No engagement", "Engagement only", "Engagement plus\nmediation"], values: [26, 18, 13], colors: [COL.red, COL.mid, COL.navy], max: 30, step: 5, fmt: v => v + "%", xlabel: "Protests with property damage (%)", lw: 220}),
+  leaders: barH({W: 1150, H: 520, ttl: "Real protests reaching property damage or arson, by who led them", labels: ["Named leader\n(SRC or known student\norganisation, n = 22)", "Unclear, disputed or\nunaffiliated leadership\n(n = 25)"], values: [18, 40], colors: [COL.blue, COL.red], max: 50, step: 10, fmt: v => v + "%", xlabel: "Share reaching damage or arson (%)", lw: 300}),
+  leaders2: p => { let s = ""; [["Named leader", 18, "#e6f5c8"], ["Unclear leader", 40, "#ff9a8a"]].forEach((r, i) => { const w = 360 * r[1] / 40 * ease(Math.min(1, p * 1.3)); s += T(0, 40 + i * 150, r[0], {size: 24, fill: "#fff"}) + `<rect x="0" y="${58 + i * 150}" width="${w}" height="56" rx="6" fill="${r[2]}"/>` + T(w + 14, 98 + i * 150, Math.round(r[1] * Math.min(1, p * 1.3)) + "%", {size: 34, bold: true, fill: "#fff"}); }); return s; },
+  confusion: confusion(),
+  words: barH({W: 960, H: 780, ttl: "Words the model learned (weight towards violent or peaceful)", labels: ["residents", "tyres", "burning", "arrested", "police", "memorandum", "strike", "marched", "march"], values: [1.98, 1.44, 1.28, 1.21, 1.03, -0.86, -1.04, -1.26, -1.35], colors: [COL.red, COL.red, COL.red, COL.red, COL.red, COL.mid, COL.mid, COL.mid, COL.mid], min: -2, max: 2.5, step: 0.5, fmt: v => v.toFixed(2), xlabel: "Model weight: left = peaceful, right = violent", lw: 170, tick: v => v.toFixed(1)}),
+  triggers: barH({W: 1100, H: 520, ttl: "Real protests reaching damage or arson, by trigger (count in brackets)", labels: ["Leadership or governance\nfight (3)", "Cause not reported (6)", "Living conditions\nor safety (7)", "Fee, debt or\nregistration rules (16)", "NSFAS payment or\nfunding failure (15)"], values: [100, 50, 29, 25, 13], colors: [COL.red, COL.mid, COL.mid, COL.mid, COL.orange], max: 110, step: 20, fmt: v => v + "%", xlabel: "Reached damage or arson (%)", lw: 280}),
+  compare: barH({W: 840, H: 600, ttl: "Average error per campus-year, 4 locked test years", labels: ["Next year = last year", "Campus 3-year average", "Tweedie GLM", "Random forest", "Gradient boosting", "Two-part GLM (ours)"], values: [19.2, 16.5, 15.4, 14.8, 14.6, 14.0], colors: [COL.light, COL.light, COL.light, COL.light, COL.light, COL.navy], max: 22, step: 5, fmt: v => `R${v.toFixed(1)}m`, xlabel: "Average error (R million), shorter is better", lw: 270}),
+  engcheck: barV({W: 840, H: 600, ttl: "Actual damage as % of expected, by engagement", labels: ["Low\nengagement", "Middle", "High\nengagement"], values: [124, 96, 82], colors: [COL.red, COL.mid, COL.green], max: 140, step: 20, fmt: v => v + "%", ylabel: "Actual as % of expected", ref: 100, refLabel: "actual = expected"}),
+  luck: luck({W: 1120, H: 720}),
+  calendar: monthLine({W: 1080, H: 440, ttl: "Train marshals before the February peak", bars: false, marks: [{i: 0, t: "Course", c: COL.green, tc: COL.green}, {i: 6, t: "Refresher", c: COL.green, tc: COL.green}]}),
+};
+
+/* ---------- animation driver ---------- */
+let runs = [];
+function play(slide) {
+  runs.forEach(r => r.stop = true); runs = [];
+  slide.querySelectorAll("svg.plot").forEach((svg, i) => {
+    const f = PLOTS[svg.dataset.plot]; if (!f) return;
+    const dur = svg.dataset.plot === "months" || svg.dataset.plot === "calendar" ? 2600 : 1500, delay = 250 + i * 250, run = {stop: false}; runs.push(run);
+    if (still) { svg.innerHTML = f(1); return; }
+    svg.innerHTML = f(0);
+    const t0 = performance.now() + delay;
+    const tick = t => { if (run.stop) return; const k = Math.max(0, Math.min(1, (t - t0) / dur)); svg.innerHTML = f(k); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  slide.querySelectorAll("[data-count]").forEach(el => {
+    const to = +el.dataset.count, from = +(el.dataset.from || 0), dec = +(el.dataset.dec || 0), pre = el.dataset.pre || "", suf = el.dataset.suf || "", delay = +(el.dataset.delay || 200), dur = 1300, run = {stop: false}; runs.push(run);
+    const fmt = v => pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-ZA")) + suf;
+    if (still) { el.textContent = fmt(to); return; }
+    el.textContent = fmt(from);
+    const t0 = performance.now() + delay;
+    const tick = t => { if (run.stop) return; const k = Math.max(0, Math.min(1, (t - t0) / dur)); el.textContent = fmt(from + (to - from) * ease(k)); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ---------- navigation, notes, timer ---------- */
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0, started = null;
+const cum = SL.map((s, i) => SL.slice(0, i + 1).reduce((a, x) => a + x.secs, 0));
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function go(i, push = true) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => { s.classList.toggle("on", k === cur); if (k === cur) { s.querySelectorAll(".in").forEach(e => { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; }); } });
+  play(slides[cur]);
+  const d = SL[cur];
+  $("#pos").textContent = `${cur + 1} / ${slides.length}`;
+  $("#bar").style.width = `${(cur + 1) / slides.length * 100}%`;
+  const m = Math.floor(d.secs / 60), sc = d.secs % 60;
+  $("#notes").innerHTML = `<span class="t">Target: this slide ${m ? m + " min " : ""}${sc ? sc + " s" : ""}, finish by ${mmss(cum[cur])}</span><b>${esc(NAMES[d.who])}</b>, slide ${cur + 1}: ${esc(d.title)}<br>${esc(d.say)}`;
+  if (cur > 0 && started === null) started = performance.now();
+  if (push) try { history.replaceState(null, "", "#s" + (cur + 1)); } catch (e) {}
+}
+setInterval(() => { if (started === null) { $("#clock").textContent = "0:00"; return; } const t = (performance.now() - started) / 1000; $("#clock").textContent = mmss(t); $("#clock").className = t > cum[cur] + 10 ? "late" : ""; }, 500);
+document.addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === "n" || e.key === "N") $("#notes").classList.toggle("show");
+  if (e.key === "Home") go(0);
+  if (e.key === "r" || e.key === "R") { started = null; go(cur); }
+});
+$("#b-next").addEventListener("click", () => go(cur + 1));
+$("#b-prev").addEventListener("click", () => go(cur - 1));
+$("#b-notes").addEventListener("click", () => $("#notes").classList.toggle("show"));
+$("#b-full").addEventListener("click", () => { const el = document.documentElement; try { (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen()).catch(() => {}); } catch (e) {} });
+$("#stage").addEventListener("click", e => { if (e.target.closest("a,button")) return; go(cur + 1); });
+const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $("#stage").style.transform = `translate(-50%,-50%) scale(${s})`; };
+addEventListener("resize", fit); fit();
+const fromHash = () => { const m = /^#s(\d+)$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+addEventListener("hashchange", () => { const i = fromHash(); if (i !== cur) go(i, false); });
+go(fromHash(), false);
+}
+</script>
+</body>
+</html>

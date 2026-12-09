@@ -369,7 +369,7 @@ const grid = () => ({ color: "E3EAE7", size: 0.75 });
 {
   const sl = newSlide(17);
   sl.addImage({ path: A("demo_campus.png"), x: 0.6, y: 1.45, w: 7.6, h: 7.6 * 760 / 1280, objectName: "Demo screenshot" });
-  const steps = [["Tab 2: Check a campus", "UJ Soweto: expected R129m, actual R32m, below the luck band. The stamp appears."], ["Tab 3: Group rebate", "Move the slider from 25% to 40%. The rebate grows, Sasria keeps most of the saving."], ["Tab 4: Freedom check", "Paste a peaceful report. About 24% chance of violence. It never counts against the campus."]];
+  const steps = [["Tab 2: Check a campus", "UJ Soweto: expected R129m, actual R32m, below the luck band. The stamp appears."], ["Tab 3: Group rebate", "Move the slider from 25% to 40%. The rebate grows, Sasria keeps most of the saving."], ["Tab 4: Freedom check", "Paste a peaceful report. About 29% chance of violence. It never counts against the campus."]];
   steps.forEach((s, i) => {
     const y = 1.5 + i * 1.6;
     sl.addShape(pres.shapes.OVAL, { x: 8.55, y, w: 0.6, h: 0.6, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: "Demo step " + (i + 1) });
