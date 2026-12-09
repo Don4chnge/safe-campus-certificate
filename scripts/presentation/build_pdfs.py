@@ -38,7 +38,7 @@ def build(k):
     doc=SimpleDocTemplate(out,pagesize=A4,leftMargin=2*cm,rightMargin=2*cm,topMargin=1.7*cm,bottomMargin=1.7*cm,title=f"{t['name']}: presentation guide",author='Team Eduvators')
     f=[]
     f+= [P('Safe Campus Certificate: final presentation, 10 December 2026',SM), P(f"{E(t['name'])}: {E(t['part'])}",H1),
-         P(f"You speak for <b>{t['time']}</b>, starting at <b>{t['start']}</b>, on slides <b>{', '.join(map(str,t['slides']))}</b>. The whole team has 15 minutes, then 5 minutes of questions. A timekeeper warns at 5, 2 and 1 minute left.",B),
+         P(f"You speak for <b>{t['time']}</b>, starting at <b>{t['start']}</b>, on slides <b>{', '.join(map(str,t['slides']))}</b>. The whole team has 15 minutes, then 5 minutes of questions. Our talk runs 13 min 30 s, so we keep 1 min 30 s spare. A timekeeper warns at 5, 2 and 1 minute left.",B),
          Spacer(1,8), P('1. Your part in brief',H2)]
     f+= [P('&bull; '+E(x),B) for x in BRIEF[k]]
     f+= [P('2. Explain it like I am five',H2), box(P(E(ELI5[k]),B)), P('3. Why we did this, and how it answers the brief',H2), P(E(WHY[k]),B)]

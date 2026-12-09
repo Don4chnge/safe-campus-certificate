@@ -61,7 +61,7 @@ f += [PageBreak(), P('1. What the website is', H2),
             [3.2 * cm, 8.4 * cm, W - 11.6 * cm]),
       Spacer(1, 8),
       P('Top bar buttons', H3),
-      P('&bull; <b>Speaker notes</b> shows a short script under each tab. &bull; <b>Present</b> starts a guided tour with Next and Back. We do not use the tour on the day: slide 17 is 90 seconds, so Thabang clicks the tabs himself.', B),
+      P('&bull; <b>Speaker notes</b> shows a short script under each tab. &bull; <b>Present</b> starts a guided tour with Next and Back. We do not use the tour on the day: slide 17 is about a minute, so Thabang clicks the tabs himself.', B),
       ]
 
 # Part 2: slide 17
