@@ -44,10 +44,11 @@
   },
   "model_3_expected_damage": {
     "data": "Sasria datasets (SIMULATED by the organisers): campus-years 2012/13 to 2025/26",
-    "model": "Tweedie GLM (log link) on risks the campus cannot control",
+    "model": "Two-part GLM: Poisson GLM (how many claims) x Gamma GLM (how big), risks the campus cannot control",
     "best_settings": {
-      "power": "1.7",
-      "alpha": "0.1"
+      "alpha_count": "0.1",
+      "alpha_size": "1.0",
+      "size_risks": "size and buildings"
     },
     "train_years": [
       "2012/13",
@@ -90,48 +91,111 @@
         "average error (R million)": 14.844,
         "ranking (Spearman)": 0.567,
         "damage caught in top 20% (%)": 48.125,
-        "predicted / actual total": 0.938,
+        "predicted / actual total": 0.937,
         "Tweedie deviance": 8.522
+      },
+      "E. Two-part GLM": {
+        "average error (R million)": 13.969,
+        "ranking (Spearman)": 0.583,
+        "damage caught in top 20% (%)": 48.325,
+        "predicted / actual total": 0.838,
+        "Tweedie deviance": 8.26
       }
     },
-    "bootstrap_glm_vs_others": {
+    "how_often_part_spearman": 0.728,
+    "bootstrap_two_part_vs_others": {
+      "B. Tweedie GLM": {
+        "two-part smaller average error (% of re-draws)": 100.0,
+        "average error gap, 95% range": "-1.92 to -0.90",
+        "two-part better insurance score (% of re-draws)": 37.15
+      },
       "C. Gradient boosting": {
-        "GLM better in (% of re-draws)": 94.05,
-        "gap, 95% range low": -1.237,
-        "gap, 95% range high": 0.126
+        "two-part smaller average error (% of re-draws)": 98.2,
+        "average error gap, 95% range": "-1.31 to -0.03",
+        "two-part better insurance score (% of re-draws)": 91.7
       },
       "D. Random forest": {
-        "GLM better in (% of re-draws)": 93.45,
-        "gap, 95% range low": -0.704,
-        "gap, 95% range high": 0.074
+        "two-part smaller average error (% of re-draws)": 100.0,
+        "average error gap, 95% range": "-1.36 to -0.39",
+        "two-part better insurance score (% of re-draws)": 90.2
       },
       "A. Next year = last year": {
-        "GLM better in (% of re-draws)": 100.0,
-        "gap, 95% range low": -431.388,
-        "gap, 95% range high": -185.875
+        "two-part smaller average error (% of re-draws)": 100.0,
+        "average error gap, 95% range": "-7.30 to -3.29",
+        "two-part better insurance score (% of re-draws)": 100.0
       }
     },
+    "sector_adjustment": {
+      "2022/23": 1.395,
+      "2023/24": 1.157,
+      "2024/25": 1.285,
+      "2025/26": 0.995
+    },
     "engagement_check_actual_pct_of_expected": {
-      "Low engagement": 116.0,
-      "Middle": 86.7,
-      "High engagement": 74.7
+      "Low engagement": 123.7,
+      "Middle": 96.1,
+      "High engagement": 81.9
     },
     "engagement_check_spearman": [
-      -0.138,
-      0.00249
+      -0.127,
+      0.00545
     ],
-    "rebate_demo": {
+    "luck_range_coverage": {
+      "inside": 0.733,
+      "below": 0.133,
+      "above": 0.133
+    },
+    "luck_by_group_size": {
+      "1": {
+        "luck low (x expected)": 0.134,
+        "luck high (x expected)": 2.374,
+        "chance luck alone shows an 18% drop (%)": 55.783
+      },
+      "5": {
+        "luck low (x expected)": 0.526,
+        "luck high (x expected)": 1.537,
+        "chance luck alone shows an 18% drop (%)": 35.777
+      },
+      "10": {
+        "luck low (x expected)": 0.664,
+        "luck high (x expected)": 1.365,
+        "chance luck alone shows an 18% drop (%)": 26.946
+      },
+      "20": {
+        "luck low (x expected)": 0.76,
+        "luck high (x expected)": 1.254,
+        "chance luck alone shows an 18% drop (%)": 17.748
+      },
+      "40": {
+        "luck low (x expected)": 0.827,
+        "luck high (x expected)": 1.18,
+        "chance luck alone shows an 18% drop (%)": 9.109
+      },
+      "80": {
+        "luck low (x expected)": 0.877,
+        "luck high (x expected)": 1.126,
+        "chance luck alone shows an 18% drop (%)": 2.763
+      },
+      "120": {
+        "luck low (x expected)": 0.899,
+        "luck high (x expected)": 1.101,
+        "chance luck alone shows an 18% drop (%)": 0.925
+      }
+    },
+    "rebate_pool_demo": {
       "rebate_share": 0.25,
-      "margin": 0.1,
-      "campuses": 120,
-      "share_earning_rebate": 0.625
+      "pool_campuses": 40,
+      "pool_actual_over_expected": 0.636,
+      "other_actual_over_expected": 1.316,
+      "pool_saving_m": 790.1,
+      "rebate_pool_m": 197.5
     },
     "business_case_if_all_engage_like_top_third": {
-      "Claims today (R million)": 5320.6,
-      "Claims if every campus engaged like the top third": 3974.0,
-      "Rebates Sasria pays": 203.6,
-      "Net saving for Sasria": 1142.9,
-      "Net saving (% of claims today)": 21.5
+      "Claims today, 3 years (R million)": 5320.6,
+      "Claims if every campus engaged like the top third": 4356.1,
+      "Rebates Sasria pays (25% of the saving)": 241.1,
+      "Net saving for Sasria": 723.4,
+      "Net saving (% of claims today)": 13.6
     }
   }
 }

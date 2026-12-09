@@ -25,7 +25,7 @@ Each year an institution shows Sasria five measures, each backed by our data:
 4. Run fair SRC elections, with named march leaders and trained marshals.
 5. Run cost-awareness talks at registration.
 
-**Rewards:** full cover with no excess, a Safe Campus Rebate (a share of the saving when a campus claims less than its expected damage over 3 years, paid into a fund the SRC and management run together) and faster claims.
+**Rewards:** each certified campus earns full cover with no excess and faster claims. The **Safe Campus Rebate** goes to the group of certified campuses together: when the group's 3-year claims beat Model 3's expected damage by more than uncertified campuses do, 25% of the saving returns to the group, into funds the SRC and management run together. Model 3 showed that one campus's 3-year damage is mostly luck, so the rebate judges the group, never one campus.
 
 **Student freedom:** a peaceful protest never counts against a campus, the SRC co-signs the certificate, and a twice-yearly independent student survey checks whether students still feel free to protest.
 
@@ -128,12 +128,12 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 |---|---|---|---|
 | Data | 855 real ISS protest reports, duplicates removed | 47 real student protests | Sasria datasets (simulated): 1,800 campus-years |
 | Job in the certificate | Label protest reports per campus | Show which causes the measures target | Set the fair baseline for the Safe Campus Rebate |
-| Model | TF-IDF + logistic regression | Regularised logistic regression, 5 features | Tweedie GLM on risks the campus cannot control |
+| Model | TF-IDF + logistic regression | Regularised logistic regression, 5 features | Two-part GLM (Poisson GLM for how many claims x Gamma GLM for how big), risks the campus cannot control |
 | Testing | Locked 20% test set + 5-fold cross-validation, grouped by report text | Leave-one-out + permutation test | Train 2012/13 to 2021/22, locked test 2022/23 to 2025/26, campus bootstrap |
-| Result | 81% accuracy, ROC-AUC 0.88 on 171 unseen reports (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction | Ranking (Spearman) 0.58 against 0.29 for "next year = last year"; best insurance score of four candidates |
-| What we learned | Report wording reliably shows violence | NSFAS failures start protests, leadership fights end in arson (3 of 3) | Low-engagement campuses claimed 116% of expected damage, high-engagement campuses 75% |
+| Result | 81% accuracy, ROC-AUC 0.88 on 171 unseen reports (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction | Lowest average error of five candidates (R14.0m against R19.2m for "next year = last year"); ranking (Spearman) 0.58 against 0.29; claim counts ranked at 0.73 |
+| What we learned | Report wording reliably shows violence | NSFAS failures start protests, leadership fights end in arson (3 of 3) | Low-engagement campuses claimed 124% of expected damage, high-engagement campuses 82%. One campus's 3-year damage is mostly luck, so the rebate judges groups |
 
-**Business case (simulated):** if every campus performed like the high-engagement group, claims would fall by about a quarter, and after paying rebates Sasria would still save about 21% of claims.
+**Business case (simulated, cautious):** if every campus engaged like the top third, claims would fall by about 18%, and after paying the 25% rebate Sasria would still save about 14% of claims.
 
 ## Limitations
 
