@@ -74,6 +74,7 @@ The demo page needs a small local server because it loads `dashboard_data.json`.
 - `docs/presentation/animated/index.html`: the same deck with charts that draw themselves, in the style of our Jupyter notebooks. Open it in Chrome or Edge. Press N for speaker notes and R to start the clock.
 - `docs/presentation/speaker_guides/`: one guide per speaker, plus two guides to the live demo.
 - `docs/Final_Report_Safe_Campus_Certificate.pdf`: our final problem statement, and every deliverable brought up to date.
+- `docs/notebook_guides/`: one PDF per notebook, with every chart, what it shows and how it links to the certificate.
 
 ## The team
 
@@ -139,7 +140,7 @@ Run the notebooks in order: 01, 02, 04, then 03. Notebook 03 takes about one and
 
 **Tested from a fresh copy:** on 9 December 2026 we cloned this repository into an empty folder and ran all four notebooks from start to finish with no errors and with the same results.
 
-**No Jupyter?** Open the notebook pages in `docs/notebook_pages/` in any web browser. Each page shows every text cell, every result and every chart.
+**No Jupyter?** Read the guides in `docs/notebook_guides/`, or open the notebook pages in `docs/notebook_pages/` in any web browser. Each page shows every text cell, every result and every chart.
 
 ## Rebuild the processed data (optional)
 
