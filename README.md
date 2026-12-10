@@ -1,41 +1,58 @@
-# The Safe Campus Certificate: rewarding campuses which handle student protest well
+# The Safe Campus Certificate
 
-**Team Eduvators** | DIRISA Student Datathon Challenge 2026 | Theme: Understanding Student Protest Dynamics in South Africa
+**Rewarding the campuses where protest stays peaceful.**
 
-| Team member | Role |
-|---|---|
-| Thabang Manyama | Team lead |
-| Katlego Bopape | Team member |
-| Zwayi Mbokane | Team member |
-| Unarine Luvhengo | Team member |
+Team Eduvators (Eduvos) | DIRISA Student Datathon Challenge 2026 | Sasria challenge: Understanding Student Protest Dynamics in South Africa
+
+![The Safe Campus Certificate, title slide of our animated presentation](docs/images/hero.jpg)
 
 ## The problem
 
-Student complaints go unanswered, get sent to people who cannot fix them, and pile up until students protest. Destruction follows when money arrives late, when nobody answers and when nobody accountable leads the protest. Sasria pays for the damage: 582 university claims worth about R1.34 billion between 2011/12 and 2025/26 (Sasria challenge brief).
+Students in South Africa protest every year, mostly about money, and most protests stay peaceful. When a protest turns violent, Sasria, the state insurer for riot damage, pays for the damage: 582 university claims worth about R1.34 billion between 2011/12 and 2025/26 (Sasria challenge brief). Every rand spent on repairs leaves education.
 
-## Our solution
+- **Nobody answers.** Complaints get repeated, then ignored. When students repeated a complaint five times or more, 30% of protests caused damage, against 14% when nobody had to repeat it.
+- **Money arrives late.** 17 of 47 real student protests began in February, at registration, when NSFAS payments and fees bite.
+- **Nobody leads.** Protests with unclear leadership reached damage 40% of the time, against 18% with a named leader.
+- **The rules have a gap.** Sasria's 2026 policy asks for "Additional Risk Mitigation Measures" but never defines them for universities and colleges.
+- **One campus is mostly luck.** Over three years, luck alone makes one campus look 18% better more than half the time, so a fair reward has to judge a group.
 
-**The Safe Campus Certificate.** Sasria rewards universities and TVET colleges which manage protest risk well, without limiting the right to protest.
+## What the Safe Campus Certificate does
 
-Each year an institution shows Sasria five measures, each backed by our data:
+The certificate is our definition of those missing measures. A university or TVET campus earns it, and Sasria rewards the group of certified campuses.
 
-1. Answer student complaints within a set time.
-2. Offer mediation before protests.
-3. Publish NSFAS and fee payment dates.
-4. Run fair SRC elections, with named march leaders and trained marshals.
-5. Run cost-awareness talks at registration.
+1. **Five measures, each from our data.** Answer complaints within 14 days. Offer mediation before a protest. Publish NSFAS and fee payment dates. Run fair SRC elections with named march leaders and trained marshals. Talk about the cost of damage at registration.
+2. **A fair damage target.** Model 3 sets expected damage for every campus from things the campus cannot control: student numbers, funding delays, poverty and building value.
+3. **Judge the group, not one campus.** Sasria compares the certified group's three-year claims with the target. In the simulated data, the 40 most engaged campuses claimed 64% of expected damage, the other 80 claimed 132%.
+4. **Share the saving.** 25% of the saving, about R198 million in the simulated data, goes into funds the SRC and management run together. Sasria still saves about 14%.
+5. **Train the marshals.** The Safe Marshal Programme trains one marshal per 10 marchers, as the Regulation of Gatherings Act already expects.
+6. **Protect the right to protest.** Sasria counts damage, never protest. The SRC co-signs the certificate, and a twice-yearly student survey checks that students still feel free to protest.
 
-**Rewards:** each certified campus earns full cover with no excess and faster claims. The **Safe Campus Rebate** goes to the group of certified campuses together: when the group's 3-year claims beat Model 3's expected damage by more than uncertified campuses do, 25% of the saving returns to the group, into funds the SRC and management run together. Model 3 showed that one campus's 3-year damage is mostly luck, so the rebate judges the group, never one campus.
+## See the demo
 
-**Student freedom:** a peaceful protest never counts against a campus, the SRC co-signs the certificate, and a twice-yearly independent student survey checks whether students still feel free to protest.
+The demo website turns our three models into something you can click. Model 1 runs live in your browser.
 
-**Where the gap in Sasria's rules sits:** Sasria's 2026 policy wording requires "Additional Risk Mitigation Measures" without defining them for universities and colleges. The certificate defines them.
+**Check a campus.** UJ Soweto Campus against its Model 3 forecast. The diamond (actual damage) sits below the green luck band, so the campus earns the stamp.
 
-## Demo website
+![Demo: check a campus](docs/images/demo_campus.jpg)
 
-`demo/` holds an animated website for the pitch. Five steps walk through the idea, one campus's expected damage and luck range, the group rebate, Model 1 reading a protest report live, and the cost of damage in student allowances. **Start the presentation** runs a guided tour with the lines to say at each step, and **Speaker notes** shows the same lines on every tab. The full script sits in `docs/Demo_Presenter_Script.md`.
+**Group rebate.** Move the slider to set the rebate share. Sasria keeps more than it gives back.
 
-Run it on your own computer:
+![Demo: group rebate](docs/images/demo_rebate.jpg)
+
+**Freedom check.** Paste a protest report and Model 1 scores it. A peaceful report reads as peaceful, so it never counts against a campus.
+
+![Demo: freedom check](docs/images/demo_reader.jpg)
+
+<details>
+<summary>Two more tabs: the idea, and who pays</summary>
+
+![Demo: the idea](docs/images/demo_idea.jpg)
+
+![Demo: who pays](docs/images/demo_cost.jpg)
+
+</details>
+
+**Run the demo on your own computer:**
 
 ```bash
 cd demo
@@ -43,7 +60,25 @@ python -m http.server 8000
 # open http://localhost:8000 in a browser
 ```
 
-`scripts/export_dashboard_data.py` rebuilds `demo/dashboard_data.json` from the model results. The campus scenes are drawings, not photographs.
+The demo page needs a small local server because it loads `dashboard_data.json`. **Speaker notes** shows the script for each tab. `scripts/export_dashboard_data.py` rebuilds the data file from the model results. The campus scenes are drawings, not photographs.
+
+## The presentation
+
+![Slide 14 of the animated presentation](docs/images/deck_slide14.jpg)
+
+- `docs/presentation/Safe_Campus_Final_Presentation.pptx`: the 18-slide deck we present, with speaker notes.
+- `docs/presentation/animated/index.html`: the same deck with charts that draw themselves, in the style of our Jupyter notebooks. Open it in Chrome or Edge. Press N for speaker notes and R to start the clock.
+- `docs/presentation/speaker_guides/`: one guide per speaker, plus two guides to the live demo.
+- `docs/Final_Report_Safe_Campus_Certificate.pdf`: our final problem statement, and every deliverable brought up to date.
+
+## The team
+
+| Team member | Role | Presents |
+|---|---|---|
+| Thabang Manyama | Team lead | Slides 13 to 18: Model 3, the group rebate, marshals, live demo |
+| Zwayi Mbokane | Team member | Slides 1 to 5: problem, goals, solution, data |
+| Unarine Luvhengo | Team member | Slides 6 to 9: cleaning and the three findings |
+| Katlego Bopape | Team member | Slides 10 to 12: Models 1 and 2 |
 
 ## Repository layout
 
@@ -121,7 +156,7 @@ python scripts/build_event_locations.py         # town-level map locations for n
 
 Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it in `data/raw/`. The original source is the ISS Protest and Public Violence Monitor (ISS Crime Hub). We do not redistribute the raw file.
 
-## Key findings so far
+## All findings, in detail
 
 **The story in one line:** late NSFAS payments start TVET protests, leadership fights turn protests destructive, and one fire costs students thousands of monthly allowances.
 
@@ -173,3 +208,7 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 | 5 | Final presentation and hand-in | Thu 10 Dec, 08:30 | `docs/Final_Report_Safe_Campus_Certificate.pdf`, `docs/presentation/` |
 
 Submissions 2 and 3 describe the Complaint Clock, our first solution. The final report brings every deliverable up to date with the Safe Campus Certificate.
+
+## AI use
+
+We used Claude, an AI assistant, to help write code, format charts and edit text.
