@@ -4,8 +4,8 @@ from content import TEAM, SLIDES
 from reportlab.platypus import CondPageBreak
 
 OUT = '/home/claude/pres/pdfs/Website_and_Demo_Guide.pdf'
-DEMO = 'https://claude.ai/artifact/66Vj8p6igcms6DfqsFWLt4'
-DECK = 'https://claude.ai/artifact/KVLHmFkzLQs3CXYNfv9MXJ'
+DEMO = 'https://don4chnge.github.io/safe-campus-certificate/demo/'
+DECK = 'https://don4chnge.github.io/safe-campus-certificate/docs/presentation/animated/'
 SHOT = '/tmp/web/'
 
 def crop(name, y0=182, y1=1350):
@@ -41,7 +41,7 @@ f += [lt, Spacer(1, 18),
       Spacer(1, 10),
       box(P('<b>One rule for everyone.</b> The words in this guide match the speaker guides, the animated deck notes and the PowerPoint notes word for word. Nobody changes a number on the day. If a number on screen differs from the script, say the number on screen.', B)),
       Spacer(1, 10),
-      P('<b>The two links</b> (private to Thabang until he shares them, so present from his laptop, signed in to Claude):', B),
+      P('<b>The two links</b> (public, open on any device):', B),
       P(f'&bull; Animated presentation: <link href="{DECK}" color="#0f8a64">{DECK}</link>', B),
       P(f'&bull; Demo website: <link href="{DEMO}" color="#0f8a64">{DEMO}</link>', B),
       Spacer(1, 10),

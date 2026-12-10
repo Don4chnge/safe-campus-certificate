@@ -377,7 +377,10 @@ const grid = () => ({ color: "E3EAE7", size: 0.75 });
     T(sl, s[0], { x: 9.35, y: y - 0.02, w: 3.4, h: 0.4, fontSize: 16, bold: true, color: C.text2 });
     T(sl, s[1], { x: 9.35, y: y + 0.4, w: 3.4, h: 1.05, fontSize: 13, color: C.text1 });
   });
-  T(sl, "Model 1 runs inside the browser. Model 3's results load from a data file. Code: github.com/Don4chnge/eduvators-tvet-pulse.", { x: 0.6, y: 6.15, w: 12.1, h: 0.4, fontSize: 13, color: C.accent6 });
+  T(sl, [
+    { text: "Model 1 runs inside the browser. Try it: " },
+    { text: "don4chnge.github.io/safe-campus-certificate/demo", options: { hyperlink: { url: "https://don4chnge.github.io/safe-campus-certificate/demo/", tooltip: "Open the live demo" }, color: C.accent1, underline: { style: "sng" } } },
+  ], { x: 0.6, y: 6.15, w: 12.1, h: 0.4, fontSize: 13, color: C.accent6 });
 }
 
 // ---------- 18. Close ----------

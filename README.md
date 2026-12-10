@@ -33,7 +33,7 @@ The certificate is our definition of those missing measures. A university or TVE
 
 The demo website turns our three models into something you can click. Model 1 runs live in your browser.
 
-**Open the live demo:** https://don4chnge.github.io/safe-campus-certificate/demo/
+**[Open the live demo](https://don4chnge.github.io/safe-campus-certificate/demo/)**
 
 **Check a campus.** UJ Soweto Campus against its Model 3 forecast. The diamond (actual damage) sits below the green luck band, so the campus earns the stamp.
 
