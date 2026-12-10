@@ -219,7 +219,8 @@ f += [PageBreak(), P('9. The demo website', H2),
            ['5 Who pays?', 'Real damage figures and what they cost in NSFAS allowances']],
           [3.5 * cm, W - 3.5 * cm]),
       Spacer(1, 6),
-      P('Run it from the <font face="Courier">demo</font> folder with <font face="Courier">python -m http.server 8000</font>, then open http://localhost:8000.', B)]
+      P('<b>Live:</b> https://don4chnge.github.io/safe-campus-certificate/demo/', B),
+      P('Or run it from the <font face="Courier">demo</font> folder with <font face="Courier">python -m http.server 8000</font>, then open http://localhost:8000.', B)]
 
 # ---------------- 10. Impact
 f += [P('10. Societal impact, recommendations and future work', H2),
@@ -257,7 +258,9 @@ f += [CondPageBreak(9 * cm), P('12. Reproducibility and files', H2),
           [4 * cm, W - 4 * cm]),
       Spacer(1, 6),
       P('<b>How to run.</b> Install the libraries with <font face="Courier">pip install -r requirements.txt</font>, then run the notebooks in order: 01, 02, 04, then 03. On 9 December 2026 we cloned the repository into an empty folder and ran all four notebooks from start to finish with no errors and with the same results.', B),
-      P('<b>Repository.</b> https://github.com/Don4chnge/eduvators-tvet-pulse', B)]
+      P('<b>Live demo.</b> https://don4chnge.github.io/safe-campus-certificate/demo/', B),
+      P('<b>Animated presentation.</b> https://don4chnge.github.io/safe-campus-certificate/docs/presentation/animated/', B),
+      P('<b>Repository.</b> https://github.com/Don4chnge/safe-campus-certificate', B)]
 
 doc.build(f)
 print(OUT)

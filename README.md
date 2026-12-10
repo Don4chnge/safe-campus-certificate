@@ -4,6 +4,8 @@
 
 Team Eduvators (Eduvos) | DIRISA Student Datathon Challenge 2026 | Sasria challenge: Understanding Student Protest Dynamics in South Africa
 
+**[Live demo](https://don4chnge.github.io/safe-campus-certificate/demo/)** | **[Animated presentation](https://don4chnge.github.io/safe-campus-certificate/docs/presentation/animated/)** | **[Final report](docs/Final_Report_Safe_Campus_Certificate.pdf)**
+
 ![The Safe Campus Certificate, title slide of our animated presentation](docs/images/hero.jpg)
 
 ## The problem
@@ -30,6 +32,8 @@ The certificate is our definition of those missing measures. A university or TVE
 ## See the demo
 
 The demo website turns our three models into something you can click. Model 1 runs live in your browser.
+
+**Open the live demo:** https://don4chnge.github.io/safe-campus-certificate/demo/
 
 **Check a campus.** UJ Soweto Campus against its Model 3 forecast. The diamond (actual damage) sits below the green luck band, so the campus earns the stamp.
 
@@ -83,7 +87,7 @@ The demo page needs a small local server because it loads `dashboard_data.json`.
 ## Repository layout
 
 ```
-eduvators-tvet-pulse/
+safe-campus-certificate/
 ├── data/
 │   ├── raw/          # place the original ISS file here (see "Get the raw data")
 │   ├── sasria_raw/   # the five Sasria datasets (simulated), large text files kept compressed (.gz)
