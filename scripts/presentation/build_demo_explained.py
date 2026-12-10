@@ -155,8 +155,7 @@ f += [P('Then say "Back to the slides" and switch to the deck for slide 18.', B)
       P('If something breaks', H3),
       P('Do not fix it live. Say "Here is what it shows", and say the same words using the pictures in this guide.', B),
       Spacer(1, 10),
-      P('Data notice: campus figures come from Sasria\'s datasets, simulated by the organisers. They show patterns, not real events.', SM),
-      P('AI use: We used Claude, an AI assistant, to help write code, format charts and edit text.', SM)]
+      P('Data notice: campus figures come from Sasria\'s datasets, simulated by the organisers. They show patterns, not real events.', SM)]
 
 doc.build(f)
 print(OUT)

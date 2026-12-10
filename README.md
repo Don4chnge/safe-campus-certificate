@@ -208,7 +208,3 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 | 5 | Final presentation and hand-in | Thu 10 Dec, 08:30 | `docs/Final_Report_Safe_Campus_Certificate.pdf`, `docs/presentation/` |
 
 Submissions 2 and 3 describe the Complaint Clock, our first solution. The final report brings every deliverable up to date with the Safe Campus Certificate.
-
-## AI use
-
-We used Claude, an AI assistant, to help write code, format charts and edit text.

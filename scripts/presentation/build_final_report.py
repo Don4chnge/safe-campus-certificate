@@ -57,7 +57,7 @@ for x in ['1. How our work grew across the five deliverables',
           '9. The demo website',
           '10. Societal impact, recommendations and future work',
           '11. Limitations',
-          '12. Reproducibility, files and AI use']:
+          '12. Reproducibility and files']:
     f += [P(x, B)]
 
 # ---------------- 1. Evolution
@@ -246,7 +246,7 @@ f += bullets(['The Sasria datasets are simulated by the organisers. Every Sasria
               'Model 1 learned from ISS reports from 2013 and 2014. Reports written today may use other words.'])
 
 # ---------------- 12. Files
-f += [CondPageBreak(9 * cm), P('12. Reproducibility, files and AI use', H2),
+f += [CondPageBreak(9 * cm), P('12. Reproducibility and files', H2),
       tbl([['What', 'Where'],
            ['Presentation', 'docs/presentation/Safe_Campus_Final_Presentation.pptx (PDF copy beside it)'],
            ['Notebooks', 'notebooks/01 to 04, and as web pages in docs/notebook_pages/'],
@@ -257,9 +257,7 @@ f += [CondPageBreak(9 * cm), P('12. Reproducibility, files and AI use', H2),
           [4 * cm, W - 4 * cm]),
       Spacer(1, 6),
       P('<b>How to run.</b> Install the libraries with <font face="Courier">pip install -r requirements.txt</font>, then run the notebooks in order: 01, 02, 04, then 03. On 9 December 2026 we cloned the repository into an empty folder and ran all four notebooks from start to finish with no errors and with the same results.', B),
-      P('<b>Repository.</b> https://github.com/Don4chnge/eduvators-tvet-pulse', B),
-      Spacer(1, 6),
-      P('<b>AI use.</b> We used Claude, an AI assistant, to help write code, format charts and edit text.', B)]
+      P('<b>Repository.</b> https://github.com/Don4chnge/eduvators-tvet-pulse', B)]
 
 doc.build(f)
 print(OUT)

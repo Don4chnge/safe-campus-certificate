@@ -125,7 +125,6 @@ QAW = [
 ]
 for q, a in QAW:
     f += [KeepTogether([P(E(q), H3), P(E(a), B)])]
-f += [Spacer(1, 10), P('AI use: We used Claude, an AI assistant, to help write code, format charts and edit text.', SM)]
 
 doc.build(f)
 print(OUT)
