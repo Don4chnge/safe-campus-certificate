@@ -167,6 +167,9 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 | No. | Submission | Due | Status |
 |---|---|---|---|
 | 1 | Ideas | Mon 7 Dec | Done |
-| 2 | Proposed Solution and Data Understanding | Mon 7 Dec, 20:00 | Done (`docs/`) |
-| 3 | Data Exploration and Visualisation | Tue 8 Dec, 20:00 | Notebooks 01, 02 and 04, `docs/Submission3_EDA_Summary.pdf` |
+| 2 | Proposed Solution and Data Understanding | Mon 7 Dec, 20:00 | Done (`docs/earlier_submissions/`) |
+| 3 | Data Exploration and Visualisation | Tue 8 Dec, 20:00 | Notebooks 01, 02 and 04, `docs/earlier_submissions/Submission3_EDA_Summary.pdf` |
 | 4 | Models and Results | Wed 9 Dec, 20:00 | Notebook 03 (three models) |
+| 5 | Final presentation and hand-in | Thu 10 Dec, 08:30 | `docs/Final_Report_Safe_Campus_Certificate.pdf`, `docs/presentation/` |
+
+Submissions 2 and 3 describe the Complaint Clock, our first solution. The final report brings every deliverable up to date with the Safe Campus Certificate.
