@@ -141,7 +141,7 @@
    "who": "thabang",
    "secs": 45,
    "title": "Model 3 sets a fair damage target for every campus",
-   "say": "Model 3 is the damage calculator. It predicts how often claims happen, with a Poisson model, and how big each claim is, with a Gamma model. Together they give expected damage, from things a campus cannot control. On four test years, Model 3 beat gradient boosting, random forest and Tweedie: an average error of R14.0 million against R19.2 million for next year equals last year. The key check: engaged campuses claimed 82% of expected damage. Unengaged campuses claimed 124%."
+   "say": "Model 3 is the damage calculator. It predicts how often claims happen, with a Poisson model, and how big each claim is, with a Gamma model. Together they give expected damage, from student numbers, funding delays, poverty, building value and past claims. On four test years, Model 3 beat gradient boosting, random forest and Tweedie: an average error of R14.0 million against R19.2 million for next year equals last year. The key check: engaged campuses claimed 82% of expected damage. Unengaged campuses claimed 124%."
   },
   {
    "n": 14,

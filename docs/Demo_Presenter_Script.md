@@ -32,7 +32,7 @@ Model 1 reads protest reports. Model 2 showed violence is close to impossible to
 ## Step 6. Check one campus
 *Screen: 2 Check a campus*
 
-Here is UJ Soweto Campus. Model 3 uses only things a campus cannot control: student numbers, funding delays, poverty and the value of its buildings. From those, it expects R129 million of damage over three years.
+Here is UJ Soweto Campus. Model 3 uses student numbers, funding delays, poverty, the value of its buildings and its claims in earlier years. From those, it expects R129 million of damage over three years.
 
 ## Step 7. Luck or good work?
 *Screen: 2 Check a campus*

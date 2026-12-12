@@ -204,7 +204,7 @@ ul.b{padding-left:30px;font-size:25px;line-height:1.45}ul.b li{margin:6px 0}
     <svg class="plot" data-plot="compare" width="840" height="600"></svg>
     <svg class="plot" data-plot="engcheck" width="840" height="600"></svg>
   </div>
-  <div class="card in" style="margin-top:24px;font-size:27px;font-weight:700;color:var(--g);animation-delay:1.3s">How often (Poisson) x how big (Gamma) = expected damage. It uses only what a campus cannot control: students, funding delays, poverty, building value.</div>
+  <div class="card in" style="margin-top:24px;font-size:27px;font-weight:700;color:var(--g);animation-delay:1.3s">How often (Poisson) x how big (Gamma) = expected damage. Model 3 uses students, funding delays, poverty, building value and past claims.</div>
   <div class="foot"><span class="note">Sasria data, simulated by the organisers. Trained on 2012/13 to 2021/22, tested on 2022/23 to 2025/26.</span><span class="logos"></span></div>
 </section>
 
@@ -414,7 +414,7 @@ ul.b{padding-left:30px;font-size:25px;line-height:1.45}ul.b li{margin:6px 0}
    "who": "thabang",
    "secs": 45,
    "title": "Model 3 sets a fair damage target for every campus",
-   "say": "Model 3 is the damage calculator. It predicts how often claims happen, with a Poisson model, and how big each claim is, with a Gamma model. Together they give expected damage, from things a campus cannot control. On four test years, Model 3 beat gradient boosting, random forest and Tweedie: an average error of R14.0 million against R19.2 million for next year equals last year. The key check: engaged campuses claimed 82% of expected damage. Unengaged campuses claimed 124%."
+   "say": "Model 3 is the damage calculator. It predicts how often claims happen, with a Poisson model, and how big each claim is, with a Gamma model. Together they give expected damage, from student numbers, funding delays, poverty, building value and past claims. On four test years, Model 3 beat gradient boosting, random forest and Tweedie: an average error of R14.0 million against R19.2 million for next year equals last year. The key check: engaged campuses claimed 82% of expected damage. Unengaged campuses claimed 124%."
   },
   {
    "n": 14,

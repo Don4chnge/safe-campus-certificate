@@ -23,7 +23,7 @@ Students in South Africa protest every year, mostly about money, and most protes
 The certificate is our definition of those missing measures. A university or TVET campus earns it, and Sasria rewards the group of certified campuses.
 
 1. **Five measures, each from our data.** Answer complaints within 14 days. Offer mediation before a protest. Publish NSFAS and fee payment dates. Run fair SRC elections with named march leaders and trained marshals. Talk about the cost of damage at registration.
-2. **A fair damage target.** Model 3 sets expected damage for every campus from things the campus cannot control: student numbers, funding delays, poverty and building value.
+2. **A fair damage target.** Model 3 sets expected damage for every campus from student numbers, funding delays, poverty, building value and the campus's claims in earlier years.
 3. **Judge the group, not one campus.** Sasria compares the certified group's three-year claims with the target. In the simulated data, the 40 most engaged campuses claimed 64% of expected damage, the other 80 claimed 132%.
 4. **Share the saving.** 25% of the saving, about R198 million in the simulated data, goes into funds the SRC and management run together. Sasria still saves about 14%.
 5. **Train the marshals.** The Safe Marshal Programme trains one marshal per 10 marchers, as the Regulation of Gatherings Act already expects.
@@ -64,7 +64,7 @@ python -m http.server 8000
 # open http://localhost:8000 in a browser
 ```
 
-The demo page needs a small local server because it loads `dashboard_data.json`. **Speaker notes** shows the script for each tab. `scripts/export_dashboard_data.py` rebuilds the data file from the model results. The campus scenes are drawings, not photographs.
+The demo page needs a small local server because it loads `dashboard_data.json`. **Speaker notes** shows the script for each tab. `scripts/export_dashboard_data.py` rebuilds the data file from the model results. The campus photos are real and licensed, with credits in `demo/photos/CREDITS.md`.
 
 ## The presentation
 
@@ -187,7 +187,7 @@ Download `saprotest.csv` from github.com/Malalane/protest_case_study and save it
 |---|---|---|---|
 | Data | 855 real ISS protest reports, duplicates removed | 47 real student protests | Sasria datasets (simulated): 1,800 campus-years |
 | Job in the certificate | Label protest reports per campus | Show which causes the measures target | Set the fair baseline for the Safe Campus Rebate |
-| Model | TF-IDF + logistic regression | Regularised logistic regression, 5 features | Two-part GLM (Poisson GLM for how many claims x Gamma GLM for how big), risks the campus cannot control |
+| Model | TF-IDF + logistic regression | Regularised logistic regression, 5 features | Two-part GLM (Poisson GLM for how many claims x Gamma GLM for how big), from campus size, funding, poverty, building value and past claims |
 | Testing | Locked 20% test set + 5-fold cross-validation, grouped by report text | Leave-one-out + permutation test | Train 2012/13 to 2021/22, locked test 2022/23 to 2025/26, campus bootstrap |
 | Result | 81% accuracy, ROC-AUC 0.88 on 171 unseen reports (guessing: 55%) | ROC-AUC 0.56, p = 0.41: no reliable prediction | Lowest average error of five candidates (R14.0m against R19.2m for "next year = last year"); ranking (Spearman) 0.58 against 0.29; claim counts ranked at 0.73 |
 | What we learned | Report wording reliably shows violence | NSFAS failures start protests, leadership fights end in arson (3 of 3) | Low-engagement campuses claimed 124% of expected damage, high-engagement campuses 82%. One campus's 3-year damage is mostly luck, so the rebate judges groups |
