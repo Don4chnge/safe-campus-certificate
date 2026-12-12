@@ -178,7 +178,7 @@ body.notes .say{display:block}
     <div class="mods">
       <article><span class="k">81%</span><h3>Model 1: report reader</h3><p>Reads a protest report and rates it violent or peaceful. Sasria counts only damage, never protest.</p><small>TF-IDF and logistic regression. 171 unseen reports, AUC 0.88.</small></article>
       <article><span class="k warn">0.56</span><h3>Model 2: escalation checker</h3><p>Tried to predict which protests turn violent. Barely better than a coin toss. So we reward prevention and stop chasing prediction.</p><small>Logistic regression on 47 events. Kept as a finding.</small></article>
-      <article><span class="k">R14.0m</span><h3>Model 3: damage calculator</h3><p>Expected damage for each campus from what the campus cannot control. Average error R14.0m against R19.2m for "next year equals last year".</p><small>Two-part GLM: how often times how big. Tested on 2022/23 to 2025/26.</small></article>
+      <article><span class="k">R14.0m</span><h3>Model 3: damage calculator</h3><p>Expected damage for each campus, from its size, funding delays, student poverty, building value and claims in earlier years. Average error R14.0m against R19.2m for "next year equals last year".</p><small>Two-part GLM: how often times how big. Tested on 2022/23 to 2025/26.</small></article>
     </div>
   </div>
 </div></section>
@@ -239,7 +239,7 @@ body.notes .say{display:block}
 </style>
 <section class="view band" id="v-campus" aria-label="Check a campus" hidden><div class="wrap">
   <div class="say" data-say="campus"></div>
-  <ul class="how"><li><b>Expected damage</b>What a normal campus like this one claims in 3 years, from things it cannot control</li><li><b>Luck range</b>The green band. 8 in 10 normal 3-year periods land inside</li><li><b>Actual damage</b>The diamond. Below the band means better than luck explains</li></ul>
+  <ul class="how"><li><b>Expected damage</b>What a normal campus like this one claims in 3 years, from its size, funding, buildings and past claims</li><li><b>Luck range</b>The green band. 8 in 10 normal 3-year periods land inside</li><li><b>Actual damage</b>The diamond. Below the band means better than luck explains</li></ul>
   <div class="camp">
     <div class="pick">
       <label for="campus-pick">Campus</label>
@@ -315,6 +315,7 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
   </div>
   <h3 style="margin-top:28px">How the rebate pool splits, ten largest shares</h3>
   <div class="tbl"><table id="pool-t"><thead><tr><th>Campus</th><th class="n">Expected</th><th class="n">Actual</th><th class="n">Rebate</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">Expected here is Model 3's figure before yearly scaling. Check a campus shows the figure after scaling, when all campuses add up to what Sasria paid. So Soweto shows R110m here and R129m there.</p>
 </div></section>
 
 <style>
@@ -435,7 +436,7 @@ body.touring{padding-bottom:190px}
 {"tab":"idea","el":"#measures","h":"The five measures","say":"Answer complaints on time. Offer mediation before protests. Publish NSFAS and fee payment dates. Run fair SRC elections with trained marshals. Talk about the cost of damage at registration. Sasria's own 2026 policy asks for extra risk measures and never defines them. These five fill the gap."},
 {"tab":"idea","el":"#gains","h":"Everyone gains","say":"Sasria pays fewer claims. The campus gets full cover with no excess and faster payments. Students get money in a fund the SRC co-runs, and a peaceful protest never counts against anyone."},
 {"tab":"idea","el":"#models","h":"Three models","say":"Model 1 reads protest reports. Model 2 showed violence is close to impossible to predict, so we stopped predicting strikes. Model 3, our main model, works out the damage each campus should expect."},
-{"tab":"campus","el":"#cert","h":"Check one campus","say":"Here is UJ Soweto Campus. Model 3 uses only things a campus cannot control: student numbers, funding delays, poverty and the value of its buildings. From those, it expects R129 million of damage over three years."},
+{"tab":"campus","el":"#cert","h":"Check one campus","say":"Here is UJ Soweto Campus. Model 3 uses student numbers, funding delays, poverty, the value of its buildings and its claims in earlier years. From those, it expects R129 million of damage over three years."},
 {"tab":"campus","el":"#track-box","h":"Luck or good work?","say":"The green band is luck: 8 in 10 normal three-year periods land inside it. The diamond is real damage, R32 million. Soweto sits below its band, better than luck explains."},
 {"tab":"campus","el":"#c-ms","h":"The checklist","say":"Three measures show up in Sasria's data. Soweto meets all three. The other two come from campus reports, and the SRC signs them off. So the stamp appears."},
 {"tab":"campus","el":"#strip-box","h":"All 120 campuses","say":"Each diamond is a campus. Green beat its luck band. Red did worse, and Sasria offers those campuses a review visit, never a penalty for protest. Click any diamond to open its campus."},
