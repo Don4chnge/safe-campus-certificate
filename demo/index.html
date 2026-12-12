@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE an insurer's risk desk telling a story to judges: calm, exact, warm about students
-   IDEA a printed insurance certificate laid over living campus scenes from four provinces
-   PICTURE drawn campus scenes drifting behind the title, then the campus luck-range track
+   IDEA a printed insurance certificate laid over real photos of South African universities
+   PICTURE licensed campus photos fading behind the title and on each certificate, then the campus luck-range track
    COLOUR deep policy green, white paper, lime-white seal, coral for trouble, green for better than luck
    TYPE Inter Tight 700/800 for titles and figures, Inter for text
    LAYOUT full-bleed animated hero, numbered step tabs, guided tour card bottom right; phone stacks everything */
@@ -33,17 +33,10 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 <style>
 .hero{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--bandink);background:#0b3a32;overflow:hidden;isolation:isolate}
 .scenes{position:absolute;inset:0;z-index:-2}
-.scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.8s ease}
-.scene.on{opacity:1;animation:kb 10s ease-out forwards}
-@keyframes kb{from{transform:scale(1.09)}to{transform:scale(1.01)}}
-.scene .far{animation:drift 38s ease-in-out infinite alternate}
-.scene .mid{animation:drift2 30s ease-in-out infinite alternate}
-.scene .cloud{animation:cloud 95s linear infinite}
-.scene .walk{animation:walk 46s linear infinite}
-@keyframes drift{to{transform:translateX(-46px)}}@keyframes drift2{to{transform:translateX(-22px)}}
-@keyframes cloud{from{transform:translateX(-420px)}to{transform:translateX(1900px)}}
-@keyframes walk{from{transform:translateX(-80px)}to{transform:translateX(1700px)}}
-.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,52,44,.94) 0%,rgba(0,58,49,.82) 38%,rgba(0,58,49,.25) 72%,rgba(0,40,34,.1)),linear-gradient(0deg,rgba(0,40,34,.96) 0%,rgba(0,40,34,0) 42%)}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.scene.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,52,44,.94) 0%,rgba(0,58,49,.84) 40%,rgba(0,58,49,.3) 74%,rgba(0,40,34,.08)),linear-gradient(0deg,rgba(0,40,34,.96) 0%,rgba(0,40,34,0) 42%)}
 .hero .in{display:grid;gap:18px;max-width:700px}
 .hero .in>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero .in>*:nth-child(2){animation-delay:.12s}.hero .in>*:nth-child(3){animation-delay:.24s}.hero .in>*:nth-child(4){animation-delay:.36s}
@@ -75,7 +68,7 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
       <p class="lead">Students keep the right to protest. Campuses which listen early see less damage. Sasria shares the money it saves with them. This demo shows how, with our three models.</p>
       <div class="cta"><button class="go" type="button" id="tour-start"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>Start the presentation</button><a class="ghost" href="#idea">Explore on my own</a></div>
     </div>
-    <div class="scap"><div class="dots" id="dots" role="group" aria-label="Campus scenes"></div><span id="scap-t"></span></div>
+    <div class="scap"><div class="dots" id="dots" role="group" aria-label="Campus photos"></div><span id="scap-t"></span></div>
     <div class="figs" id="figs"></div>
   </div>
 </header>
@@ -200,9 +193,17 @@ body.notes .say{display:block}
 .facts{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
 .facts dt{color:var(--soft)}.facts dd{margin:0;text-align:right;white-space:nowrap}
 .cert{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px);background:var(--bg);position:relative;overflow:hidden}
+.shot{position:relative;margin:calc(-1*clamp(16px,2.4vw,28px)) calc(-1*clamp(16px,2.4vw,28px)) clamp(16px,2vw,22px);height:clamp(190px,22vw,280px);background:var(--band);color:var(--bandink);overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.none{height:auto}.shot.none::after{display:none}.shot.none figcaption{position:static}
+.shot.in img{animation:shotin .6s ease both}@keyframes shotin{from{opacity:0;transform:scale(1.04)}}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,40,34,.88) 0,rgba(0,40,34,0) 55%)}
+.shot figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:12px clamp(16px,2.4vw,28px);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:end;font-size:13px}
+.shot figcaption b{font-weight:600;color:var(--seal)}
+.chead{position:relative}
 .cert h2{font-size:clamp(24px,2.6vw,32px);padding-right:110px}
 .cert .uni{color:var(--soft);margin:2px 0 0;padding-right:110px}
-.stamp{position:absolute;top:14px;right:14px;width:104px;height:104px;transform:rotate(-12deg)}
+.stamp{position:absolute;top:-4px;right:-6px;width:104px;height:104px;transform:rotate(-12deg)}
 .stamp.on{animation:stamp .55s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes stamp{from{transform:rotate(-30deg) scale(1.8);opacity:0}}
 .verdict{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:600}
@@ -234,6 +235,7 @@ body.notes .say{display:block}
 .dot{transform-box:fill-box;transform-origin:center;animation:dotin .5s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes dotin{from{opacity:0;transform:scale(0)}}
 @media(max-width:860px){.camp{grid-template-columns:1fr}.split{grid-template-columns:1fr}}
+@media(max-width:520px){.stamp{width:84px;height:84px}.cert h2,.cert .uni{padding-right:88px}.verdict{display:flex;margin-top:16px}}
 </style>
 <section class="view band" id="v-campus" aria-label="Check a campus" hidden><div class="wrap">
   <div class="say" data-say="campus"></div>
@@ -247,10 +249,13 @@ body.notes .say{display:block}
       <p class="note">Every campus figure on this page comes from Sasria's simulated datasets for the challenge: patterns only, not real events. Amounts in rand million over 2023/24 to 2025/26.</p>
     </div>
     <article class="cert" id="cert">
+      <figure class="shot" id="shot"><img id="shot-i" alt="" hidden><figcaption><span id="shot-t"></span><b>Damage figures below are simulated, not real events</b></figcaption></figure>
+      <div class="chead">
       <svg class="stamp" id="stamp" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
       <h2 id="c-name">Campus</h2>
       <p class="uni" id="c-uni"></p>
       <div class="verdict" id="c-verdict"></div>
+      </div>
       <div class="fig" id="track-box"><svg id="track" role="img" aria-label="Luck range chart for the selected campus"></svg></div>
       <div class="nums" id="c-nums"></div>
       <div class="split">
@@ -362,7 +367,7 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
 .people{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
 .people i{width:9px;height:14px;border-radius:5px 5px 2px 2px;background:var(--seal);opacity:.9;animation:dotin .4s both}
 .dmg .bar{grid-template-columns:minmax(9em,15em) 1fr 6.5em}
-.dmg .t i{background:var(--bad)}
+.dmg .t i{background:var(--bad)}@media(max-width:860px){.cost{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.dmg .bar{grid-template-columns:minmax(0,9em) 1fr 4em}}
 </style>
 <section class="view band" id="v-cost" aria-label="Who pays for the fire" hidden><div class="wrap">
   <div class="say" data-say="cost"></div>
@@ -392,6 +397,8 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
 @keyframes barup{from{transform:translateY(100%)}}
 .tour[hidden]{display:none}
 .tour .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:center;padding:14px max(5vw,16px) 16px}
+.creds{grid-column:1/-1}.creds summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}.creds summary::before{content:"+";font-size:18px}.creds[open] summary::before{content:"\2212"}
+.creds ul{margin:8px 0 0;padding-left:18px;columns:22em;column-gap:32px}.creds li{break-inside:avoid;margin-bottom:6px}
 .tour .n{font-size:13px;color:#a9cbbd}
 .tour h3{font-size:20px;color:var(--seal);margin:2px 0 4px}
 .tour p{margin:0;font-size:16px;line-height:1.5;max-width:90ch}
@@ -410,7 +417,8 @@ body.touring{padding-bottom:190px}
 <footer class="foot band"><div class="wrap">
   <div><b style="color:var(--ink)">Team Eduvators</b><br>Thabang Manyama (team lead), Katlego Bopape, Zwayi Mbokane, Unarine Luvhengo</div>
   <div>Models: report reader (logistic regression on 855 ISS reports), escalation checker, damage calculator (two-part GLM on Sasria's simulated data). Code and notebooks: <a href="https://github.com/Don4chnge/eduvators-tvet-pulse.">github.com/Don4chnge/eduvators-tvet-pulse.</a></div>
-  <div>Sasria datasets are simulated by the organisers: patterns only, not real events. The 25% rebate and the measure thresholds are team examples for Sasria to set. Campus scenes are drawings, not photographs.</div>
+  <div>Sasria datasets are simulated by the organisers: patterns only, not real events. The 25% rebate and the measure thresholds are team examples for Sasria to set. Campus photos are real and show only the place named in each caption.</div>
+  <details class="creds"><summary>Photo credits</summary><p>All photos come from Wikimedia Commons. We cropped, resized and tinted them.</p><ul id="credits"></ul></details>
 </div></footer>
 
 <aside class="tour" id="tour" hidden aria-live="polite" aria-label="Presentation guide">
@@ -448,58 +456,50 @@ const pct = v => Math.round(v * 100) + "%";
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let D = null, cur = 0, list = [];
 
-/* ---------- drawn campus scenes ---------- */
-const hall = (x, g, w, h, c) => { const n = Math.max(4, Math.floor(w / 34)), cw = w / (n * 2 + 1); let cols = ""; for (let i = 0; i < n; i++) { const cx = x + cw * (2 * i + 1); cols += `<rect x="${cx}" y="${g - h + 24}" width="${cw}" height="${h - 44}" fill="${c.col}"/><rect x="${cx + cw * .62}" y="${g - h + 24}" width="${cw * .38}" height="${h - 44}" fill="${c.sh}" opacity=".55"/>`; } return `<rect x="${x}" y="${g - h}" width="${w}" height="${h}" fill="${c.wall}"/><rect x="${x}" y="${g - h}" width="${w}" height="6" fill="${c.lit}"/><polygon points="${x - 14},${g - h} ${x + w / 2},${g - h - h * .34} ${x + w + 14},${g - h}" fill="${c.roof}"/><polygon points="${x + w / 2},${g - h - h * .34} ${x + w + 14},${g - h} ${x + w / 2},${g - h}" fill="${c.sh}" opacity=".35"/>${cols}<rect x="${x + w / 2 - 16}" y="${g - 46}" width="32" height="26" fill="${c.dark}"/><rect x="${x - 20}" y="${g - 20}" width="${w + 40}" height="10" fill="${c.lit}"/><rect x="${x - 34}" y="${g - 10}" width="${w + 68}" height="10" fill="${c.wall}"/>`; };
-const tower = (x, g, w, h, c) => `<rect x="${x}" y="${g - h}" width="${w}" height="${h}" fill="${c.wall}"/><rect x="${x + w * .6}" y="${g - h}" width="${w * .4}" height="${h}" fill="${c.sh}" opacity=".45"/><polygon points="${x - 6},${g - h} ${x + w / 2},${g - h - w * 1.1} ${x + w + 6},${g - h}" fill="${c.roof}"/><circle cx="${x + w / 2}" cy="${g - h + w * .6}" r="${w * .3}" fill="#fbf7ea" stroke="${c.dark}" stroke-width="3"/><path d="M${x + w / 2} ${g - h + w * .6}v-${w * .2}M${x + w / 2} ${g - h + w * .6}h${w * .15}" stroke="${c.dark}" stroke-width="3"/>${[0.35, 0.55, 0.75].map(f => `<rect x="${x + w * .38}" y="${g - h + h * f}" width="${w * .24}" height="${h * .1}" rx="${w * .12}" fill="${c.dark}"/>`).join("")}`;
-const block = (x, g, w, h, c) => { let win = ""; for (let r = 0; r < Math.floor(h / 30) - 1; r++) for (let k = 0; k < Math.floor(w / 26); k++) win += `<rect x="${x + 10 + k * 26}" y="${g - h + 16 + r * 30}" width="16" height="18" fill="${c.win}" opacity="${0.55 + ((r * 7 + k * 3) % 5) * .09}"/>`; return `<rect x="${x}" y="${g - h}" width="${w}" height="${h}" fill="${c.wall2 || c.wall}"/>${win}<rect x="${x + w - w * .22}" y="${g - h}" width="${w * .22}" height="${h}" fill="${c.sh}" opacity=".4"/><rect x="${x}" y="${g - h}" width="${w}" height="5" fill="${c.lit}"/>`; };
-const dome = (x, g, r, c) => `<rect x="${x - r}" y="${g - r * 1.3}" width="${r * 2}" height="${r * 1.3}" fill="${c.wall}"/><path d="M${x - r * .9} ${g - r * 1.3}a${r * .9} ${r * .9} 0 0 1 ${r * 1.8} 0z" fill="${c.roof}"/><path d="M${x} ${g - r * 2.2}a${r * .9} ${r * .9} 0 0 1 ${r * .9} ${r * .9}h-${r * .9}z" fill="${c.sh}" opacity=".35"/>`;
-const tree = (k, x, g, s) => {
-  const T = `<rect x="${x - 4 * s}" y="${g - 50 * s}" width="${8 * s}" height="${50 * s}" fill="#4a3426"/>`;
-  if (k === "oak") return T + `<circle cx="${x}" cy="${g - 72 * s}" r="${38 * s}" fill="#2f5e3a"/><circle cx="${x - 26 * s}" cy="${g - 56 * s}" r="${26 * s}" fill="#2a5534"/><circle cx="${x + 24 * s}" cy="${g - 60 * s}" r="${28 * s}" fill="#356b41"/><circle cx="${x - 10 * s}" cy="${g - 88 * s}" r="${16 * s}" fill="#4f8a57" opacity=".7"/>`;
-  if (k === "jac") return T + `<circle cx="${x}" cy="${g - 74 * s}" r="${36 * s}" fill="#7d5fc4"/><circle cx="${x - 28 * s}" cy="${g - 60 * s}" r="${24 * s}" fill="#6c50b0"/><circle cx="${x + 26 * s}" cy="${g - 62 * s}" r="${26 * s}" fill="#8d70d4"/><circle cx="${x - 8 * s}" cy="${g - 92 * s}" r="${16 * s}" fill="#b69cf0" opacity=".8"/>`;
-  if (k === "palm") return `<path d="M${x} ${g}q${10 * s} -${60 * s} -${6 * s} -${120 * s}" stroke="#6b4f35" stroke-width="${8 * s}" fill="none"/>` + [-160, -120, -80, -40, 0, 30].map(a => { const r = a * Math.PI / 180, ex = Math.cos(r) * 70 * s, ey = Math.sin(r) * 34 * s + 26 * s; return `<path d="M${x - 6 * s} ${g - 120 * s}q${ex * .5} ${-22 * s} ${ex} ${ey}" stroke="#2f6b3f" stroke-width="${7 * s}" fill="none" stroke-linecap="round"/>`; }).join("");
-  return `<path d="M${x} ${g}l${2 * s} -${50 * s}l${-18 * s} -${14 * s}M${x + 2 * s} ${g - 50 * s}l${16 * s} -${16 * s}" stroke="#4a3426" stroke-width="${6 * s}" fill="none"/><ellipse cx="${x}" cy="${g - 70 * s}" rx="${62 * s}" ry="${14 * s}" fill="#4d6b2f"/><ellipse cx="${x + 8 * s}" cy="${g - 74 * s}" rx="${40 * s}" ry="${7 * s}" fill="#6f8f45" opacity=".8"/>`;
-};
-const people = g => [0, 9, 19, 28, 37].map((d, i) => `<g class="walk" style="animation-delay:-${d}s;animation-duration:${42 + i * 5}s"><circle cx="0" cy="${g - 34}" r="6" fill="#1d2b27"/><rect x="-6" y="${g - 27}" width="12" height="20" rx="5" fill="${["#c24d3a", "#2f5f9e", "#e0a33a", "#3f7f5d", "#7a4f9a"][i]}"/><rect x="-5" y="${g - 9}" width="4" height="9" fill="#1d2b27"/><rect x="1" y="${g - 9}" width="4" height="9" fill="#1d2b27"/></g>`).join("");
-const clouds = () => [[120, 0, 1], [700, -30, .8], [1250, -60, 1.2]].map(([x, d, s]) => `<g class="cloud" style="animation-delay:${d}s"><g transform="translate(${x} ${110 + s * 30}) scale(${s})"><ellipse cx="0" cy="0" rx="70" ry="22" fill="#fff" opacity=".85"/><ellipse cx="34" cy="-14" rx="40" ry="24" fill="#fff" opacity=".85"/><ellipse cx="-30" cy="-8" rx="32" ry="18" fill="#fff" opacity=".8"/></g></g>`).join("");
-const stone = {wall: "#e8dfc9", lit: "#f7f1e1", col: "#f4ecd8", sh: "#9d8f74", roof: "#b9ad93", dark: "#3c3a33", win: "#8fb6cf"};
-const brick = {wall: "#a9583f", lit: "#c87a5c", col: "#e6d5bd", sh: "#5f2c1f", roof: "#6e3526", dark: "#2b1d17", win: "#e9d7a8"};
-const glass = {wall: "#d7dfe2", wall2: "#5d7f93", lit: "#dfe9ee", col: "#eee", sh: "#2b4656", roof: "#9aaab3", dark: "#22323a", win: "#bfe1f2"};
-const SCENES = [
-  {prov: "Western Cape", label: "Western Cape campuses, such as UCT, UWC, CPUT and Stellenbosch", sky: ["#7fb9df", "#f6e6c2"], sun: [1320, 150, "#fff4c9"],
-    far: `<path d="M-60 520L160 470L330 300L520 286L860 282L960 300L1060 240L1170 330L1320 430L1660 470V800H-60Z" fill="#617f8c"/><path d="M330 300L520 286L860 282L960 300L900 306L560 300Z" fill="#8fadb8"/><path d="M-60 560Q400 520 800 545T1660 530V800H-60Z" fill="#7d9a86"/>`,
-    mid: () => block(250, 640, 200, 170, glass) + hall(620, 640, 420, 190, stone) + tower(1160, 640, 70, 250, stone), trees: [["oak", 520, 1.3], ["oak", 1090, 1.1], ["oak", 1360, 1.45], ["oak", 120, 1.2], ["oak", 1520, 1.2]], ground: "#5f8a52"},
-  {prov: "Gauteng", label: "Gauteng campuses, such as Wits, UJ, TUT and Pretoria", sky: ["#e7a45c", "#fbe2b0"], sun: [380, 260, "#fff1c4"],
-    far: [[40, 140], [140, 220], [230, 170], [330, 260], [420, 190], [900, 210], [990, 300], [1080, 230], [1300, 180], [1420, 250], [1520, 160]].map(([x, h]) => `<rect x="${x}" y="${560 - h}" width="80" height="${h}" fill="#a38a7a" opacity=".75"/>`).join("") + `<rect x="1170" y="180" width="18" height="380" fill="#8f7a6c"/><circle cx="1179" cy="200" r="22" fill="#8f7a6c"/><path d="M520 560L620 470L780 470L880 560Z" fill="#d9c08a"/><path d="M-60 560H1660V800H-60Z" fill="#b39a6c"/>`,
-    mid: () => block(240, 640, 260, 230, glass) + hall(640, 640, 380, 170, stone) + dome(1240, 640, 70, stone) + block(1330, 640, 180, 150, glass), trees: [["jac", 560, 1.4], ["jac", 1100, 1.25], ["jac", 150, 1.2], ["jac", 1540, 1.35], ["jac", 1010, 1]], ground: "#7c8f4f"},
-  {prov: "KwaZulu-Natal", label: "KwaZulu-Natal campuses, such as UKZN, DUT, Mangosuthu and Zululand", sky: ["#5aa6d6", "#dff0f4"], sun: [1180, 130, "#fffbe6"],
-    far: `<rect x="-60" y="455" width="1720" height="110" fill="#3b8db3"/>${[470, 495, 520, 545].map((y, i) => `<path d="M${-40 + i * 90} ${y}h${220 + i * 30}M${700 + i * 60} ${y + 6}h180" stroke="#a9d8ea" stroke-width="3" opacity=".7"/>`).join("")}<path d="M-60 470Q200 380 420 450T900 455L900 470H-60Z" fill="#4f7f5e"/><path d="M-60 560Q500 520 900 548T1660 535V800H-60Z" fill="#6c9a5d"/>`,
-    mid: () => hall(260, 640, 300, 150, stone) + tower(700, 640, 80, 300, brick) + block(860, 640, 260, 190, glass) + block(1180, 640, 160, 130, stone), trees: [["palm", 600, 1.3], ["palm", 1400, 1.45], ["palm", 160, 1.2], ["palm", 1560, 1.1], ["palm", 1140, 1]], ground: "#5d8f4c"},
-  {prov: "Eastern Cape", label: "Eastern Cape campuses, such as Fort Hare, Walter Sisulu, Rhodes and Nelson Mandela", sky: ["#3f5f8f", "#f3b779"], sun: [1240, 330, "#ffd99a"],
-    far: `<path d="M-60 500Q200 400 480 470T1000 440T1660 460V800H-60Z" fill="#6d8a5c"/><path d="M-60 545Q300 490 700 530T1660 515V800H-60Z" fill="#87a465"/>`,
-    mid: () => hall(330, 640, 360, 170, brick) + dome(860, 640, 64, brick) + block(1000, 640, 220, 140, brick) + tower(1290, 640, 64, 220, brick), trees: [["acacia", 200, 1.5], ["acacia", 760, 1.1], ["acacia", 1450, 1.6], ["acacia", 1600, 1.1]], ground: "#7d9a55"}
+/* ---------- campus photos: licensed, credits in the footer and photos/CREDITS.md ---------- */
+const PHOTOS = [
+  {"k": "uct", "uni": "University of Cape Town", "place": "Upper Campus, University of Cape Town", "by": "Adrian Frith", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:UCT_Upper_Campus_landscape_view.jpg"},
+  {"k": "wits", "uni": "University of the Witwatersrand, Johannesburg", "place": "Great Hall, Wits, Johannesburg", "by": "Chante Schatz", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "src": "https://commons.wikimedia.org/wiki/File:Great_Hall_October_2023.jpg"},
+  {"k": "uj", "uni": "University of Johannesburg", "place": "Auckland Park, University of Johannesburg", "by": "Aurobindo Ogra", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:UJ_APK-1.JPG"},
+  {"k": "up", "uni": "University of Pretoria", "place": "Old Arts building, University of Pretoria", "by": "JMK", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:Ou_Lettere,_f,_Tuks.jpg"},
+  {"k": "su", "uni": "Stellenbosch University", "place": "Ou Hoofgebou, Stellenbosch University", "by": "Dfmalan", "lic": "CC BY 3.0", "lu": "https://creativecommons.org/licenses/by/3.0", "src": "https://commons.wikimedia.org/wiki/File:Stellenbosch_Ou_Hoofgebou.jpg"},
+  {"k": "ukzn", "uni": "University of KwaZulu-Natal", "place": "Clock tower, UKZN Pietermaritzburg", "by": "Elefuntboy", "lic": "Public domain", "lu": "", "src": "https://commons.wikimedia.org/wiki/File:UKZNPclocktower.jpg"},
+  {"k": "uwc", "uni": "University of the Western Cape", "place": "Main campus, University of the Western Cape", "by": "Danmichaelo", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:University_of_the_Western_Cape_-_Campus.jpg"},
+  {"k": "ufs", "uni": "University of the Free State", "place": "Main Building, University of the Free State, Bloemfontein", "by": "Carla de Villiers", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:Main_Building_of_the_University_of_Orange_Free_State,_Free_State,_Bloemfontein,_South-Africa.jpg"},
+  {"k": "rhodes", "uni": "Rhodes University", "place": "Main building, Rhodes University, Makhanda", "by": "Vysotsky", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "src": "https://commons.wikimedia.org/wiki/File:RhodesUnivMain2018.jpg"},
+  {"k": "unisa", "uni": "University of South Africa", "place": "Unisa main campus, Pretoria", "by": "EraMight", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "src": "https://commons.wikimedia.org/wiki/File:Unisa_Pretoria_Building_And_Surrounding.jpg"},
+  {"k": "spu", "uni": "Sol Plaatje University", "place": "Moroka Hall, Sol Plaatje University", "by": "LihleEQ", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "src": "https://commons.wikimedia.org/wiki/File:Moroka_Hall_building.jpg"},
+  {"k": "cput", "uni": "Cape Peninsula University of Technology", "place": "District Six, Cape Peninsula University of Technology", "by": "Azwi", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:CPUT_SCM_-_panoramio.jpg"},
+  {"k": "nmu", "uni": "Nelson Mandela University", "place": "South Campus, Nelson Mandela University", "by": "Rasmzet", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0", "src": "https://commons.wikimedia.org/wiki/File:NMU_South_Campus_Main_Building.jpg"},
+  {"k": "univen", "uni": "University of Venda", "place": "Main entrance, University of Venda", "by": "Slippery slope302", "lic": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0", "src": "https://commons.wikimedia.org/wiki/File:University_of_Venda_main_entrance.jpg"},
+  {"k": "ump", "uni": "University of Mpumalanga", "place": "Siyabuswa Campus, University of Mpumalanga", "by": "Bobbyshabangu", "lic": "CC0", "lu": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "src": "https://commons.wikimedia.org/wiki/File:University_of_Mpumalanga.jpg"},
+  {"k": "vut", "uni": "Vaal University of Technology", "place": "Main entrance, Vaal University of Technology", "by": "Slippery slope302", "lic": "CC0", "lu": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "src": "https://commons.wikimedia.org/wiki/File:Vaal_University_of_Technology.jpg"},
+  {"k": "mut", "uni": "Mangosuthu University of Technology", "place": "Main entrance, Mangosuthu University of Technology", "by": "Slippery slope302", "lic": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0", "src": "https://commons.wikimedia.org/wiki/File:Mangosuthu_University_of_Technology_Main_Gate.jpg"},
+  {"k": "cut", "uni": "Central University of Technology, Free State", "place": "Petrus Molemela Building, Central University of Technology", "by": "Nakengtsapoho", "lic": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0", "src": "https://commons.wikimedia.org/wiki/File:Central_University_of_Technology,Free_State_05.jpg"},
+  {"k": "tut", "uni": "Tshwane University of Technology", "place": "Ruth First Hall, TUT Soshanguve South", "by": "Slippery slope302", "lic": "CC0", "lu": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "src": "https://commons.wikimedia.org/wiki/File:Ruth_First_Hall_(Soshanguve_South_Campus_TUT).jpg"},
+  {"k": "ul", "uni": "University of Limpopo", "place": "Tiro Hall, University of Limpopo", "by": "Slippery slope302", "lic": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0", "src": "https://commons.wikimedia.org/wiki/File:Tiro_Hall_at_University_of_Limpopo.jpg"},
+  {"k": "unizulu", "uni": "University of Zululand", "place": "University of Zululand", "by": "James Thwala", "lic": "CC0", "lu": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "src": "https://commons.wikimedia.org/wiki/File:Old_VC%27s_House.jpg"},
+  {"k": "nwu", "uni": "North-West University", "place": "Botanical Garden entrance, North-West University, Potchefstroom", "by": "Martin F. Smit", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "src": "https://commons.wikimedia.org/wiki/File:North-West_University_Botanical_Garden_entrance.jpg"},
+  {"k": "ufh", "uni": "University of Fort Hare", "place": "Main entrance, University of Fort Hare, Alice", "by": "Morné van Rooyen", "lic": "Free use with credit", "lu": "", "src": "https://commons.wikimedia.org/wiki/File:Universiteit_van_Fort_Hare_ingang.jpg"}
 ];
-const sceneSVG = (s, i) => {
-  const g = 640;
-  return `<svg class="scene${i === 0 ? " on" : ""}" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.sky[0]}"/><stop offset="1" stop-color="${s.sky[1]}"/></linearGradient><radialGradient id="sg${i}"><stop offset="0" stop-color="${s.sun[2]}"/><stop offset="1" stop-color="${s.sun[2]}" stop-opacity="0"/></radialGradient></defs>
-    <rect width="1600" height="800" fill="url(#sk${i})"/><circle cx="${s.sun[0]}" cy="${s.sun[1]}" r="190" fill="url(#sg${i})"/><circle cx="${s.sun[0]}" cy="${s.sun[1]}" r="52" fill="${s.sun[2]}"/>${clouds()}
-    <g class="far">${s.far}</g>
-    <g class="mid">${s.mid()}${s.trees.map(t => tree(t[0], t[1], g, t[2])).join("")}</g>
-    <path d="M-60 ${g}H1660V800H-60Z" fill="${s.ground}"/><path d="M-60 ${g + 18}H1660V${g + 44}H-60Z" fill="#d8cdb4" opacity=".75"/>${people(g + 40)}</svg>`;
-};
-$("#scenes").innerHTML = SCENES.map(sceneSVG).join("");
-$("#dots").innerHTML = SCENES.map((s, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="${esc(s.prov)} scene"><i></i></button>`).join("");
+const SLIDES = ["uj", "wits", "uwc", "ukzn", "ufs", "rhodes"].map(k => PHOTOS.find(p => p.k === k));
+$("#scenes").innerHTML = SLIDES.map((p, i) => `<img class="scene" alt="" data-src="photos/${p.k}-wide.webp"${i === 0 ? ' fetchpriority="high"' : ""}>`).join("");
+$("#dots").innerHTML = SLIDES.map(p => `<button type="button" aria-label="Photo: ${esc(p.place)}"><i></i></button>`).join("");
+const scenes = [...document.querySelectorAll(".scene")];
+const loadScene = i => { const e = scenes[i % scenes.length]; if (e.dataset.src) { e.src = e.dataset.src; delete e.dataset.src; } };
 let si = 0, stimer = null;
 const setScene = i => {
-  si = (i + SCENES.length) % SCENES.length;
-  document.querySelectorAll(".scene").forEach((e, k) => e.classList.toggle("on", k === si));
+  si = (i + SLIDES.length) % SLIDES.length;
+  loadScene(si);
+  scenes.forEach((e, k) => e.classList.toggle("on", k === si));
   document.querySelectorAll("#dots button").forEach((b, k) => b.setAttribute("aria-pressed", k === si));
-  const n = list.filter(c => c.prov === SCENES[si].prov).length;
-  $("#scap-t").textContent = `Drawing: ${SCENES[si].label}` + (n ? `. ${n} campuses in the data.` : ".");
+  $("#scap-t").textContent = `Photo: ${SLIDES[si].place}, by ${SLIDES[si].by}`;
 };
-const autoScene = () => { clearInterval(stimer); if (!still) stimer = setInterval(() => setScene(si + 1), 8000); };
+const autoScene = () => { clearInterval(stimer); if (!still) stimer = setInterval(() => { setScene(si + 1); loadScene(si + 1); }, 8000); };
 $("#dots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setScene([...b.parentNode.children].indexOf(b)); autoScene(); });
 setScene(0); autoScene();
+addEventListener("load", () => loadScene(1));
+$("#credits").innerHTML = PHOTOS.map(p => `<li>${esc(p.place)}: <a href="${esc(p.src)}">${esc(p.by)}</a>, ${p.lu ? `<a href="${esc(p.lu)}">${esc(p.lic)}</a>` : esc(p.lic)}</li>`).join("");
 
 /* ---------- count-up numbers ---------- */
 const countUp = (el, to, fmt, ms = 1400) => {
@@ -553,11 +553,21 @@ const track = () => {
 };
 const mark = ok => ok === null ? `<svg viewBox="0 0 20 20" aria-label="Reported by the campus"><circle cx="10" cy="10" r="7" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="3 2"/></svg>` : ok ? `<svg viewBox="0 0 20 20" aria-label="Met"><circle cx="10" cy="10" r="9" fill="var(--good)"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2"/></svg>` : `<svg viewBox="0 0 20 20" aria-label="Not met"><circle cx="10" cy="10" r="9" fill="var(--bad)"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#fff" stroke-width="2.2"/></svg>`;
 const stampSVG = () => { let p = ""; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; p += `<line x1="${Math.cos(a) * 50}" y1="${Math.sin(a) * 50}" x2="${Math.cos(a) * 56}" y2="${Math.sin(a) * 56}" stroke="var(--good)" stroke-width="2"/>`; } return p + `<circle r="46" fill="none" stroke="var(--good)" stroke-width="3"/><circle r="38" fill="none" stroke="var(--good)" stroke-width="1.2" stroke-dasharray="3 3"/><text y="-8" text-anchor="middle" style="font:800 13px 'Inter Tight',sans-serif;fill:var(--good);stroke:none">CERTIFIED</text><text y="10" text-anchor="middle" style="font:600 10px Inter,sans-serif;fill:var(--good);stroke:none">Safe Campus</text><text y="24" text-anchor="middle" style="font:500 9px Inter,sans-serif;fill:var(--good);stroke:none">SRC co-signed</text>`; };
+let shotKey = null;
+const shot = uni => {
+  const p = PHOTOS.find(p => p.uni === uni), key = p ? p.k : uni; if (key === shotKey) return;
+  shotKey = key;
+  const box = $("#shot"), im = $("#shot-i");
+  im.hidden = !p; box.classList.toggle("none", !p); box.classList.remove("in");
+  if (p) { im.onload = () => { void box.offsetWidth; box.classList.add("in"); }; im.src = `photos/${p.k}.webp`; im.alt = p.place; } else im.removeAttribute("src");
+  $("#shot-t").textContent = p ? `Photo: ${p.place}, by ${p.by}` : `${uni}: no licensed photo yet`;
+};
 const campus = () => {
   const c = list[cur], T = D.thresholds; if (!c) return;
   anim = true;
   $("#campus-pick").value = c.id;
   $("#c-name").textContent = c.name; $("#c-uni").textContent = `${c.uni}, ${c.prov}`;
+  shot(c.uni);
   const st = status(c);
   $("#c-verdict").innerHTML = `<i style="background:var(${COL[st]})"></i>${esc(VERDICT[st])}`;
   $("#facts").innerHTML = [["Students", c.students.toLocaleString("en-ZA")], ["Setting", c.setting], ["Type", c.type], ["Financially excluded", (c.excl * 100).toFixed(1) + "%"], ["Average funding delay", c.delay + " days"], ["Protests, 3 years", c.protests], ["Engaged before protests", pct(c.eng)], ["Demo rebate pool", c.pool ? "Yes" : "No"]].map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("");
@@ -667,6 +677,8 @@ const show = v => {
   document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + ok);
   if (D && ok !== view) { if (ok === "campus") { anim = true; track(); strip(); anim = false; } if (ok === "rebate") { rebateBars(); luck(); } }
   view = ok;
+  const tb = $("#tabs"), on = tb.querySelector("[aria-selected=true]");
+  tb.scrollLeft = on.offsetLeft - tb.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2;
 };
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; try { history.replaceState(null, "", "#" + b.dataset.v); } catch (err) {} show(b.dataset.v); });
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (VIEWS.includes(h)) { show(h); $(".tabs").scrollIntoView({block: "start"}); } });
@@ -719,7 +731,7 @@ fetch("dashboard_data.json").then(r => r.json()).then(data => {
   D = data; list = D.campuses;
   $("#campus-pick").innerHTML = [...new Set(list.map(c => c.uni))].sort().map(u => `<optgroup label="${esc(u)}">${list.filter(c => c.uni === u).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</optgroup>`).join("");
   cur = Math.max(0, list.findIndex(c => c.name === "Soweto Campus"));
-  setScene(si); figs(); campus(); rebate(); cost();
+  figs(); campus(); rebate(); cost();
   $("#txt").value = EXAMPLES[0][1]; read();
   show(location.hash.slice(1));
 }).catch(() => { $("#figs").innerHTML = `<div><span class="l">The dashboard data did not load. Open this page from its published link, or serve the demo folder over http.</span></div>`; });

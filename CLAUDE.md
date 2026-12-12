@@ -22,7 +22,7 @@ Students protest every year, mostly about money, and most protests stay peaceful
 - `demo/dashboard_data.json`: everything the page shows. Keys: `window`, `thresholds`, `campuses`, `engagement`, `luckByGroup`, `business`, `coverage`, `test`, `model1`. `model1` holds the word weights, so Model 1 scores text live in the browser.
 - Rebuild the data with `python scripts/export_dashboard_data.py` (after notebook 03 has run; it reads `models/` and the Sasria data through `scripts/sasria_clean.py`).
 - The page fetches the JSON, so test through a server, not file://: `cd demo && python -m http.server 8000`.
-- Fonts come from Google Fonts (Inter, Inter Tight). The campus scenes are CSS/SVG drawings, not photos. We have no licensed campus photos: do not add stock or AI photos of real campuses.
+- Fonts come from Google Fonts (Inter, Inter Tight). Campus photos are real, licensed photos of universities from Wikimedia Commons, stored in `demo/photos/` with credits in `demo/photos/CREDITS.md`. Every photo needs a licence, a credit and a caption naming the place shown. Do not add AI photos. No TVET photos (team choice), TVET text stays.
 - Brand colours: deep green `#00463c`, green `#0f8a64`, lime `#e6f5c8`, white cards.
 
 ## Numbers that must not drift
@@ -79,6 +79,6 @@ Two answers people trip on:
 
 - More motion: animated scenes and charts that move like the notebooks' EDA charts.
 - Clearer tabs for a first-time visitor: say what each tab answers before showing numbers.
-- Real university photos only if the team supplies licensed ones.
+- Better photos for Nelson Mandela, plus first photos for Durban UT, Walter Sisulu and Sefako Makgatho (none with a free licence found yet).
 - Keep it one static page that works on GitHub Pages with no server code.
 - After changes, test all five tabs in a browser, check the console for errors, and check mobile width.
