@@ -35,6 +35,8 @@ The demo website turns our three models into something you can click. Model 1 ru
 
 **[Open the live demo](https://don4chnge.github.io/safe-campus-certificate/demo/)**
 
+![The landing page, with a photo of the Great Hall at Wits](docs/images/site_landing.jpg)
+
 **Check a campus.** UJ Soweto Campus against its Model 3 forecast. The diamond (actual damage) sits below the green luck band, so the campus earns the stamp.
 
 ![Demo: check a campus](docs/images/demo_campus.jpg)
