@@ -25,6 +25,23 @@ Students protest every year, mostly about money, and most protests stay peaceful
 - Fonts come from Google Fonts (Inter, Inter Tight). Campus photos are real, licensed photos of universities from Wikimedia Commons, stored in `demo/photos/` with credits in `demo/photos/CREDITS.md`. Every photo needs a licence, a credit and a caption naming the place shown. Do not add AI photos. No TVET photos (team choice), TVET text stays.
 - Brand colours: deep green `#00463c`, green `#0f8a64`, lime `#e6f5c8`, white cards.
 
+## Micro-interactions in the demo
+
+Ten small effects live in `demo/index.html` (styles under `/* micro-interactions */`, script under `/* ---------- micro-interactions ---------- */`). All switch off with reduced motion.
+
+1. Toggle squash: the Notes switch knob stretches as it slides.
+2. Hold to confirm: "Hold to reset" (about 1 second, mouse, touch, Space or Enter) puts the demo back to Soweto, a 25% rebate and an empty report.
+3. Magnetic buttons: the hero buttons and the landing page buttons pull towards the pointer.
+4. Tap pill glide: a pill glides under the chosen tab.
+5. Skeleton handoff: shimmer placeholders until `dashboard_data.json` and each campus photo load.
+6. Button to progress: the Freedom check example buttons fill while Model 1 reads.
+7. Origin-aware: the presenter panel and the search list grow from the control used.
+8. Search expand: the search icon on Check a campus expands into a campus search (short names like Wits, UJ, UCT work).
+9. Velocity tilt: the rebate cards tilt with how fast the slider moves.
+10. Liquid heart: the peace meter in Freedom check fills to the peaceful share (71% for the peaceful example).
+
+Keep the tab bar on one row from 1280px up: the tabs and the three buttons only just fit.
+
 ## Numbers that must not drift
 
 Every number on the site, slides, report and guides comes from the notebooks. If you change a number, change it everywhere (see "Where text lives").

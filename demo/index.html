@@ -28,7 +28,7 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="loading">
 
 <style>
 .hero{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--bandink);background:#0b3a32;overflow:hidden;isolation:isolate}
@@ -66,10 +66,10 @@ svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
       <p class="who">A proposal for Sasria by Team Eduvators, DIRISA Student Datathon 2026</p>
       <h1>Safe Campus Certificate: reward the campuses where protest stays peaceful</h1>
       <p class="lead">Students keep the right to protest. Campuses which listen early see less damage. Sasria shares the money it saves with them. This demo shows how, with our three models.</p>
-      <div class="cta"><button class="go" type="button" id="tour-start"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>Start the presentation</button><a class="ghost" href="#idea">Explore on my own</a></div>
+      <div class="cta"><button class="go mag" type="button" id="tour-start"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>Start the presentation</button><a class="ghost mag" href="#idea">Explore on my own</a></div>
     </div>
     <div class="scap"><div class="dots" id="dots" role="group" aria-label="Campus photos"></div><span id="scap-t"></span></div>
-    <div class="figs" id="figs"></div>
+    <div class="figs sk" id="figs" style="--skh:96px"></div>
   </div>
 </header>
 
@@ -96,15 +96,86 @@ body.notes .say{display:block}
 .how li{background:var(--panel);border-radius:10px;padding:10px 14px;font-size:14px}
 .how li b{display:block;font-size:13px;color:var(--good)}
 </style>
+
+<style>
+/* micro-interactions */
+.tabs .wrap{gap:8px}@media (min-width:1500px){.tabs .wrap{padding-inline:72px}}.tl{flex:0 1 auto}.tl button{padding:0 8px;gap:6px}.tabs .tools{display:flex;gap:6px;flex:none;margin-left:auto}.tabs .pill{padding:0 11px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes shim{from{background-position:100% 0}to{background-position:-200% 0}}
+/* 5 skeleton handoff */
+.sk>*{transition:opacity .5s ease}
+body.loading .sk{position:relative;min-height:var(--skh,60px)}
+body.loading .sk>*{opacity:0}
+body.loading .sk::before{content:"";position:absolute;inset:0;z-index:2;border-radius:12px;background:linear-gradient(100deg,var(--panel) 30%,var(--line) 50%,var(--panel) 70%);background-size:300% 100%;animation:shim 1.3s linear infinite}
+body.loading .band .sk::before{background-image:linear-gradient(100deg,rgba(230,245,200,.06) 30%,rgba(230,245,200,.18) 50%,rgba(230,245,200,.06) 70%)}
+.shot:not(.in):not(.none){background:linear-gradient(100deg,var(--band) 30%,#11604f 50%,var(--band) 70%);background-size:300% 100%;animation:shim 1.3s linear infinite}
+/* 4 tap pill glide */
+.tl{position:relative}
+.tl button{position:relative;z-index:1;border-bottom-color:transparent!important}
+.tl .glide{position:absolute;left:0;top:8px;height:40px;border-radius:999px;background:color-mix(in srgb,var(--good) 14%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--good) 40%,transparent);transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.35,.45,1);pointer-events:none}
+.tl .glide.go{animation:gsq .45s ease}
+@keyframes gsq{35%{height:34px;top:11px}}
+/* 1 toggle squash */
+.sw{display:inline-flex;align-items:center;gap:8px}
+.sw .trk{position:relative;flex:none;width:32px;height:22px;border-radius:999px;background:var(--line);transition:background .25s}
+.sw .trk i{position:absolute;top:3px;bottom:3px;left:3px;right:13px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .24s cubic-bezier(.4,0,.2,1),right .24s .09s cubic-bezier(.4,0,.2,1),top .2s,bottom .2s}
+.sw[aria-pressed=true] .trk{background:var(--seal)}
+.sw[aria-pressed=true] .trk i{left:13px;right:3px;transition:right .24s cubic-bezier(.4,0,.2,1),left .24s .09s cubic-bezier(.4,0,.2,1),top .2s,bottom .2s}
+.sw:active .trk i{top:5px;bottom:5px}
+.sw:active{transform:scale(.97)}
+/* 2 hold to confirm */
+.hold{position:relative;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold .fill{position:absolute;inset:0;z-index:-1;background:var(--seal);transform:scaleX(var(--p,0));transform-origin:left}
+.hold.back .fill{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.hold:active{transform:scale(.96)}
+.hold.done{background:var(--good);border-color:var(--good);color:#fff}
+.hold.done .fill{opacity:0}
+/* 3 magnetic */
+.mag{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.mag.pull{transition:transform .12s linear}
+/* 6 button to progress */
+.chips .btn{position:relative;overflow:hidden;isolation:isolate;transition:width .3s,background .3s,color .3s}
+.chips .btn::after{content:"";position:absolute;left:0;bottom:0;height:100%;width:100%;z-index:-1;background:color-mix(in srgb,var(--good) 22%,transparent);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.chips .btn.run{color:var(--good);border-color:var(--good);cursor:progress}
+.chips .btn.ok{background:var(--good);color:#fff;border-color:var(--good)}
+/* 7 origin-aware panel and list */
+.tour.pop{animation:popin .5s cubic-bezier(.2,.9,.25,1.08) both}
+@keyframes popin{from{transform:scale(.12);opacity:0;border-radius:40px}}
+/* 8 search expand */
+.pickhead{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:6px}
+.pickhead label{margin:0}
+.srch{position:absolute;right:0;top:0;height:44px;display:flex;align-items:center;width:44px;transition:width .4s cubic-bezier(.3,1.25,.45,1)}
+.srch.open{width:100%}
+.srch input{position:absolute;inset:0;width:100%;height:44px;padding:0 44px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.srch.open input{opacity:1;pointer-events:auto}
+.srch button{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center;z-index:1;transition:border-color .2s,background .2s}
+.srch.open button{border-color:transparent;background:transparent}
+.srch ul{position:absolute;left:0;right:0;top:50px;z-index:5;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.16);max-height:320px;overflow:auto;transform-origin:var(--ox,50%) 0;animation:popin .32s cubic-bezier(.2,.9,.25,1.08) both}
+.srch li{padding:9px 12px;border-radius:9px;cursor:pointer;font-size:15px}
+.srch li small{display:block;color:var(--soft);font-size:12.5px}
+.srch li[aria-selected=true],.srch li:hover{background:var(--panel)}
+.srch li.none{cursor:default;color:var(--soft)}
+/* 9 velocity tilt */
+.out div{transform-origin:50% 0;will-change:transform}
+/* 10 liquid heart */
+.heart{display:flex;align-items:center;gap:14px;margin:14px 0 2px}
+.heart b{display:block;font:800 26px/1.1 "Inter Tight",Inter,sans-serif;color:var(--good)}
+.heart span{font-size:13px;color:var(--soft)}
+.heart .lvl{transition:transform 1.1s cubic-bezier(.3,1.3,.5,1)}
+.heart .wv{animation:wave 2.4s linear infinite}.heart .w1{fill:var(--good)}.heart .w2{fill:color-mix(in srgb,var(--good) 45%,transparent);animation-duration:3.6s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-100px)}}
+.heart.beat svg{animation:beat .5s ease}
+@keyframes beat{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+</style>
 <nav class="tabs" aria-label="Dashboard steps"><div class="wrap">
-  <div class="tl" role="tablist" id="tabs">
+  <div class="tl" role="tablist" id="tabs"><span class="glide" aria-hidden="true"></span>
     <button role="tab" data-v="idea" aria-selected="true"><b>1</b>The idea</button>
     <button role="tab" data-v="campus" aria-selected="false"><b>2</b>Check a campus</button>
     <button role="tab" data-v="rebate" aria-selected="false"><b>3</b>Group rebate</button>
     <button role="tab" data-v="reader" aria-selected="false"><b>4</b>Freedom check</button>
     <button role="tab" data-v="cost" aria-selected="false"><b>5</b>Who pays?</button>
   </div>
-  <div class="tools"><button class="pill" id="notes-btn" type="button" aria-pressed="false">Speaker notes</button><button class="pill main" id="tour-start2" type="button">Present</button></div>
+  <div class="tools"><button class="pill sw" id="notes-btn" type="button" aria-pressed="false" aria-label="Speaker notes" title="Speaker notes"><span class="trk" aria-hidden="true"><i></i></span>Notes</button><button class="pill hold" id="reset-btn" type="button" aria-describedby="reset-tip"><span class="fill" aria-hidden="true"></span><span class="lbl">Hold to reset</span></button><span id="reset-tip" class="vh">Press and hold to put the demo back to its start: Soweto Campus, a 25% rebate and an empty report.</span><button class="pill main" id="tour-start2" type="button">Present</button></div>
 </div></nav>
 
 <style>
@@ -242,10 +313,10 @@ body.notes .say{display:block}
   <ul class="how"><li><b>Expected damage</b>What a normal campus like this one claims in 3 years, from its size, funding, buildings and past claims</li><li><b>Luck range</b>The green band. 8 in 10 normal 3-year periods land inside</li><li><b>Actual damage</b>The diamond. Below the band means better than luck explains</li></ul>
   <div class="camp">
     <div class="pick">
-      <label for="campus-pick">Campus</label>
+      <div class="pickhead"><label for="campus-pick">Campus</label><div class="srch" id="srch"><input id="srch-i" type="search" placeholder="Search a campus or university" aria-label="Search campuses" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="srch-l" aria-expanded="false" tabindex="-1"><button type="button" id="srch-b" aria-label="Search campuses" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul id="srch-l" role="listbox" aria-label="Matching campuses" hidden></ul></div></div>
       <select id="campus-pick"></select>
       <div class="step"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="best" type="button">Show a certified campus</button></div>
-      <dl class="facts" id="facts"></dl>
+      <dl class="facts sk" id="facts" style="--skh:230px"></dl>
       <p class="note">Every campus figure on this page comes from Sasria's simulated datasets for the challenge: patterns only, not real events. Amounts in rand million over 2023/24 to 2025/26.</p>
     </div>
     <article class="cert" id="cert">
@@ -304,7 +375,7 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
       <h2>The certified group shares the damage it avoids</h2>
       <p>Sasria compares the certified campuses with the rest and pays a share of the difference. Move the slider to set the share.</p>
       <div class="slider"><label for="share"><span>Rebate share</span><span id="share-v">25%</span></label><input type="range" id="share" min="10" max="50" step="5" value="25"></div>
-      <div class="out" id="reb-out"></div>
+      <div class="out sk" id="reb-out" style="--skh:170px"></div>
       <p class="note">Demo pool: the 40 campuses with the most engagement before protests, standing in for certified campuses. Simulated amounts run far above real claims.</p>
     </div>
     <div>
@@ -345,12 +416,13 @@ th{font-weight:600;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowr
       <textarea id="txt"></textarea>
       <div class="chips" id="chips"></div>
     </div>
-    <div class="res" aria-live="polite">
+    <div class="res sk" aria-live="polite" style="--skh:300px">
       <div class="note">Chance the protest turned violent</div>
       <div class="big" id="p-big">0%</div>
       <div class="lab" id="p-lab"></div>
       <div class="gauge"><i id="p-pin" style="left:0"></i></div>
       <div class="scale"><span>Peaceful</span><span>Violent</span></div>
+      <div class="heart"><svg viewBox="0 0 100 92" width="66" height="61" aria-hidden="true"><defs><clipPath id="hclip"><path d="M50 88C20 66 4 50 4 30 4 14 16 4 29 4c9 0 17 5 21 13 4-8 12-13 21-13 13 0 25 10 25 26 0 20-16 36-46 58z"/></clipPath></defs><g clip-path="url(#hclip)"><rect width="100" height="92" fill="var(--track)"/><g id="h-lvl" class="lvl"><path class="wv w2" d="M0 7Q25 0 50 7T100 7T150 7T200 7V140H0z"/><path class="wv w1" d="M0 7Q25 14 50 7T100 7T150 7T200 7V140H0z"/></g></g><path d="M50 88C20 66 4 50 4 30 4 14 16 4 29 4c9 0 17 5 21 13 4-8 12-13 21-13 13 0 25 10 25 26 0 20-16 36-46 58z" fill="none" stroke="var(--good)" stroke-width="3"/></svg><div><b id="h-v">0%</b><span>Peace meter. The heart fills as the report reads more peaceful.</span></div></div>
       <div class="hl" id="hl"></div>
       <div class="ws"><div><h4>Pushed towards violent</h4><ol id="w-up"></ol></div><div><h4>Pushed towards peaceful</h4><ol id="w-down"></ol></div></div>
       <p class="note">Words the model never saw in training count for nothing. The model learned from ISS protest reports.</p>
@@ -728,14 +800,109 @@ $("#dmg").innerHTML = REAL.map((r, i) => `<div class="bar"><span>${esc(r[0])}</s
 const ro = new ResizeObserver(() => { if (!D) return; track(); strip(); luck(); });
 ro.observe($("#track-box")); ro.observe($("#strip")); ro.observe($("#luck"));
 
+
+/* ---------- micro-interactions ---------- */
+const fx = !still, T0 = performance.now();
+const fine = matchMedia("(pointer:fine)").matches;
+
+/* 4 tap pill glide */
+const glide = $("#tabs .glide");
+const moveGlide = jump => { const on = $("#tabs [aria-selected=true]"); if (!on) return; if (jump || !fx) glide.style.transition = "none"; glide.style.width = on.offsetWidth + "px"; glide.style.transform = `translateX(${on.offsetLeft}px)`; if (jump || !fx) { void glide.offsetWidth; glide.style.transition = ""; } else { glide.classList.remove("go"); void glide.offsetWidth; glide.classList.add("go"); } };
+new MutationObserver(() => moveGlide(false)).observe($("#tabs"), {attributes: true, subtree: true, attributeFilter: ["aria-selected"]});
+new ResizeObserver(() => moveGlide(true)).observe($("#tabs"));
+moveGlide(true);
+
+/* 2 hold to confirm */
+const hb = $("#reset-btn"), HOLD = 1100; let hStart = 0, hRaf = 0, hBusy = false;
+const resetAll = () => {
+  if (D) { cur = Math.max(0, list.findIndex(c => c.name === "Soweto Campus")); campus(); $("#share").value = 25; rebate(); $("#txt").value = ""; read(); $("#amt").value = 15000000; $("#alw").value = 316; cost(); }
+  try { history.replaceState(null, "", "#idea"); } catch (err) {} show("idea");
+};
+const hSet = v => hb.style.setProperty("--p", v);
+const hTick = t => { const k = Math.min(1, (t - hStart) / HOLD); hSet(k); if (k < 1) { hRaf = requestAnimationFrame(hTick); return; }
+  hBusy = true; hb.classList.add("done"); hb.querySelector(".lbl").textContent = "Demo reset"; resetAll();
+  setTimeout(() => { hb.classList.remove("done"); hb.classList.add("back"); hSet(0); hb.querySelector(".lbl").textContent = "Hold to reset"; hBusy = false; }, 1300); };
+const hDown = e => { if (hBusy || (e.button !== undefined && e.button > 0)) return; hb.classList.remove("back"); hStart = performance.now(); cancelAnimationFrame(hRaf); hRaf = requestAnimationFrame(hTick); };
+const hUp = () => { if (hBusy) return; cancelAnimationFrame(hRaf); hb.classList.add("back"); hSet(0); };
+hb.addEventListener("pointerdown", e => { hb.setPointerCapture(e.pointerId); hDown(e); });
+["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => hb.addEventListener(ev, hUp));
+hb.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); hDown(e); } });
+hb.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") hUp(); });
+hb.addEventListener("contextmenu", e => e.preventDefault());
+
+/* 3 magnetic buttons */
+if (fx && fine) {
+  const mags = [...document.querySelectorAll(".mag")]; let mRaf = 0, mx = 0, my = 0;
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; if (!mRaf) mRaf = requestAnimationFrame(() => { mRaf = 0;
+    mags.forEach(m => { const r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy), reach = Math.max(r.width, r.height) * 0.9;
+      if (d < reach) { const f = (1 - d / reach) * 0.42; m.classList.add("pull"); m.style.transform = `translate(${dx * f}px,${dy * f}px)`; } else if (m.classList.contains("pull")) { m.classList.remove("pull"); m.style.transform = ""; } }); }); }, {passive: true});
+}
+
+/* 6 button to progress */
+let chipBusy = false;
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; e.stopPropagation(); if (chipBusy) return;
+  const fill = () => { $("#txt").value = EXAMPLES[b.dataset.i][1]; read(); };
+  if (!fx) { fill(); return; }
+  chipBusy = true; const lab = b.textContent; b.style.width = b.offsetWidth + "px"; b.classList.add("run"); b.textContent = "Reading..."; b.setAttribute("aria-busy", "true");
+  requestAnimationFrame(() => b.style.setProperty("--p", 1));
+  setTimeout(() => { fill(); b.classList.remove("run"); b.classList.add("ok"); b.textContent = "Read"; b.style.setProperty("--p", 0); }, 720);
+  setTimeout(() => { b.classList.remove("ok"); b.textContent = lab; b.style.width = ""; b.removeAttribute("aria-busy"); chipBusy = false; }, 1500);
+}, true);
+
+/* 7 origin-aware presenter panel */
+let origin = null;
+[$("#tour-start"), $("#tour-start2")].forEach(b => b.addEventListener("click", () => {
+  if (!fx) return; const r = b.getBoundingClientRect(), tp = $("#tour"); if (tp.hidden) return; const pr = tp.getBoundingClientRect();
+  tp.style.transformOrigin = `${r.left + r.width / 2 - pr.left}px ${r.top + r.height / 2 - pr.top}px`; tp.classList.remove("pop"); void tp.offsetWidth; tp.classList.add("pop");
+}));
+
+/* 8 search expand */
+const srW = $("#srch"), srI = $("#srch-i"), srB = $("#srch-b"), srL = $("#srch-l"); let srHits = [], srAt = -1;
+const srOpen = on => { srW.classList.toggle("open", on); srB.setAttribute("aria-expanded", on); srI.tabIndex = on ? 0 : -1; if (on) setTimeout(() => srI.focus(), fx ? 120 : 0); else { srI.value = ""; srList([]); } };
+const srPick = c => { cur = list.indexOf(c); campus(); srOpen(false); $("#campus-pick").focus(); };
+const srList = rows => { srHits = rows; srAt = rows.length ? 0 : -1; srL.hidden = !srI.value.trim(); srI.setAttribute("aria-expanded", !srL.hidden);
+  srL.innerHTML = rows.length ? rows.map((c, i) => `<li role="option" id="sr${i}" aria-selected="${i === srAt}">${esc(c.name)}<small>${esc(c.uni)}</small></li>`).join("") : `<li class="none" role="option" aria-disabled="true">No campus matches</li>`;
+  srI.setAttribute("aria-activedescendant", srAt >= 0 ? "sr0" : ""); srL.style.setProperty("--ox", Math.min(srL.clientWidth || 200, Math.max(20, srI.value.length * 9)) + "px"); };
+srB.addEventListener("click", () => srOpen(!srW.classList.contains("open")));
+const SHORT = {"Cape Peninsula University of Technology": "cput", "Central University of Technology, Free State": "cut", "Durban University of Technology": "dut", "Mangosuthu University of Technology": "mut", "Nelson Mandela University": "nmu", "North-West University": "nwu", "Sefako Makgatho Health Sciences University": "smu", "Sol Plaatje University": "spu", "Stellenbosch University": "su maties", "Tshwane University of Technology": "tut", "University of Cape Town": "uct", "University of Fort Hare": "ufh", "University of Johannesburg": "uj", "University of KwaZulu-Natal": "ukzn", "University of Limpopo": "ul", "University of Mpumalanga": "ump", "University of Pretoria": "up tuks", "University of South Africa": "unisa", "University of Venda": "univen", "University of Zululand": "unizulu", "University of the Free State": "ufs", "University of the Western Cape": "uwc", "University of the Witwatersrand, Johannesburg": "wits", "Vaal University of Technology": "vut", "Walter Sisulu University": "wsu"};
+srI.addEventListener("input", () => { const q = srI.value.trim().toLowerCase(); srList(q ? list.filter(c => (c.name + " " + c.uni + " " + (SHORT[c.uni] || "")).toLowerCase().split(/[^a-z0-9-]+/).some(w => w.startsWith(q)) || (c.name + " " + c.uni).toLowerCase().includes(q)).slice(0, 8) : []); });
+srI.addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.preventDefault(); srOpen(false); srB.focus(); return; }
+  if (!srHits.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); srAt = (srAt + (e.key === "ArrowDown" ? 1 : -1) + srHits.length) % srHits.length; srL.querySelectorAll("li").forEach((li, i) => li.setAttribute("aria-selected", i === srAt)); srI.setAttribute("aria-activedescendant", "sr" + srAt); srL.children[srAt].scrollIntoView({block: "nearest"}); }
+  if (e.key === "Enter") { e.preventDefault(); srPick(srHits[srAt]); }
+});
+srL.addEventListener("pointerdown", e => { const li = e.target.closest("li[id]"); if (!li) return; e.preventDefault(); srPick(srHits[+li.id.slice(2)]); });
+srI.addEventListener("blur", () => setTimeout(() => { if (!srW.contains(document.activeElement)) srOpen(false); }, 150));
+
+/* 9 velocity tilt on the rebate cards */
+let vLast = null, vAng = 0, vTarget = 0, vRaf = 0;
+const vLoop = () => { vAng += (vTarget - vAng) * 0.22; vTarget *= 0.86; document.querySelectorAll("#reb-out div").forEach((d, i) => d.style.transform = `rotate(${(vAng * (1 + i * 0.18)).toFixed(2)}deg)`);
+  if (Math.abs(vAng) > 0.02 || Math.abs(vTarget) > 0.02) vRaf = requestAnimationFrame(vLoop); else { vRaf = 0; document.querySelectorAll("#reb-out div").forEach(d => d.style.transform = ""); } };
+$("#share").addEventListener("input", e => { if (!fx) return; const now = performance.now(), v = +e.target.value;
+  if (vLast) { const vel = (v - vLast.v) / Math.max(16, now - vLast.t) * 1000; vTarget = Math.max(-7, Math.min(7, vel * 0.09)); }
+  vLast = {v, t: now}; if (!vRaf) vRaf = requestAnimationFrame(vLoop); });
+
+/* 10 liquid heart */
+const heart = $(".heart"), hLvl = $("#h-lvl");
+const fillHeart = () => { const m = /calc\(([\d.]+)%/.exec($("#p-pin").style.left || ""); if (!m) return; const peace = 1 - +m[1] / 100;
+  hLvl.style.transform = `translateY(${(4 + (1 - peace) * 84).toFixed(1)}px)`; $("#h-v").textContent = pct(peace) + " peaceful";
+  if (fx) { heart.classList.remove("beat"); void heart.offsetWidth; heart.classList.add("beat"); } };
+hLvl.style.transform = "translateY(92px)";
+new MutationObserver(fillHeart).observe($("#p-pin"), {attributes: true, attributeFilter: ["style"]});
+
+/* 5 skeleton handoff: show placeholders until the data arrives */
+const handoff = () => setTimeout(() => document.body.classList.remove("loading"), Math.max(0, 500 - (performance.now() - T0)));
+
 fetch("dashboard_data.json").then(r => r.json()).then(data => {
   D = data; list = D.campuses;
   $("#campus-pick").innerHTML = [...new Set(list.map(c => c.uni))].sort().map(u => `<optgroup label="${esc(u)}">${list.filter(c => c.uni === u).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</optgroup>`).join("");
   cur = Math.max(0, list.findIndex(c => c.name === "Soweto Campus"));
   figs(); campus(); rebate(); cost();
   $("#txt").value = EXAMPLES[0][1]; read();
-  show(location.hash.slice(1));
-}).catch(() => { $("#figs").innerHTML = `<div><span class="l">The dashboard data did not load. Open this page from its published link, or serve the demo folder over http.</span></div>`; });
+  show(location.hash.slice(1)); handoff();
+}).catch(() => { document.body.classList.remove("loading"); $("#figs").innerHTML = `<div><span class="l">The dashboard data did not load. Open this page from its published link, or serve the demo folder over http.</span></div>`; });
 }
 </script>
 </body>
